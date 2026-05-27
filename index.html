@@ -260,6 +260,109 @@ footer{border-top:1px solid var(--line);padding:28px 0;text-align:center;color:v
   .compare-table{font-size:13px}
   .chat-form{grid-template-columns:1fr}
 }
+
+/* ===== Requested Upgrade Layer: More Cities + Currency + Better Map + Climate ===== */
+.currency-select{
+  border:1px solid var(--line);
+  background:rgba(255,255,255,.10);
+  color:inherit;
+  border-radius:999px;
+  padding:12px 13px;
+  font-weight:950;
+  outline:none;
+}
+.currency-select option{color:#050713}
+.area-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:12px;
+  margin-top:16px;
+}
+.area-card{
+  border-radius:20px;
+  padding:15px;
+  background:rgba(255,255,255,.075);
+  border:1px solid var(--line);
+}
+.area-card b{
+  display:block;
+  font-size:17px;
+  margin-bottom:6px;
+}
+.area-card span{
+  display:block;
+  color:var(--text);
+  font-size:13px;
+  line-height:1.45;
+  font-weight:750;
+}
+.area-card em{
+  display:inline-flex;
+  margin-top:10px;
+  border-radius:999px;
+  padding:7px 10px;
+  background:rgba(103,232,249,.12);
+  color:#67e8f9;
+  font-style:normal;
+  font-size:12px;
+  font-weight:950;
+}
+.climate-controls{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+  margin-top:18px;
+}
+.climate-controls select{
+  border:1px solid var(--line);
+  background:rgba(255,255,255,.08);
+  color:inherit;
+  border-radius:18px;
+  padding:13px 14px;
+  font-weight:850;
+  outline:none;
+}
+.climate-controls select option{color:#050713}
+.analysis-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:12px;
+  margin-top:16px;
+}
+.analysis-grid div{
+  border-radius:18px;
+  padding:13px;
+  background:rgba(255,255,255,.075);
+  border:1px solid var(--line);
+}
+.analysis-grid b{
+  display:block;
+  color:#67e8f9;
+  text-transform:uppercase;
+  letter-spacing:.08em;
+  font-size:11px;
+  margin-bottom:6px;
+}
+.analysis-grid span{
+  display:block;
+  color:var(--text);
+  font-size:13px;
+  font-weight:760;
+  line-height:1.45;
+}
+.city-more-note{
+  margin-top:14px;
+  border-radius:20px;
+  padding:14px;
+  background:rgba(134,239,172,.10);
+  border:1px solid rgba(134,239,172,.22);
+  color:#bbf7d0;
+  font-weight:850;
+}
+@media(max-width:900px){
+  .area-grid,.climate-controls,.analysis-grid{grid-template-columns:1fr}
+}
+
 </style>
 </head>
 <body>
@@ -282,6 +385,7 @@ footer{border-top:1px solid var(--line);padding:28px 0;text-align:center;color:v
       <a href="#contact">Waitlist</a>
     </nav>
     <div class="header-actions">
+      <select id="currencySelect" class="currency-select" title="Currency"><option value="USD">USD</option><option value="INR">INR</option><option value="AED">AED</option><option value="EUR">EUR</option><option value="GBP">GBP</option><option value="SGD">SGD</option><option value="CAD">CAD</option></select>
       <button id="themeToggle" class="theme-toggle" type="button">Light</button>
       <a class="start" href="#quiz">Start</a>
     </div>
@@ -299,8 +403,8 @@ footer{border-top:1px solid var(--line);padding:28px 0;text-align:center;color:v
         <a class="btn ghost" href="#cities">Explore Cities</a>
       </div>
       <div class="metrics">
-        <div class="metric"><strong>20+</strong><span>advanced features</span></div>
-        <div class="metric"><strong>10</strong><span>city reports</span></div>
+        <div class="metric"><strong>25+</strong><span>advanced features</span></div>
+        <div class="metric"><strong>20+</strong><span>city reports</span></div>
         <div class="metric"><strong>100%</strong><span>static HTML</span></div>
         <div class="metric"><strong>Fast</strong><span>GitHub ready</span></div>
       </div>
@@ -427,7 +531,7 @@ footer{border-top:1px solid var(--line);padding:28px 0;text-align:center;color:v
   </section>
 
   <section id="weather">
-    <div class="head"><div><span class="micro">Weather matcher</span><h2>Choose your climate.</h2></div><p>Pick a weather preference and get recommended cities.</p></div>
+    <div class="head"><div><span class="micro">Weather matcher</span><h2>Choose your climate.</h2></div><p>Pick a climate, then choose from a dropdown list of recommended cities to see exact weather information.</p></div>
     <div class="grid4">
       <button class="card weatherBtn" data-weather="hot"><h3>Hot + sunny</h3><p>Dubai, Abu Dhabi, Doha</p></button>
       <button class="card weatherBtn" data-weather="mild"><h3>Mild</h3><p>Lisbon, Barcelona, Porto</p></button>
@@ -528,46 +632,89 @@ footer{border-top:1px solid var(--line);padding:28px 0;text-align:center;color:v
 
 <footer>Built by Ayaan Shah · Settly © 2026 · Super HTML Build</footer>
 
+
 <script>
+const currencyRates = {
+  USD:{symbol:"$", rate:1, suffix:""},
+  INR:{symbol:"₹", rate:83.2, suffix:""},
+  AED:{symbol:"AED ", rate:3.67, suffix:""},
+  EUR:{symbol:"€", rate:0.92, suffix:""},
+  GBP:{symbol:"£", rate:0.79, suffix:""},
+  SGD:{symbol:"S$", rate:1.35, suffix:""},
+  CAD:{symbol:"C$", rate:1.36, suffix:""}
+};
+let currentCurrency = localStorage.getItem("settlyCurrency") || "USD";
+
 const cities = [
-  {name:"Dubai Marina", country:"UAE", lifestyle:"Luxury", region:"Middle East", cost:3700, score:96, visa:82, safety:95, weather:"Hot sunny desert climate; mild winters.", climate:"hot", taxes:"Often no personal income tax for many residents; VAT and fees may apply.", area:"Dubai Marina, Downtown Dubai, JBR", hotel:"Marina premium apartment-hotel", flight:"Mumbai → Dubai", challenge:"High rent, hot summers, visa pathway and deposits."},
-  {name:"Singapore", country:"Singapore", lifestyle:"Career", region:"Asia", cost:4300, score:93, visa:78, safety:96, weather:"Warm, humid and rainy tropical weather.", climate:"beach", taxes:"Progressive income tax and GST may apply.", area:"Marina Bay, Orchard, Tanjong Pagar", hotel:"Central business hotel", flight:"Delhi → Singapore", challenge:"High rent, strict rules, work pass requirements."},
-  {name:"Goa", country:"India", lifestyle:"Beach", region:"India", cost:1200, score:82, visa:90, safety:79, weather:"Tropical beach weather with monsoon season.", climate:"beach", taxes:"Income tax depends on slab and residency.", area:"Panjim, Assagao, Anjuna, South Goa", hotel:"Beach resort", flight:"Domestic beach flight", challenge:"Monsoon, transport, tourist pricing and healthcare access."},
-  {name:"Lisbon", country:"Portugal", lifestyle:"Culture", region:"Europe", cost:2800, score:89, visa:61, safety:87, weather:"Mild Mediterranean weather.", climate:"mild", taxes:"Progressive income tax and social contributions may apply.", area:"Alfama, Chiado, Baixa, Avenida", hotel:"Alfama boutique hotel", flight:"Mumbai → Lisbon", challenge:"Visa paperwork, housing demand, language and taxes."},
-  {name:"Toronto", country:"Canada", lifestyle:"Family", region:"North America", cost:3600, score:86, visa:52, safety:87, weather:"Cold winters and warm summers.", climate:"cold", taxes:"Federal and provincial taxes may apply.", area:"Downtown, North York, Mississauga", hotel:"Downtown hotel", flight:"Mumbai → Toronto", challenge:"Cold winters, high rent, immigration requirements."},
-  {name:"New York", country:"USA", lifestyle:"Career", region:"North America", cost:5200, score:90, visa:48, safety:78, weather:"Cold winters and hot humid summers.", climate:"cold", taxes:"Federal, state and city taxes may apply.", area:"Manhattan, Brooklyn, Queens", hotel:"Manhattan hotel", flight:"Mumbai → New York", challenge:"Very high costs, visa difficulty, fast pace."},
-  {name:"Bengaluru", country:"India", lifestyle:"Career", region:"India", cost:1800, score:85, visa:90, safety:82, weather:"Milder weather than many Indian metros.", climate:"mild", taxes:"Income tax depends on slab and residency.", area:"Indiranagar, Whitefield, Koramangala", hotel:"Indiranagar hotel", flight:"Domestic tech-city flight", challenge:"Traffic, rent growth, commute planning."},
-  {name:"Rishikesh", country:"India", lifestyle:"Spiritual", region:"India", cost:1100, score:79, visa:90, safety:82, weather:"Pleasant winters, warm summers and monsoon.", climate:"mild", taxes:"Income tax depends on slab and residency.", area:"Tapovan, Lakshman Jhula, Swarg Ashram", hotel:"River-view stay", flight:"Flight via Dehradun", challenge:"Limited big-city jobs, tourist crowds, monsoon."},
-  {name:"Zurich", country:"Switzerland", lifestyle:"Luxury", region:"Europe", cost:5500, score:90, visa:50, safety:95, weather:"Cold winters and warm summers.", climate:"cold", taxes:"Federal, cantonal and municipal taxes may apply.", area:"Lake Zurich, Old Town, Enge", hotel:"Luxury city hotel", flight:"Mumbai → Zurich", challenge:"Very high cost, strict visas, competitive housing."},
-  {name:"Bali", country:"Indonesia", lifestyle:"Beach", region:"Asia", cost:1800, score:83, visa:76, safety:76, weather:"Tropical wet and dry seasons.", climate:"beach", taxes:"Tax depends on residency and income source.", area:"Canggu, Ubud, Uluwatu", hotel:"Canggu villa stay", flight:"Mumbai → Bali", challenge:"Visa rules, internet variation, rainy season."}
+  {name:"Dubai Marina", country:"UAE", lifestyle:"Luxury", region:"Middle East", cost:3700, score:96, visa:82, safety:95, climate:"hot", weather:"Hot sunny desert climate; summer often reaches 38–45°C, winter is mild around 20–28°C.", taxes:"Often no personal income tax for many residents; VAT and fees may apply.", area:"Dubai Marina, Downtown Dubai, JBR", hotel:"Marina premium apartment-hotel", flight:"Mumbai → Dubai", challenge:"High rent, hot summers, visa pathway and deposits.", schools:"Dubai British School, GEMS Wellington", hospitals:"Mediclinic Parkview, Saudi German Hospital", areas:[["Dubai Marina",2200,3600,"Luxury apartments, metro/tram, beach access, restaurants","High safety"],["JBR",2400,3900,"Beachfront lifestyle, cafes, hotels, nightlife","High safety"],["Business Bay",1800,3100,"Business district, canal, office access","Good safety"],["Deira",900,1700,"Lower rent, markets, metro, old Dubai","Moderate safety"]]},
+  {name:"Abu Dhabi", country:"UAE", lifestyle:"Family", region:"Middle East", cost:3400, score:92, visa:80, safety:94, climate:"hot", weather:"Hot desert climate; summer is very hot, winter is calmer and comfortable.", taxes:"VAT and local fees may apply; income tax is often not applied to individuals.", area:"Corniche, Al Reem Island, Yas Island", hotel:"Corniche family hotel", flight:"Delhi → Abu Dhabi", challenge:"Car dependency, heat, schooling costs.", schools:"Cranleigh Abu Dhabi, Raha International School", hospitals:"Cleveland Clinic Abu Dhabi, Burjeel", areas:[["Al Reem Island",1700,3000,"Modern towers, malls, family facilities","High safety"],["Corniche",1900,3400,"Waterfront, parks, premium lifestyle","High safety"],["Khalifa City",1200,2200,"Villas, family life, schools","High safety"],["Yas Island",1800,3300,"Entertainment, hotels, newer apartments","High safety"]]},
+  {name:"Singapore", country:"Singapore", lifestyle:"Career", region:"Asia", cost:4300, score:93, visa:78, safety:96, climate:"beach", weather:"Tropical, warm and humid year-round; usually 25–32°C with frequent rain.", taxes:"Progressive income tax and GST may apply.", area:"Marina Bay, Orchard, Tanjong Pagar", hotel:"Central business hotel", flight:"Delhi → Singapore", challenge:"High rent, strict rules, work pass requirements.", schools:"UWCSEA, Tanglin Trust School", hospitals:"Singapore General Hospital, Mount Elizabeth", areas:[["Tanjong Pagar",2600,4300,"CBD access, MRT, cafes, business lifestyle","Very high safety"],["Orchard",3000,5200,"Shopping, premium apartments, central location","Very high safety"],["Queenstown",1900,3300,"Residential, MRT, schools, parks","Very high safety"],["Jurong East",1500,2800,"Business hub, malls, lower cost","Very high safety"]]},
+  {name:"Goa", country:"India", lifestyle:"Beach", region:"India", cost:1200, score:82, visa:90, safety:79, climate:"beach", weather:"Tropical coastal climate; hot and humid most of the year, heavy monsoon from June to September.", taxes:"Income tax depends on slab and residency.", area:"Panjim, Assagao, Anjuna, South Goa", hotel:"Beach resort", flight:"Domestic beach flight", challenge:"Monsoon, transport, tourist pricing and healthcare access.", schools:"Sharada Mandir, Sunshine Worldwide School", hospitals:"Manipal Hospital Goa, Healthway Hospital", areas:[["Panjim",450,900,"City services, hospitals, schools, cafes","Good safety"],["Assagao",700,1400,"Trendy villas, cafes, quiet roads","Good safety"],["Anjuna",600,1300,"Beach, nightlife, tourist energy","Moderate safety"],["South Goa",500,1100,"Calm beaches, resorts, peaceful lifestyle","Good safety"]]},
+  {name:"Mumbai", country:"India", lifestyle:"Career", region:"India", cost:1900, score:81, visa:90, safety:78, climate:"beach", weather:"Humid coastal weather; heavy monsoon, warm winters, hot summers around 30–35°C.", taxes:"Income tax depends on slab and residency.", area:"Bandra, Powai, Lower Parel, Navi Mumbai", hotel:"Bandra hotel", flight:"Domestic / international flight", challenge:"High rent, traffic, monsoon flooding, crowded trains.", schools:"Dhirubhai Ambani International, Bombay Scottish", hospitals:"Kokilaben, Lilavati, Hinduja", areas:[["Bandra",1200,2600,"Premium lifestyle, cafes, schools, sea access","Good safety"],["Powai",900,1900,"Tech offices, lake, gated societies","Good safety"],["Lower Parel",1300,2800,"Corporate hubs, malls, nightlife","Good safety"],["Navi Mumbai",500,1200,"Lower rent, planned areas, family living","Good safety"]]},
+  {name:"Delhi", country:"India", lifestyle:"Career", region:"India", cost:1700, score:80, visa:90, safety:74, climate:"hot", weather:"Very hot summers, cool winters, monsoon season, and air quality concerns in winter.", taxes:"Income tax depends on slab and residency.", area:"South Delhi, Connaught Place, Dwarka, Noida/Gurugram nearby", hotel:"Aerocity hotel", flight:"Domestic / international flight", challenge:"Air pollution, heat, traffic, safety varies by area.", schools:"Modern School, DPS RK Puram", hospitals:"AIIMS, Max Healthcare, Apollo", areas:[["South Delhi",900,2200,"Premium colonies, markets, schools","Moderate to good safety"],["Dwarka",450,1100,"Metro, family societies, schools","Good safety"],["Connaught Place",1000,2400,"Central business access, metro","Moderate safety"],["Rohini",350,900,"Lower cost, family areas, metro","Moderate safety"]]},
+  {name:"Bengaluru", country:"India", lifestyle:"Career", region:"India", cost:1800, score:85, visa:90, safety:82, climate:"mild", weather:"Milder weather than many Indian metros; usually 18–30°C with pleasant evenings and monsoon rain.", taxes:"Income tax depends on slab and residency.", area:"Indiranagar, Whitefield, Koramangala", hotel:"Indiranagar hotel", flight:"Domestic tech-city flight", challenge:"Traffic, rent growth, commute planning.", schools:"Inventure Academy, National Public School", hospitals:"Manipal Hospital, Sakra World Hospital", areas:[["Indiranagar",900,1900,"Cafes, nightlife, metro, premium rentals","Good safety"],["Whitefield",650,1400,"Tech parks, malls, gated societies","Good safety"],["Koramangala",800,1700,"Startups, cafes, student energy","Good safety"],["Electronic City",450,1000,"Tech jobs, lower rent, longer commute","Moderate to good safety"]]},
+  {name:"Hyderabad", country:"India", lifestyle:"Career", region:"India", cost:1600, score:82, visa:90, safety:80, climate:"hot", weather:"Hot summers, moderate winters, monsoon rains; usually drier than coastal metros.", taxes:"Income tax depends on slab and residency.", area:"HITEC City, Gachibowli, Jubilee Hills", hotel:"HITEC City hotel", flight:"Domestic review flight", challenge:"Heat, commute, rapid rent growth near tech hubs.", schools:"Oakridge, Chirec International", hospitals:"Apollo, AIG Hospitals", areas:[["HITEC City",700,1500,"Tech jobs, malls, offices, metro access","Good safety"],["Gachibowli",650,1400,"IT corridor, gated communities, schools","Good safety"],["Jubilee Hills",1200,2600,"Luxury, restaurants, premium homes","Good safety"],["Madhapur",600,1300,"Tech access, apartments, cafes","Good safety"]]},
+  {name:"Pune", country:"India", lifestyle:"Student", region:"India", cost:1500, score:80, visa:90, safety:81, climate:"mild", weather:"Warm climate with pleasant evenings, monsoon season, and milder winters.", taxes:"Income tax depends on slab and residency.", area:"Koregaon Park, Kalyani Nagar, Hinjewadi", hotel:"Koregaon Park hotel", flight:"Domestic review flight", challenge:"Traffic, construction, commute from IT areas.", schools:"Symbiosis schools, Vibgyor", hospitals:"Ruby Hall Clinic, Jehangir Hospital", areas:[["Koregaon Park",700,1500,"Cafes, premium lifestyle, expat vibe","Good safety"],["Hinjewadi",450,1000,"IT parks, lower rent, long commute","Moderate safety"],["Kalyani Nagar",700,1400,"Malls, restaurants, offices","Good safety"],["Wakad",450,950,"Family apartments, IT access","Good safety"]]},
+  {name:"Chennai", country:"India", lifestyle:"Family", region:"India", cost:1500, score:78, visa:90, safety:77, climate:"hot", weather:"Hot and humid coastal weather; intense summers and monsoon rains.", taxes:"Income tax depends on slab and residency.", area:"Adyar, T Nagar, OMR, Anna Nagar", hotel:"T Nagar hotel", flight:"Domestic review flight", challenge:"Heat, humidity, traffic, flooding in monsoon pockets.", schools:"PSBB, Chettinad Vidyashram", hospitals:"Apollo, MIOT International", areas:[["Adyar",550,1200,"Schools, calm streets, beach nearby","Good safety"],["OMR",400,900,"IT corridor, gated societies, value rentals","Good safety"],["T Nagar",500,1100,"Shopping, central access, busy roads","Moderate safety"],["Anna Nagar",550,1200,"Family areas, parks, schools","Good safety"]]},
+  {name:"Ahmedabad", country:"India", lifestyle:"Business", region:"India", cost:1200, score:77, visa:90, safety:76, climate:"hot", weather:"Hot dry summers, mild winters, and monsoon season.", taxes:"Income tax depends on slab and residency.", area:"Prahlad Nagar, Satellite, SG Highway", hotel:"Business hotel", flight:"Domestic review flight", challenge:"Hot summers, car dependency, limited nightlife.", schools:"Udgam, Anand Niketan", hospitals:"Sterling, Zydus Hospital", areas:[["Prahlad Nagar",450,1000,"Business areas, cafes, offices","Good safety"],["Satellite",400,900,"Family housing, schools, markets","Good safety"],["SG Highway",450,1100,"Corporate access, malls, hotels","Good safety"],["Navrangpura",350,850,"Central access, colleges, value rentals","Moderate safety"]]},
+  {name:"Jaipur", country:"India", lifestyle:"Culture", region:"India", cost:1100, score:76, visa:90, safety:76, climate:"hot", weather:"Hot semi-arid climate, very warm summers and cool winters.", taxes:"Income tax depends on slab and residency.", area:"C-Scheme, Malviya Nagar, Vaishali Nagar", hotel:"Heritage hotel", flight:"Domestic review flight", challenge:"Heat, tourism crowds, fewer global job hubs.", schools:"Maharani Gayatri Devi, Jayshree Periwal", hospitals:"Fortis Jaipur, EHCC", areas:[["C-Scheme",450,1000,"Central, cafes, offices, premium feel","Good safety"],["Malviya Nagar",350,800,"Malls, airport access, family areas","Good safety"],["Vaishali Nagar",300,750,"Affordable, residential, schools","Good safety"],["Jagatpura",250,650,"Lower cost, new apartments, student areas","Moderate safety"]]},
+  {name:"Kochi", country:"India", lifestyle:"Beach", region:"India", cost:1300, score:79, visa:90, safety:80, climate:"beach", weather:"Tropical coastal weather with heavy monsoon, humid summers and warm winters.", taxes:"Income tax depends on slab and residency.", area:"Fort Kochi, Marine Drive, Kakkanad", hotel:"Waterfront hotel", flight:"Domestic review flight", challenge:"Monsoon, humidity, slower job market outside IT zones.", schools:"Choice School, Rajagiri", hospitals:"Aster Medcity, Amrita Hospital", areas:[["Fort Kochi",400,1000,"Heritage, cafes, tourism, coastal vibe","Good safety"],["Kakkanad",350,850,"IT parks, value rentals, apartments","Good safety"],["Marine Drive",550,1200,"Waterfront, central access, premium homes","Good safety"],["Edappally",400,900,"Mall access, metro, family areas","Good safety"]]},
+  {name:"Chandigarh", country:"India", lifestyle:"Family", region:"India", cost:1400, score:82, visa:90, safety:86, climate:"mild", weather:"Hot summers, cool winters and monsoon; cleaner and more planned than many cities.", taxes:"Income tax depends on slab and residency.", area:"Sector 17, Sector 8, Mohali, Panchkula", hotel:"Sector 17 hotel", flight:"Domestic review flight", challenge:"Limited global career options compared with metros.", schools:"St. John’s, Strawberry Fields", hospitals:"PGIMER, Fortis Mohali", areas:[["Sector 8",600,1300,"Premium, central, calm roads","High safety"],["Sector 17",500,1200,"Central markets, hotels, offices","High safety"],["Mohali",350,850,"IT parks, newer apartments, value","Good safety"],["Panchkula",350,800,"Family living, parks, quieter areas","High safety"]]},
+  {name:"Lisbon", country:"Portugal", lifestyle:"Culture", region:"Europe", cost:2800, score:89, visa:61, safety:87, climate:"mild", weather:"Mild Mediterranean weather; summers around 26–32°C, winters around 9–16°C.", taxes:"Progressive income tax and social contributions may apply.", area:"Alfama, Chiado, Baixa, Avenida", hotel:"Alfama boutique hotel", flight:"Mumbai → Lisbon", challenge:"Visa paperwork, housing demand, language and taxes.", schools:"United Lisbon, St. Julian’s", hospitals:"Hospital da Luz, CUF", areas:[["Alfama",1000,1900,"Historic, walkable, tourism, culture","Good safety"],["Chiado",1300,2400,"Premium central area, cafes, shopping","Good safety"],["Parque das Nações",1100,2100,"Modern apartments, waterfront, family","High safety"],["Amadora",700,1300,"Lower cost, transit access","Moderate safety"]]},
+  {name:"Toronto", country:"Canada", lifestyle:"Family", region:"North America", cost:3600, score:86, visa:52, safety:87, climate:"cold", weather:"Cold snowy winters, warm summers; winter can be below 0°C.", taxes:"Federal and provincial taxes may apply.", area:"Downtown, North York, Mississauga", hotel:"Downtown hotel", flight:"Mumbai → Toronto", challenge:"Cold winters, high rent, immigration requirements.", schools:"University of Toronto Schools, Havergal", hospitals:"Toronto General, SickKids", areas:[["Downtown",1800,3200,"Jobs, transit, condos, nightlife","Good safety"],["North York",1400,2500,"Family, subway, schools, malls","Good safety"],["Mississauga",1200,2200,"Family suburbs, airport access, value","Good safety"],["Scarborough",1000,1900,"Lower rent, diverse communities, transit","Moderate safety"]]},
+  {name:"New York", country:"USA", lifestyle:"Career", region:"North America", cost:5200, score:90, visa:48, safety:78, climate:"cold", weather:"Cold winters, hot humid summers, four clear seasons.", taxes:"Federal, state and city taxes may apply.", area:"Manhattan, Brooklyn, Queens", hotel:"Manhattan hotel", flight:"Mumbai → New York", challenge:"Very high costs, visa difficulty, fast pace.", schools:"NYU, Columbia area schools", hospitals:"Mount Sinai, NYU Langone", areas:[["Manhattan",2800,5200,"Career, culture, premium access","Variable safety"],["Brooklyn",1900,3600,"Creative, neighborhoods, restaurants","Good safety varies"],["Queens",1400,2700,"Diverse, better value, airport access","Moderate to good"],["Jersey City",1600,3100,"Manhattan access, newer apartments","Good safety"]]},
+  {name:"Zurich", country:"Switzerland", lifestyle:"Luxury", region:"Europe", cost:5500, score:90, visa:50, safety:95, climate:"cold", weather:"Cold winters, warm summers, clean air and mountain access.", taxes:"Federal, cantonal and municipal taxes may apply.", area:"Lake Zurich, Old Town, Enge", hotel:"Luxury city hotel", flight:"Mumbai → Zurich", challenge:"Very high cost, strict visas, competitive housing.", schools:"Zurich International School", hospitals:"University Hospital Zurich", areas:[["Enge",2400,4300,"Lake access, premium homes, central","Very high safety"],["Old Town",2200,4000,"Historic, walkable, culture","Very high safety"],["Oerlikon",1600,3000,"Business hub, better value, transit","Very high safety"],["Altstetten",1400,2600,"Value area, transit, apartments","Very high safety"]]},
+  {name:"Bali", country:"Indonesia", lifestyle:"Beach", region:"Asia", cost:1800, score:83, visa:76, safety:76, climate:"beach", weather:"Tropical wet and dry seasons; warm year-round around 24–32°C.", taxes:"Tax depends on residency and income source.", area:"Canggu, Ubud, Uluwatu", hotel:"Canggu villa stay", flight:"Mumbai → Bali", challenge:"Visa rules, internet variation, rainy season.", schools:"Green School Bali, Canggu Community School", hospitals:"BIMC Hospital, Siloam", areas:[["Canggu",700,1600,"Remote work, cafes, beach, villas","Moderate safety"],["Ubud",500,1200,"Wellness, nature, culture","Good safety"],["Uluwatu",650,1500,"Cliffs, beaches, surf lifestyle","Moderate safety"],["Denpasar",350,850,"Lower cost, city services, hospitals","Moderate safety"]]}
 ];
 
 const $ = (id) => document.getElementById(id);
-const money = (n) => "$" + Number(n || 0).toLocaleString();
+function money(n) {
+  const c = currencyRates[currentCurrency] || currencyRates.USD;
+  const converted = Math.round(Number(n || 0) * c.rate);
+  return c.symbol + converted.toLocaleString() + c.suffix;
+}
+function usdFromDisplayed(n) {
+  const c = currencyRates[currentCurrency] || currencyRates.USD;
+  return Number(n || 0) / c.rate;
+}
 
-function pickCity({budget, desired, lifestyle, weather, visaPref, priorities, extra}) {
-  const text = `${desired} ${lifestyle} ${weather} ${priorities.join(" ")} ${extra}`.toLowerCase();
+function pickCity(user) {
+  const text = `${user.desired} ${user.lifestyle} ${user.weather} ${user.visaPref} ${user.priorities.join(" ")} ${user.extra} ${user.current}`.toLowerCase();
   let scored = cities.map(c => {
     let s = c.score;
-    if (text.includes(c.name.toLowerCase()) || text.includes(c.country.toLowerCase())) s += 18;
-    if (c.lifestyle.toLowerCase().includes(lifestyle)) s += 10;
-    if (lifestyle === "beach" && c.lifestyle === "Beach") s += 14;
-    if (lifestyle === "family" && (c.lifestyle === "Family" || c.safety > 86)) s += 12;
-    if (lifestyle === "luxury" && c.lifestyle === "Luxury") s += 14;
-    if (lifestyle === "career" && c.lifestyle === "Career") s += 13;
-    if (lifestyle === "spiritual" && c.lifestyle === "Spiritual") s += 16;
-    if (lifestyle === "culture" && (c.region === "Europe" || c.lifestyle === "Culture")) s += 12;
-    if (weather !== "any" && c.climate === weather) s += 9;
-    if (visaPref === "easy" && c.visa >= 80) s += 12;
-    if (visaPref === "hard" && c.score >= 90) s += 5;
-    if (budget >= c.cost) s += 12;
-    else s -= Math.min(20, Math.round((c.cost - budget) / 250));
-    if (priorities.includes("safety")) s += Math.round((c.safety - 75) / 4);
-    if (priorities.includes("visa")) s += Math.round((c.visa - 55) / 5);
-    if (priorities.includes("budget") && c.cost <= budget * 0.75) s += 8;
-    if (priorities.includes("career") && c.lifestyle === "Career") s += 8;
-    if (priorities.includes("luxury") && c.lifestyle === "Luxury") s += 8;
-    return {...c, finalScore: Math.max(58, Math.min(98, s))};
+    let reasons = [];
+
+    if (text.includes(c.name.toLowerCase()) || text.includes(c.country.toLowerCase())) { s += 22; reasons.push("you mentioned this place directly"); }
+    if (c.lifestyle.toLowerCase().includes(user.lifestyle)) { s += 12; reasons.push("it matches your lifestyle"); }
+    if (user.lifestyle === "beach" && c.climate === "beach") { s += 12; reasons.push("it fits your beach/tropical preference"); }
+    if (user.lifestyle === "family" && c.safety >= 85) { s += 10; reasons.push("it has strong safety/family fit"); }
+    if (user.lifestyle === "luxury" && c.lifestyle === "Luxury") { s += 14; reasons.push("it fits a luxury lifestyle"); }
+    if (user.lifestyle === "career" && (c.lifestyle === "Career" || c.lifestyle === "Business")) { s += 13; reasons.push("it fits career/business goals"); }
+    if (user.lifestyle === "spiritual" && c.lifestyle === "Spiritual") { s += 16; reasons.push("it matches calm/spiritual living"); }
+    if (user.lifestyle === "culture" && (c.region === "Europe" || c.lifestyle === "Culture")) { s += 12; reasons.push("it fits culture and lifestyle"); }
+
+    if (user.weather !== "any" && c.climate === user.weather) { s += 11; reasons.push("it matches your weather preference"); }
+    if (user.visaPref === "easy" && c.visa >= 80) { s += 14; reasons.push("it has easier visa/domestic movement fit"); }
+    if (user.visaPref === "medium" && c.visa >= 60) { s += 7; reasons.push("visa difficulty is moderate or better"); }
+    if (user.visaPref === "hard" && c.score >= 88) { s += 5; reasons.push("you are open to difficult but high-value destinations"); }
+
+    if (user.budget >= c.cost) { s += 14; reasons.push("your budget can cover the estimated monthly cost"); }
+    else { s -= Math.min(26, Math.round((c.cost - user.budget) / 200)); reasons.push("budget may be tight here"); }
+
+    if (user.priorities.includes("safety")) s += Math.round((c.safety - 72) / 4);
+    if (user.priorities.includes("visa")) s += Math.round((c.visa - 50) / 5);
+    if (user.priorities.includes("budget") && c.cost <= user.budget * 0.8) { s += 9; reasons.push("it leaves more budget room"); }
+    if (user.priorities.includes("career") && (c.lifestyle === "Career" || c.lifestyle === "Business")) s += 8;
+    if (user.priorities.includes("family") && c.safety >= 84) s += 8;
+    if (user.priorities.includes("weather") && c.climate === user.weather) s += 7;
+    if (user.priorities.includes("travel") && ["Dubai Marina","Singapore","Mumbai","Delhi","New York"].includes(c.name)) s += 5;
+    if (user.priorities.includes("luxury") && c.lifestyle === "Luxury") s += 8;
+
+    if (user.extra.toLowerCase().includes("school") && c.schools) { s += 4; reasons.push("school options are available"); }
+    if (user.extra.toLowerCase().includes("hospital") && c.hospitals) { s += 4; reasons.push("hospital access is strong"); }
+    if (user.extra.toLowerCase().includes("internet") && ["Bengaluru","Singapore","Dubai Marina","Hyderabad","Pune"].includes(c.name)) { s += 4; reasons.push("internet/work infrastructure is strong"); }
+
+    return {...c, finalScore: Math.max(55, Math.min(98, s)), reasons};
   });
   scored.sort((a,b)=>b.finalScore-a.finalScore);
   return scored[0];
@@ -575,17 +722,17 @@ function pickCity({budget, desired, lifestyle, weather, visaPref, priorities, ex
 
 function animateScore(el, target) {
   let n = 0;
-  const t = setInterval(() => {
+  const timer = setInterval(() => {
     n += 2;
-    if (n >= target) { n = target; clearInterval(t); }
+    if (n >= target) { n = target; clearInterval(timer); }
     el.textContent = n + "%";
-  }, 14);
+  }, 12);
 }
 
 function renderResult(match, user) {
   $("quizResult").classList.add("show");
   $("matchCity").textContent = match.name + ", " + match.country;
-  $("matchSummary").textContent = `${user.name}, Settly recommends ${match.name} based on your budget, lifestyle, weather preference, visa needs and priorities.`;
+  $("matchSummary").textContent = `${user.name}, Settly recommends ${match.name} because ${match.reasons.slice(0,4).join(", ")}.`;
   $("matchTag1").textContent = match.lifestyle;
   $("matchTag2").textContent = match.region;
   $("matchTag3").textContent = match.safety + "% safety";
@@ -596,13 +743,26 @@ function renderResult(match, user) {
   $("weatherDetails").textContent = match.weather;
   $("areaDetails").textContent = match.area;
   $("tripDetails").textContent = `${match.hotel}; suggested route: ${match.flight}.`;
-  animateScore($("matchScore"), match.finalScore);
 
+  let analysis = document.getElementById("tailoredAnalysis");
+  if (!analysis) {
+    analysis = document.createElement("div");
+    analysis.id = "tailoredAnalysis";
+    analysis.className = "analysis-grid";
+    $("quizResult").appendChild(analysis);
+  }
+  analysis.innerHTML = `
+    <div><b>Budget fit</b><span>${user.budget >= match.cost ? "Comfortable" : "Tight"} — your budget is ${money(user.budget)} vs estimated ${money(match.cost)}/mo.</span></div>
+    <div><b>Priorities used</b><span>${user.priorities.length ? user.priorities.join(", ") : "No priorities selected"}.</span></div>
+    <div><b>Local amenities</b><span>Schools: ${match.schools}. Hospitals: ${match.hospitals}.</span></div>
+    <div><b>Why this match</b><span>${match.reasons.slice(0,5).join("; ")}.</span></div>
+  `;
+  animateScore($("matchScore"), match.finalScore);
   $("dashName").textContent = user.name;
   $("dashBudget").textContent = money(user.budget);
   $("dashCurrent").textContent = user.current;
   $("dashMatch").textContent = match.name;
-  localStorage.setItem("settlyProfile", JSON.stringify({user, match}));
+  localStorage.setItem("settlyProfile", JSON.stringify({user, matchName:match.name}));
 }
 
 $("relocationForm").addEventListener("submit", (e) => {
@@ -623,10 +783,10 @@ $("relocationForm").addEventListener("submit", (e) => {
   const wrap = $("progressWrap"), fill = $("progressFill"), text = $("progressText");
   wrap.classList.add("show");
   $("quizResult").classList.remove("show");
-  const steps = ["Analyzing budget...", "Checking visa difficulty...", "Comparing lifestyle...", "Reviewing weather...", "Finding best city..."];
+  const steps = ["Analyzing budget...", "Checking visa difficulty...", "Reviewing current city and desired destination...", "Comparing lifestyle and priorities...", "Checking schools, hospitals and safety...", "Finding best city..."];
   let i = 0;
   const timer = setInterval(() => {
-    fill.style.width = ((i + 1) * 20) + "%";
+    fill.style.width = ((i + 1) * (100/steps.length)) + "%";
     text.textContent = steps[i] || "Done";
     i++;
     if (i >= steps.length) {
@@ -638,7 +798,7 @@ $("relocationForm").addEventListener("submit", (e) => {
         $("quizResult").scrollIntoView({behavior:"smooth", block:"start"});
       }, 250);
     }
-  }, 330);
+  }, 280);
 });
 
 function renderCities() {
@@ -647,10 +807,10 @@ function renderCities() {
   const maxBudget = Number($("cityBudgetFilter").value || 0);
   const favs = JSON.parse(localStorage.getItem("settlyFavs") || "[]");
   const filtered = cities.filter(c => {
-    const text = `${c.name} ${c.country} ${c.region} ${c.lifestyle} ${c.weather} ${c.challenge}`.toLowerCase();
+    const text = `${c.name} ${c.country} ${c.region} ${c.lifestyle} ${c.weather} ${c.challenge} ${c.area} ${c.schools} ${c.hospitals}`.toLowerCase();
     return (!q || text.includes(q)) && (!lifestyle || c.lifestyle === lifestyle) && (!maxBudget || c.cost <= maxBudget);
   });
-  $("cityCount").textContent = `Showing ${filtered.length} city${filtered.length === 1 ? "" : "ies"}`;
+  $("cityCount").textContent = `Showing ${filtered.length} city${filtered.length === 1 ? "" : "ies"} with detailed reports`;
   $("cityGrid").innerHTML = filtered.map((c, idx) => `
     <details class="city-card glass">
       <summary>
@@ -660,7 +820,7 @@ function renderCities() {
         <p>${c.lifestyle} lifestyle · around ${money(c.cost)}/mo</p>
         <div class="tags"><em>${money(c.cost)}/mo</em><em>${c.visa}% visa</em><em>${c.safety}% safety</em></div>
         <button class="favorite-btn ${favs.includes(c.name) ? "active" : ""}" type="button" onclick="toggleFavorite('${c.name}')">${favs.includes(c.name) ? "♥ Saved" : "♡ Save"}</button>
-        <strong class="open">Open report</strong>
+        <strong class="open">Open detailed report</strong>
       </summary>
       <div class="city-report">
         <div class="report-grid">
@@ -668,8 +828,13 @@ function renderCities() {
           <div><b>Taxes</b><span>${c.taxes}</span></div>
           <div><b>Visa</b><span>${c.visa}% demo chance. Check official rules.</span></div>
           <div><b>Challenge</b><span>${c.challenge}</span></div>
+          <div><b>Schools</b><span>${c.schools}</span></div>
+          <div><b>Hospitals</b><span>${c.hospitals}</span></div>
           <div><b>Best areas</b><span>${c.area}</span></div>
           <div><b>Hotel + flight</b><span>${c.hotel}; ${c.flight}</span></div>
+        </div>
+        <div class="area-grid">
+          ${c.areas.map(a=>`<div class="area-card"><b>${a[0]}</b><span>Rent: ${money(a[1])}–${money(a[2])}/mo</span><span>${a[3]}</span><em>${a[4]}</em></div>`).join("")}
         </div>
       </div>
     </details>
@@ -683,12 +848,10 @@ function toggleFavorite(name) {
   localStorage.setItem("settlyFavs", JSON.stringify(favs));
   renderCities();
 }
-
 function renderFavorites() {
   const favs = JSON.parse(localStorage.getItem("settlyFavs") || "[]");
   $("favoritesList").textContent = favs.length ? favs.join(" · ") : "No favorites yet. Tap a heart on any city card.";
 }
-
 ["citySearch","cityFilter","cityBudgetFilter"].forEach(id => $(id).addEventListener("input", renderCities));
 
 function populateCompare() {
@@ -699,7 +862,6 @@ function populateCompare() {
   });
   renderCompare();
 }
-
 function renderCompare() {
   const selected = [$("compare1").value, $("compare2").value, $("compare3").value].map(n=>cities.find(c=>c.name===n));
   const rows = [
@@ -708,6 +870,8 @@ function renderCompare() {
     ["Monthly cost", ...selected.map(c=>money(c.cost))],
     ["Safety", ...selected.map(c=>c.safety + "%")],
     ["Visa", ...selected.map(c=>c.visa + "%")],
+    ["Schools", ...selected.map(c=>c.schools)],
+    ["Hospitals", ...selected.map(c=>c.hospitals)],
     ["Weather", ...selected.map(c=>c.weather)],
     ["Challenge", ...selected.map(c=>c.challenge)]
   ];
@@ -717,7 +881,9 @@ function renderCompare() {
 document.querySelectorAll(".pin").forEach(pin => {
   pin.addEventListener("click", () => {
     const c = cities.find(x=>x.name===pin.dataset.city);
-    $("mapOutput").innerHTML = `<span class="micro">Map result</span><h3>${c.name}, ${c.country}</h3><p>${c.lifestyle} destination around ${money(c.cost)}/mo. Visa chance: ${c.visa}%. Best areas: ${c.area}.</p>`;
+    if (!c) return;
+    $("mapOutput").innerHTML = `<span class="micro">Map result</span><h3>${c.name}, ${c.country}</h3><p>${c.lifestyle} destination around ${money(c.cost)}/mo. Visa chance: ${c.visa}%. Safety: ${c.safety}%.</p>
+    <div class="area-grid">${c.areas.map(a=>`<div class="area-card"><b>${a[0]}</b><span>Rent: ${money(a[1])}–${money(a[2])}/mo</span><span>Amenities: ${a[3]}</span><span>Schools: ${c.schools}</span><span>Hospitals: ${c.hospitals}</span><em>${a[4]}</em></div>`).join("")}</div>`;
   });
 });
 
@@ -732,20 +898,61 @@ function updateCost() {
 }
 document.querySelectorAll(".costInput").forEach(i=>i.addEventListener("input", updateCost));
 
-document.querySelectorAll(".weatherBtn").forEach(btn => btn.addEventListener("click", () => {
-  const w = btn.dataset.weather;
-  const matches = cities.filter(c=>c.climate===w).slice(0,4);
-  $("weatherOutput").innerHTML = `<span class="micro">Weather result</span><h3>${btn.querySelector("h3").textContent}</h3><p>Best matches: ${matches.map(c=>c.name).join(", ")}.</p>`;
-}));
+function renderClimateResult(climate) {
+  const matches = cities.filter(c=>c.climate===climate);
+  const output = $("weatherOutput");
+  if (!matches.length) {
+    output.innerHTML = `<span class="micro">Weather result</span><h3>No matches</h3><p>Try another climate.</p>`;
+    return;
+  }
+  output.innerHTML = `<span class="micro">Weather result</span><h3>${climate.charAt(0).toUpperCase()+climate.slice(1)} climate matches</h3><p>Select a city to see exact weather information.</p>
+    <div class="climate-controls">
+      <select id="climateCitySelect">${matches.map(c=>`<option value="${c.name}">${c.name}, ${c.country}</option>`).join("")}</select>
+      <select id="climateSort"><option value="score">Sort by match score</option><option value="cost">Sort by cost</option><option value="visa">Sort by visa chance</option></select>
+    </div>
+    <div id="climateCityDetails" class="card" style="margin-top:14px"></div>
+    <div class="city-more-note">Recommended cities: ${matches.map(c=>`${c.name} (${money(c.cost)}/mo)`).join(" · ")}</div>`;
+  function updateDetails(){
+    let list = [...matches];
+    const sort = $("climateSort").value;
+    if (sort === "cost") list.sort((a,b)=>a.cost-b.cost);
+    if (sort === "visa") list.sort((a,b)=>b.visa-a.visa);
+    if (sort === "score") list.sort((a,b)=>b.score-a.score);
+    const selected = cities.find(c=>$("climateCitySelect").value===c.name) || list[0];
+    $("climateCityDetails").innerHTML = `<span class="micro">${selected.name}</span><h3>Exact weather info</h3><p>${selected.weather}</p><div class="tags"><span>${selected.climate} climate</span><span>${money(selected.cost)}/mo</span><span>${selected.safety}% safety</span><span>${selected.visa}% visa</span></div>`;
+  }
+  $("climateCitySelect").addEventListener("change", updateDetails);
+  $("climateSort").addEventListener("change", () => {
+    const sort = $("climateSort").value;
+    let list = [...matches];
+    if (sort === "cost") list.sort((a,b)=>a.cost-b.cost);
+    if (sort === "visa") list.sort((a,b)=>b.visa-a.visa);
+    if (sort === "score") list.sort((a,b)=>b.score-a.score);
+    $("climateCitySelect").innerHTML = list.map(c=>`<option value="${c.name}">${c.name}, ${c.country}</option>`).join("");
+    updateDetails();
+  });
+  updateDetails();
+}
+document.querySelectorAll(".weatherBtn").forEach(btn => btn.addEventListener("click", () => renderClimateResult(btn.dataset.weather)));
 
 document.querySelectorAll(".lifeBtn").forEach(btn => btn.addEventListener("click", () => {
   const life = btn.dataset.life;
-  const map = {luxury:"Dubai Marina, Zurich, Singapore", beach:"Goa, Bali, Singapore", family:"Toronto, Singapore, Dubai", career:"Singapore, New York, Bengaluru", spiritual:"Rishikesh, Bali, Goa", student:"Pune, Berlin, Toronto", business:"Dubai Marina, Singapore, New York", remote:"Goa, Bali, Lisbon"};
-  $("lifeOutput").innerHTML = `<span class="micro">Lifestyle result</span><h3>${btn.querySelector("h3").textContent}</h3><p>Best matches: ${map[life]}.</p>`;
+  const list = cities.filter(c => {
+    if (life === "luxury") return c.lifestyle === "Luxury";
+    if (life === "beach") return c.lifestyle === "Beach" || c.climate === "beach";
+    if (life === "family") return c.lifestyle === "Family" || c.safety >= 85;
+    if (life === "career") return c.lifestyle === "Career" || c.lifestyle === "Business";
+    if (life === "spiritual") return c.lifestyle === "Spiritual";
+    if (life === "student") return ["Pune","Bengaluru","Toronto"].includes(c.name);
+    if (life === "business") return ["Dubai Marina","Singapore","Mumbai","Ahmedabad"].includes(c.name);
+    if (life === "remote") return ["Goa","Bali","Lisbon","Kochi"].includes(c.name);
+    return false;
+  });
+  $("lifeOutput").innerHTML = `<span class="micro">Lifestyle result</span><h3>${btn.querySelector("h3").textContent}</h3><p>Best matches: ${list.map(c=>`${c.name} (${money(c.cost)}/mo)`).join(", ")}.</p>`;
 }));
 
 function renderNeighborhoods() {
-  $("neighborhoodGrid").innerHTML = cities.slice(0,6).map(c=>`<div class="card"><span class="micro">${c.name}</span><h3>${c.area.split(",")[0]}</h3><p>${c.area}</p><div class="tags"><span>${c.lifestyle}</span><span>${money(c.cost)}/mo</span></div></div>`).join("");
+  $("neighborhoodGrid").innerHTML = cities.slice(0,12).map(c=>`<div class="card"><span class="micro">${c.name}</span><h3>${c.areas[0][0]}</h3><p>${c.area}</p><div class="tags"><span>${c.lifestyle}</span><span>${money(c.cost)}/mo</span><span>${c.safety}% safety</span></div></div>`).join("");
 }
 
 $("chatForm").addEventListener("submit", (e) => {
@@ -756,10 +963,11 @@ $("chatForm").addEventListener("submit", (e) => {
   log.innerHTML += `<div class="bubble user">${q}</div>`;
   const lq = q.toLowerCase();
   let ans = "Settly suggests starting with your budget, visa preference, lifestyle, and safety needs. Try the quiz for a stronger match.";
-  if (lq.includes("3000") || lq.includes("under")) ans = "Under $3,000, strong options include Lisbon, Goa, Bali, Bengaluru, and Kuala Lumpur depending on your lifestyle.";
+  if (lq.includes("3000") || lq.includes("under")) ans = "Under " + money(3000) + ", strong options include Lisbon, Goa, Bali, Bengaluru, Hyderabad, Pune and Kochi depending on lifestyle.";
   if (lq.includes("dubai")) ans = "Dubai is great for luxury, business, safety and global access, but rent and summer heat can be challenging.";
+  if (lq.includes("india") || lq.includes("indian")) ans = "Strong Indian options include Bengaluru, Hyderabad, Pune, Mumbai, Goa, Kochi, Chandigarh, Jaipur, Ahmedabad, Delhi and Chennai.";
   if (lq.includes("visa")) ans = "Visa rules depend on nationality, job, income, sponsor and official requirements. Always check government sources before moving.";
-  if (lq.includes("beach")) ans = "For beach lifestyle, Settly recommends Goa, Bali, Miami, Valencia, or Vancouver depending on budget and visa needs.";
+  if (lq.includes("beach")) ans = "For beach lifestyle, Settly recommends Goa, Bali, Kochi, Singapore or Dubai Marina depending on budget and visa needs.";
   log.innerHTML += `<div class="bubble">${ans}</div>`;
   $("chatInput").value = "";
   log.scrollTop = log.scrollHeight;
@@ -769,7 +977,7 @@ $("waitlistForm").addEventListener("submit", (e) => {
   e.preventDefault();
   const name = $("waitlistName").value.trim() || "there";
   const email = $("waitlistEmail").value.trim();
-  const message = `To: ${email}\nSubject: Welcome to Settly\n\nHi ${name},\n\nWelcome to Settly — your personal relocation intelligence platform.\n\nSettly helps you compare cities by budget, lifestyle, visa difficulty, safety, weather, hotels, flights, neighborhoods and moving challenges.\n\nWith Settly, you can:\n1. Find your best-fit city.\n2. Compare locations side by side.\n3. Calculate affordability.\n4. Save favorite cities.\n5. Plan a review trip before moving.\n\nThanks for joining the waitlist!\n\n— The Settly Team`;
+  const message = `To: ${email}\nSubject: Welcome to Settly\n\nHi ${name},\n\nWelcome to Settly — your personal relocation intelligence platform.\n\nSettly helps you compare cities by budget, lifestyle, visa difficulty, safety, weather, hotels, flights, neighborhoods, local amenities and moving challenges.\n\nWith Settly, you can find your best-fit city, compare locations, calculate affordability, save favorite cities, review neighborhoods and plan a smarter move.\n\n— The Settly Team`;
   $("waitlistStatus").classList.add("show");
   $("waitlistStatus").textContent = "Demo mode: email preview generated. For real email sending, connect EmailJS or a backend.";
   $("emailPreview").classList.add("show");
@@ -781,6 +989,24 @@ $("themeToggle").addEventListener("click", () => {
   $("themeToggle").textContent = document.body.classList.contains("light") ? "Dark" : "Light";
 });
 
+function refreshMoneyViews(){
+  renderCities();
+  renderCompare();
+  updateCost();
+  renderNeighborhoods();
+  const activeClimateSelect = document.getElementById("climateCitySelect");
+  if (activeClimateSelect) {
+    const climate = (cities.find(c=>c.name===activeClimateSelect.value) || cities[0]).climate;
+    renderClimateResult(climate);
+  }
+}
+$("currencySelect").value = currentCurrency;
+$("currencySelect").addEventListener("change", (e) => {
+  currentCurrency = e.target.value;
+  localStorage.setItem("settlyCurrency", currentCurrency);
+  refreshMoneyViews();
+});
+
 window.addEventListener("load", () => {
   renderCities();
   populateCompare();
@@ -789,14 +1015,15 @@ window.addEventListener("load", () => {
   const saved = localStorage.getItem("settlyProfile");
   if (saved) {
     try {
-      const {user, match} = JSON.parse(saved);
+      const {user, matchName} = JSON.parse(saved);
       $("dashName").textContent = user.name;
       $("dashBudget").textContent = money(user.budget);
       $("dashCurrent").textContent = user.current;
-      $("dashMatch").textContent = match.name;
+      $("dashMatch").textContent = matchName;
     } catch(e) {}
   }
 });
 </script>
+
 </body>
 </html>

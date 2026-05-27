@@ -3,30 +3,42 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Settly — Waitlist Email Enabled</title>
+<title>Settly Super — Relocation OS</title>
+<meta name="description" content="Settly helps you find the best city to live in based on budget, lifestyle, visa, weather, safety, goals, and relocation preferences." />
 <style>
 :root{
   --bg:#050713;
-  --card:rgba(255,255,255,.08);
-  --card2:rgba(255,255,255,.14);
+  --panel:rgba(255,255,255,.08);
+  --panel2:rgba(255,255,255,.14);
   --line:rgba(255,255,255,.13);
-  --text:rgba(255,255,255,.70);
-  --muted:rgba(255,255,255,.50);
+  --text:rgba(255,255,255,.72);
+  --muted:rgba(255,255,255,.52);
   --cyan:#67e8f9;
   --violet:#a78bfa;
   --green:#86efac;
   --yellow:#fde68a;
+  --pink:#fb7185;
+  --ink:#050713;
+}
+.light{
+  --bg:#f6f4ef;
+  --panel:rgba(255,255,255,.85);
+  --panel2:rgba(255,255,255,.95);
+  --line:rgba(10,20,40,.12);
+  --text:rgba(10,20,40,.74);
+  --muted:rgba(10,20,40,.55);
   --ink:#050713;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{
   min-height:100vh;
-  background:#050713;
+  background:var(--bg);
   color:white;
   font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
   overflow-x:hidden;
 }
+.light body, body.light{color:#08111f}
 body:before{
   content:"";
   position:fixed;
@@ -36,1279 +48,221 @@ body:before{
     radial-gradient(circle at 10% 0%,rgba(103,232,249,.42),transparent 34%),
     radial-gradient(circle at 88% 12%,rgba(167,139,250,.38),transparent 36%),
     radial-gradient(circle at 70% 92%,rgba(59,130,246,.24),transparent 38%),
-    #050713;
+    var(--bg);
 }
 body:after{
   content:"";
   position:fixed;
   inset:0;
   z-index:-2;
-  background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
+  background-image:
+    linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
   background-size:56px 56px;
   mask-image:radial-gradient(circle at center,black,transparent 82%);
   pointer-events:none;
 }
 a{color:inherit;text-decoration:none}
-input,button,textarea{font:inherit}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
 .container{width:min(100% - 34px,1240px);margin:auto}
 .glass{
   border:1px solid var(--line);
-  background:linear-gradient(145deg,var(--card2),rgba(255,255,255,.045));
-  box-shadow:0 24px 70px rgba(0,0,0,.34);
-  backdrop-filter:blur(18px);
+  background:linear-gradient(145deg,var(--panel2),rgba(255,255,255,.045));
+  box-shadow:0 18px 55px rgba(0,0,0,.24);
+  backdrop-filter:blur(14px);
 }
 header{
   position:sticky;
   top:0;
-  z-index:50;
-  background:rgba(5,7,19,.90);
+  z-index:100;
+  background:rgba(5,7,19,.88);
   border-bottom:1px solid var(--line);
-  backdrop-filter:blur(22px);
+  backdrop-filter:blur(18px);
 }
-.navbar{min-height:88px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:12px 0}
+body.light header{background:rgba(246,244,239,.86)}
+.navbar{
+  min-height:84px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:14px;
+  flex-wrap:wrap;
+  padding:12px 0;
+}
 .logo{display:flex;align-items:center;gap:13px}
-.logo-mark{width:50px;height:50px;border-radius:18px;display:grid;place-items:center;background:linear-gradient(135deg,var(--cyan),var(--violet));color:var(--ink);font-weight:950;font-size:24px}
+.logo-mark{
+  width:50px;height:50px;border-radius:18px;
+  display:grid;place-items:center;
+  background:linear-gradient(135deg,var(--cyan),var(--violet));
+  color:var(--ink);font-weight:950;font-size:24px;
+  box-shadow:0 0 32px rgba(103,232,249,.30);
+}
 .logo h1{font-size:30px;letter-spacing:-1px;line-height:1}
-.logo p{font-size:12px;color:#a5f3fc;font-weight:850;margin-top:5px}
-.navlinks{display:flex;gap:8px;overflow-x:auto;padding:7px;border-radius:999px;background:rgba(255,255,255,.065);border:1px solid var(--line);scrollbar-width:none}
+.logo p{font-size:12px;color:#67e8f9;font-weight:850;margin-top:5px}
+.navlinks{
+  display:flex;gap:8px;overflow-x:auto;padding:7px;border-radius:999px;
+  background:rgba(255,255,255,.065);border:1px solid var(--line);scrollbar-width:none;
+}
 .navlinks::-webkit-scrollbar{display:none}
-.navlinks a{white-space:nowrap;padding:11px 15px;border-radius:999px;color:rgba(255,255,255,.74);font-weight:900;transition:.18s}
+.navlinks a{
+  white-space:nowrap;padding:10px 13px;border-radius:999px;
+  color:var(--text);font-weight:900;transition:.18s;font-size:14px;
+}
 .navlinks a:hover{background:linear-gradient(90deg,var(--cyan),var(--violet));color:var(--ink)}
-.start{background:white;color:var(--ink);padding:14px 22px;border-radius:999px;font-weight:950}
-section{padding:76px 0;scroll-margin-top:110px}
-.hero{min-height:calc(100vh - 88px);display:grid;grid-template-columns:1.08fr .92fr;gap:44px;align-items:center}
-.badge{display:inline-flex;gap:8px;align-items:center;padding:10px 14px;border-radius:999px;background:rgba(103,232,249,.10);border:1px solid rgba(103,232,249,.22);color:#cffafe;font-weight:900;margin-bottom:22px}
-h2{font-size:clamp(46px,7vw,96px);line-height:.86;letter-spacing:-4px;font-weight:950}
-h3{font-size:28px;letter-spacing:-.78px}
+.header-actions{display:flex;gap:8px;align-items:center}
+.start,.theme-toggle{
+  border:0;background:white;color:#050713;padding:13px 18px;border-radius:999px;font-weight:950;
+}
+.theme-toggle{background:rgba(255,255,255,.10);color:white;border:1px solid var(--line)}
+body.light .theme-toggle{color:#050713}
+section{padding:70px 0;scroll-margin-top:110px}
+.hero{
+  min-height:calc(100vh - 84px);
+  display:grid;grid-template-columns:1.08fr .92fr;gap:44px;align-items:center;
+}
+.badge{
+  display:inline-flex;gap:8px;align-items:center;padding:10px 14px;border-radius:999px;
+  background:rgba(103,232,249,.10);border:1px solid rgba(103,232,249,.22);
+  color:#a5f3fc;font-weight:900;margin-bottom:22px;
+}
+h2{font-size:clamp(44px,7vw,92px);line-height:.88;letter-spacing:-3.8px;font-weight:950}
+h3{font-size:28px;letter-spacing:-.7px}
 p{color:var(--text);line-height:1.65}
 .gradient{background:linear-gradient(90deg,var(--cyan),white,var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+body.light .gradient{background:linear-gradient(90deg,#0891b2,#111827,#7c3aed);-webkit-background-clip:text;background-clip:text;color:transparent}
 .copy{font-size:19px;max-width:720px;margin-top:24px}
 .actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:32px}
-.btn{display:inline-flex;align-items:center;justify-content:center;border:0;padding:15px 24px;border-radius:999px;font-weight:950;transition:.18s;cursor:pointer}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;border:0;padding:14px 21px;border-radius:999px;
+  font-weight:950;transition:.18s;cursor:pointer;
+}
 .btn:hover{transform:translateY(-2px)}
-.neon{background:linear-gradient(90deg,var(--cyan),#8b5cf6);color:var(--ink)}
-.ghost{background:rgba(255,255,255,.09);border:1px solid var(--line);color:white}
-.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-top:32px}
-.metric{border-radius:22px;padding:16px;background:rgba(255,255,255,.075);border:1px solid rgba(255,255,255,.10)}
-.metric strong{display:block;font-size:30px;color:white}
-.metric span{display:block;margin-top:5px;color:var(--muted);font-size:12px;font-weight:800}
+.neon{background:linear-gradient(90deg,var(--cyan),#8b5cf6);color:#050713}
+.ghost{background:rgba(255,255,255,.09);border:1px solid var(--line);color:inherit}
+.metrics,.grid,.grid2,.grid4{display:grid;gap:16px}
+.metrics{grid-template-columns:repeat(4,1fr);margin-top:32px}
+.grid{grid-template-columns:repeat(3,1fr)}
+.grid2{grid-template-columns:repeat(2,1fr)}
+.grid4{grid-template-columns:repeat(4,1fr)}
+.metric,.card,.field,.result-card,.dashboard-card{
+  border-radius:26px;padding:20px;border:1px solid var(--line);
+  background:linear-gradient(145deg,var(--panel2),rgba(255,255,255,.045));
+  box-shadow:0 18px 55px rgba(0,0,0,.22);
+}
+.metric strong{display:block;font-size:30px}
+.metric span,.small-muted{display:block;margin-top:5px;color:var(--muted);font-size:13px;font-weight:800}
+.card{transition:.18s}
+.card:hover{transform:translateY(-4px);border-color:rgba(103,232,249,.35)}
+.icon{width:52px;height:52px;border-radius:18px;display:grid;place-items:center;background:rgba(103,232,249,.13);font-size:25px;margin-bottom:17px}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:22px;margin-bottom:30px}
+.head p{max-width:620px}
+.micro{display:inline-flex;color:#67e8f9;text-transform:uppercase;letter-spacing:.14em;font-size:12px;font-weight:950;margin-bottom:8px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.tags span,.tags em{font-style:normal;display:inline-flex;border-radius:999px;padding:8px 11px;background:rgba(255,255,255,.09);font-size:13px;font-weight:900;color:inherit}
 .panel{border-radius:34px;padding:26px;position:relative;overflow:hidden}
 .panel:before{content:"";position:absolute;inset:-1px;background:radial-gradient(circle at top right,rgba(103,232,249,.22),transparent 34%),radial-gradient(circle at bottom left,rgba(167,139,250,.18),transparent 34%)}
 .panel>*{position:relative;z-index:1}
 .panel-top{display:flex;justify-content:space-between;gap:18px;align-items:flex-start}
 .panel-top h3{font-size:46px;line-height:.95;margin-top:8px}
-.micro{display:inline-flex;color:#a5f3fc;text-transform:uppercase;letter-spacing:.14em;font-size:12px;font-weight:950;margin-bottom:8px}
 .ring{width:92px;height:92px;border-radius:999px;background:conic-gradient(var(--cyan) 0 96%,rgba(255,255,255,.12) 96%);display:grid;place-items:center;flex:0 0 auto}
 .ring span{width:68px;height:68px;border-radius:999px;background:var(--bg);display:grid;place-items:center;font-weight:950;font-size:23px}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
-.head{display:flex;justify-content:space-between;align-items:flex-end;gap:22px;margin-bottom:32px}
-.head p{max-width:590px}
-.card{border-radius:28px;padding:24px;transition:.18s}
-.card:hover{transform:translateY(-4px);border-color:rgba(103,232,249,.30)}
-.icon{width:52px;height:52px;border-radius:17px;display:grid;place-items:center;background:rgba(103,232,249,.13);font-size:25px;margin-bottom:17px}
-.tags{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px}
-.tags span,.tags em{font-style:normal;display:inline-flex;border-radius:999px;padding:9px 12px;background:rgba(255,255,255,.09);font-size:13px;color:white;font-weight:900}
-.command{border-radius:32px;padding:24px;margin-bottom:24px;background:radial-gradient(circle at top right,rgba(103,232,249,.17),transparent 34%),linear-gradient(145deg,rgba(255,255,255,.12),rgba(255,255,255,.05));border:1px solid rgba(103,232,249,.20)}
-.command-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:18px}
-.command-grid div{border-radius:20px;padding:15px;background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.09)}
-.command-grid b{display:block;color:white;font-size:22px}
-.command-grid span{display:block;margin-top:5px;color:var(--muted);font-size:12px;font-weight:850}
-
-/* Pure CSS income picker */
-.picker-box{border-radius:34px;padding:26px;background:radial-gradient(circle at top right,rgba(103,232,249,.18),transparent 34%),linear-gradient(145deg,rgba(255,255,255,.13),rgba(255,255,255,.05));border:1px solid rgba(103,232,249,.22)}
-.hidden-radio{position:absolute;left:-9999px}
-.option-row{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:22px}
-.option-row label{border-radius:22px;padding:18px;cursor:pointer;background:rgba(255,255,255,.075);border:1px solid rgba(255,255,255,.11);transition:.18s}
-.option-row label:hover{transform:translateY(-3px);border-color:rgba(103,232,249,.35)}
-.option-row b{display:block;color:white;font-size:18px}
-.option-row span{display:block;margin-top:6px;color:var(--muted);font-size:13px;font-weight:800}
-#income1:checked ~ .option-row label[for=income1],
-#income2:checked ~ .option-row label[for=income2],
-#income3:checked ~ .option-row label[for=income3],
-#income4:checked ~ .option-row label[for=income4],
-#income5:checked ~ .option-row label[for=income5],
-#astro1:checked ~ .option-row label[for=astro1],
-#astro2:checked ~ .option-row label[for=astro2],
-#astro3:checked ~ .option-row label[for=astro3],
-#astro4:checked ~ .option-row label[for=astro4],
-#astro5:checked ~ .option-row label[for=astro5],
-#astro6:checked ~ .option-row label[for=astro6]{
-  background:linear-gradient(135deg,var(--cyan),var(--violet));
-  color:var(--ink);
+.form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:20px}
+.field.full{grid-column:1 / -1}
+.field label{display:block;color:#67e8f9;text-transform:uppercase;letter-spacing:.1em;font-size:12px;font-weight:950;margin-bottom:9px}
+.field input,.field select,.field textarea{
+  width:100%;border:1px solid var(--line);background:rgba(255,255,255,.08);color:inherit;outline:none;border-radius:16px;padding:13px 14px;font-weight:800;
 }
-#income1:checked ~ .option-row label[for=income1] span,
-#income2:checked ~ .option-row label[for=income2] span,
-#income3:checked ~ .option-row label[for=income3] span,
-#income4:checked ~ .option-row label[for=income4] span,
-#income5:checked ~ .option-row label[for=income5] span,
-#astro1:checked ~ .option-row label[for=astro1] span,
-#astro2:checked ~ .option-row label[for=astro2] span,
-#astro3:checked ~ .option-row label[for=astro3] span,
-#astro4:checked ~ .option-row label[for=astro4] span,
-#astro5:checked ~ .option-row label[for=astro5] span,
-#astro6:checked ~ .option-row label[for=astro6] span{color:rgba(5,7,19,.70)}
-.results{margin-top:22px}
-.result{display:none;border-radius:30px;padding:24px;background:rgba(0,0,0,.24);border:1px solid rgba(255,255,255,.10)}
-.result-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:18px;align-items:start}
-.result h3{font-size:34px}
-.result-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}
-.result-cards div{border-radius:20px;padding:16px;background:rgba(255,255,255,.075);border:1px solid rgba(255,255,255,.10)}
-.result-cards b{display:block;color:white}
-.result-cards span{display:block;margin-top:6px;color:var(--muted);font-size:13px;font-weight:750}
-.breakdown{display:grid;gap:12px}
-.breakdown div{border-radius:20px;padding:16px;background:rgba(255,255,255,.075);border:1px solid rgba(255,255,255,.10)}
-.breakdown b{display:block;color:#a5f3fc;text-transform:uppercase;letter-spacing:.1em;font-size:12px;margin-bottom:7px}
-.breakdown strong{font-size:26px;color:white}
-#income1:checked ~ .results .income-result-1,
-#income2:checked ~ .results .income-result-2,
-#income3:checked ~ .results .income-result-3,
-#income4:checked ~ .results .income-result-4,
-#income5:checked ~ .results .income-result-5,
-#astro1:checked ~ .results .astro-result-1,
-#astro2:checked ~ .results .astro-result-2,
-#astro3:checked ~ .results .astro-result-3,
-#astro4:checked ~ .results .astro-result-4,
-#astro5:checked ~ .results .astro-result-5,
-#astro6:checked ~ .results .astro-result-6{display:block}
-.exact-note{margin-top:16px;border-radius:20px;padding:16px;background:rgba(251,191,36,.10);border:1px solid rgba(251,191,36,.24);color:#fde68a;font-weight:800}
-.manual-input{display:grid;grid-template-columns:1fr auto;gap:10px;margin-top:16px}
-.manual-input input{width:100%;border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.09);color:white;outline:none;border-radius:999px;padding:15px 18px;font-size:16px;font-weight:850}
-.manual-input button{border:0;border-radius:999px;padding:15px 20px;font-weight:950;background:white;color:var(--ink)}
-#customAnswer{display:none;margin-top:14px;border-radius:20px;padding:16px;background:rgba(134,239,172,.12);border:1px solid rgba(134,239,172,.24);color:#bbf7d0;font-weight:850}
-
-/* Cities */
+.field select option{color:#050713}
+.field textarea{min-height:110px;resize:vertical}
+.checkbox-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.checkbox-grid label{
+  border:1px solid var(--line);background:rgba(255,255,255,.07);border-radius:16px;padding:12px;
+  display:flex;align-items:center;gap:8px;cursor:pointer;font-weight:800;color:inherit;text-transform:none;letter-spacing:0;font-size:14px;margin:0;
+}
+.checkbox-grid input{width:auto;accent-color:#67e8f9}
+.result-box,.hidden-box{display:none;margin-top:22px}
+.result-box.show,.hidden-box.show{display:block}
+.progress-wrap{display:none;margin-top:20px;border-radius:24px;padding:18px;background:rgba(0,0,0,.20);border:1px solid var(--line)}
+.progress-wrap.show{display:block}
+.progress-bar{height:12px;border-radius:999px;background:rgba(255,255,255,.12);overflow:hidden}
+.progress-bar span{display:block;height:100%;width:0%;background:linear-gradient(90deg,var(--cyan),var(--violet));transition:width .35s}
+.progress-steps{margin-top:12px;color:var(--text);font-weight:850}
 .city-card{border-radius:28px;overflow:hidden;transition:.18s;position:relative}
 .city-card summary{list-style:none;cursor:pointer;padding:18px}
 .city-card summary::-webkit-details-marker{display:none}
 .poster{height:145px;border-radius:22px;margin-bottom:17px;position:relative;overflow:hidden;background:linear-gradient(135deg,#5eead4,#38bdf8,#6366f1)}
-.poster span{position:absolute;right:-26px;top:-34px;width:125px;height:125px;border-radius:999px;background:rgba(255,255,255,.26)}
-.poster i{position:absolute;left:18px;right:18px;bottom:0;height:60px;background:linear-gradient(90deg,transparent 0 7%,rgba(5,7,19,.8) 7% 14%,transparent 14% 20%,rgba(5,7,19,.86) 20% 30%,transparent 30% 38%,rgba(5,7,19,.78) 38% 48%,transparent 48% 56%,rgba(5,7,19,.84) 56% 66%,transparent 66%)}
+.poster:before{content:"";position:absolute;right:-26px;top:-34px;width:125px;height:125px;border-radius:999px;background:rgba(255,255,255,.26)}
+.poster:after{content:"";position:absolute;left:18px;right:18px;bottom:0;height:60px;background:linear-gradient(90deg,transparent 0 7%,rgba(5,7,19,.8) 7% 14%,transparent 14% 20%,rgba(5,7,19,.86) 20% 30%,transparent 30% 38%,rgba(5,7,19,.78) 38% 48%,transparent 48% 56%,rgba(5,7,19,.84) 56% 66%,transparent 66%)}
 .city-line{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.city-line small{color:#a5f3fc;letter-spacing:.14em;text-transform:uppercase;font-weight:950;font-size:11px}
-.city-line b{border-radius:999px;padding:8px 11px;background:rgba(103,232,249,.14);border:1px solid rgba(103,232,249,.23);color:#cffafe}
+.city-line small{color:#67e8f9;letter-spacing:.14em;text-transform:uppercase;font-weight:950;font-size:11px}
+.city-line b{border-radius:999px;padding:8px 11px;background:rgba(103,232,249,.14);border:1px solid rgba(103,232,249,.23);color:#a5f3fc}
 .city-card h3{font-size:28px;margin:8px 0}
-.open{display:block;margin-top:15px;color:#a5f3fc;font-size:14px}
-.city-card[open] .open{display:none}
-.city-report{margin:0 18px 18px;padding:18px;border-radius:22px;background:rgba(0,0,0,.24);border:1px solid rgba(255,255,255,.10)}
+.city-report{margin:0 18px 18px;padding:18px;border-radius:22px;background:rgba(0,0,0,.18);border:1px solid var(--line)}
 .report-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}
-.report-grid div{border-radius:16px;padding:13px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.08)}
-.report-grid b{display:block;color:#a5f3fc;text-transform:uppercase;letter-spacing:.09em;font-size:12px;margin-bottom:7px}
-.report-grid span{display:block;color:rgba(255,255,255,.78);font-weight:700;line-height:1.45}
-.price{font-size:52px;font-weight:950;margin-top:16px;color:white}
+.report-grid div,.mini-box{border-radius:16px;padding:13px;background:rgba(255,255,255,.07);border:1px solid var(--line)}
+.report-grid b,.mini-box b{display:block;color:#67e8f9;text-transform:uppercase;letter-spacing:.09em;font-size:12px;margin-bottom:7px}
+.report-grid span,.mini-box span{display:block;color:var(--text);font-weight:750;line-height:1.45}
+.open{display:block;margin-top:15px;color:#67e8f9;font-size:14px;font-weight:950}
+.city-card[open] .open{display:none}
+.search-tools{display:grid;grid-template-columns:1fr 220px 220px;gap:12px;margin-bottom:18px}
+.search-tools input,.search-tools select{border:1px solid var(--line);background:rgba(255,255,255,.08);color:inherit;border-radius:999px;padding:13px 15px;font-weight:850;outline:none}
+.search-tools select option{color:#050713}
+.favorite-btn{margin-top:12px;border:0;border-radius:999px;padding:10px 13px;background:rgba(255,255,255,.10);color:inherit;font-weight:950}
+.favorite-btn.active{background:linear-gradient(90deg,var(--pink),var(--yellow));color:#050713}
+.compare-table{width:100%;border-collapse:separate;border-spacing:0 10px;margin-top:18px}
+.compare-table th,.compare-table td{text-align:left;padding:14px;background:rgba(255,255,255,.075);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.compare-table th:first-child,.compare-table td:first-child{border-left:1px solid var(--line);border-radius:16px 0 0 16px}
+.compare-table th:last-child,.compare-table td:last-child{border-right:1px solid var(--line);border-radius:0 16px 16px 0}
+.map-box{min-height:430px;border-radius:32px;position:relative;overflow:hidden;background:radial-gradient(circle at 30% 35%,rgba(103,232,249,.18),transparent 18%),radial-gradient(circle at 62% 45%,rgba(167,139,250,.18),transparent 20%),linear-gradient(135deg,rgba(255,255,255,.08),rgba(255,255,255,.035));border:1px solid var(--line)}
+.map-box:before{content:"";position:absolute;inset:32px;border:1px dashed rgba(255,255,255,.25);border-radius:28px}
+.pin{position:absolute;border:0;border-radius:999px;padding:9px 12px;background:linear-gradient(90deg,var(--cyan),var(--violet));color:#050713;font-weight:950;box-shadow:0 0 28px rgba(103,232,249,.32)}
+.pin:hover{transform:scale(1.05)}
+.map-output{margin-top:18px}
+.cost-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.cost-total{font-size:42px;font-weight:950}
+.roadmap{display:grid;gap:14px;counter-reset:steps}
+.roadmap div{position:relative;border-radius:24px;padding:18px 18px 18px 70px;background:rgba(255,255,255,.075);border:1px solid var(--line)}
+.roadmap div:before{counter-increment:steps;content:counter(steps);position:absolute;left:18px;top:18px;width:36px;height:36px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,var(--cyan),var(--violet));color:#050713;font-weight:950}
+.chat-box{border-radius:28px;padding:18px;background:rgba(0,0,0,.18);border:1px solid var(--line)}
+.chat-log{display:grid;gap:12px;max-height:330px;overflow:auto;padding-right:6px}
+.bubble{border-radius:22px;padding:14px 16px;max-width:86%;font-weight:750;color:var(--text);line-height:1.45;background:rgba(255,255,255,.08);border:1px solid var(--line)}
+.bubble.user{justify-self:end;background:rgba(103,232,249,.16);color:inherit}
+.chat-form{display:grid;grid-template-columns:1fr auto;gap:10px;margin-top:14px}
+.chat-form input{border:1px solid var(--line);background:rgba(255,255,255,.08);color:inherit;border-radius:999px;padding:13px 15px;font-weight:850;outline:none}
+.chat-form button{border:0;border-radius:999px;padding:13px 18px;font-weight:950;background:white;color:#050713}
+.price{font-size:50px;font-weight:950;margin-top:14px}
 .feature-list{display:grid;gap:10px;margin-top:18px}
-.feature-list div{padding:12px;border-radius:16px;background:rgba(255,255,255,.075);color:rgba(255,255,255,.72);font-weight:740}
+.feature-list div{padding:12px;border-radius:16px;background:rgba(255,255,255,.075);color:var(--text);font-weight:740}
 .feature-list div:before{content:"✓";color:var(--green);font-weight:950;margin-right:8px}
-.role{display:inline-flex;margin-top:15px;border-radius:999px;padding:9px 12px;background:rgba(103,232,249,.12);border:1px solid rgba(103,232,249,.22);color:#cffafe;font-weight:950}
-.avatar{width:84px;height:84px;border-radius:26px;background:linear-gradient(135deg,var(--cyan),var(--violet));display:grid;place-items:center;color:var(--ink);font-weight:950;font-size:34px;margin-bottom:17px}
-.form{display:grid;grid-template-columns:1fr auto;gap:10px;max-width:650px;margin:26px auto 0;padding:8px;border-radius:999px;background:rgba(255,255,255,.09);border:1px solid var(--line)}
-.form input,textarea{width:100%;border:0;outline:0;background:transparent;color:white;padding:14px 16px;font-size:16px;font-weight:750}
-textarea{min-height:125px;border-radius:22px;background:rgba(255,255,255,.08);border:1px solid var(--line);margin-top:14px}
-footer{border-top:1px solid var(--line);padding:28px 0;text-align:center;color:rgba(255,255,255,.46);font-weight:700}
+.waitlist-form{display:grid;grid-template-columns:1fr 1fr auto;gap:10px;max-width:860px;margin:26px auto 0;padding:8px;border-radius:999px;background:rgba(255,255,255,.09);border:1px solid var(--line)}
+.waitlist-form input{width:100%;border:0;outline:0;background:transparent;color:inherit;padding:14px 16px;font-size:16px;font-weight:750}
+.waitlist-form button{border:0;border-radius:999px;padding:14px 20px;cursor:pointer;font-weight:950;background:linear-gradient(90deg,var(--cyan),var(--violet));color:#050713}
+.status{display:none;margin-top:14px;border-radius:18px;padding:14px;background:rgba(134,239,172,.12);border:1px solid rgba(134,239,172,.25);color:#bbf7d0;font-weight:850}
+.status.show{display:block}
+footer{border-top:1px solid var(--line);padding:28px 0;text-align:center;color:var(--muted);font-weight:700}
 @media(max-width:1050px){
-  .navbar{justify-content:center}.logo{width:100%;justify-content:center}.navlinks{order:3;width:100%;border-radius:28px}.start{display:none}
-  .hero,.grid,.grid2,.metrics,.command-grid,.option-row,.result-cards,.result-grid{grid-template-columns:1fr 1fr}
+  .navbar{justify-content:center}
+  .logo{width:100%;justify-content:center}
+  .navlinks{order:3;width:100%;border-radius:28px}
+  .start{display:none}
+  .hero,.grid,.grid2,.grid4,.metrics,.search-tools,.cost-grid{grid-template-columns:1fr 1fr}
 }
-@media(max-width:700px){
+@media(max-width:720px){
   .container{width:min(100% - 26px,1240px)}
-  section{padding:54px 0;scroll-margin-top:140px}
-  h2{letter-spacing:-2.2px}
-  .hero,.grid,.grid2,.metrics,.command-grid,.option-row,.result-cards,.result-grid,.report-grid,.manual-input,.form{grid-template-columns:1fr}
-  .head{display:block}.head p{margin-top:12px}
-  .panel-top{flex-direction:column;align-items:flex-start}
+  section{padding:48px 0}
+  h2{letter-spacing:-2px}
+  .hero,.grid,.grid2,.grid4,.metrics,.form-grid,.checkbox-grid,.report-grid,.search-tools,.cost-grid,.waitlist-form{grid-template-columns:1fr}
+  .head{display:block}
+  .head p{margin-top:12px}
+  .panel-top{flex-direction:column}
   .btn{width:100%}
+  .compare-table{font-size:13px}
+  .chat-form{grid-template-columns:1fr}
 }
-
-/* ===== Aesthetic Upgrade Layer ===== */
-:root{
-  --pink:#fb7185;
-  --gold:#facc15;
-  --mint:#5eead4;
-}
-body{
-  background:
-    radial-gradient(circle at 50% -18%,rgba(103,232,249,.18),transparent 32%),
-    radial-gradient(circle at 0% 50%,rgba(251,113,133,.09),transparent 30%),
-    radial-gradient(circle at 100% 55%,rgba(167,139,250,.12),transparent 32%),
-    #050713;
-}
-.aesthetic-orb{
-  position:fixed;
-  border-radius:999px;
-  filter:blur(26px);
-  pointer-events:none;
-  z-index:-1;
-  opacity:.44;
-  animation:floaty 8s ease-in-out infinite alternate;
-}
-.aesthetic-orb.one{width:240px;height:240px;background:#67e8f9;left:-90px;top:20%}
-.aesthetic-orb.two{width:300px;height:300px;background:#a78bfa;right:-120px;bottom:10%;animation-delay:1.4s}
-.aesthetic-orb.three{width:180px;height:180px;background:#fb7185;left:48%;bottom:-80px;animation-delay:2.2s}
-@keyframes floaty{to{transform:translateY(-28px) scale(1.06)}}
-header{box-shadow:0 18px 50px rgba(0,0,0,.22)}
-.logo-mark{box-shadow:0 0 32px rgba(103,232,249,.34), inset 0 1px 0 rgba(255,255,255,.5)}
-.navlinks{box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
-.hero{position:relative}
-.hero:before{
-  content:"";
-  position:absolute;
-  inset:60px auto auto -70px;
-  width:320px;
-  height:320px;
-  border-radius:999px;
-  background:rgba(103,232,249,.10);
-  filter:blur(28px);
-  pointer-events:none;
-}
-.hero>*{position:relative;z-index:1}
-.badge{box-shadow:0 12px 35px rgba(103,232,249,.13)}
-h2{text-shadow:0 12px 60px rgba(103,232,249,.12)}
-.aesthetic-strip{
-  margin-top:24px;
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:12px;
-}
-.aesthetic-strip div{
-  border-radius:24px;
-  padding:17px;
-  background:linear-gradient(145deg,rgba(255,255,255,.12),rgba(255,255,255,.045));
-  border:1px solid rgba(255,255,255,.12);
-  box-shadow:0 14px 40px rgba(0,0,0,.18);
-}
-.aesthetic-strip b{display:block;color:white;font-size:15px}
-.aesthetic-strip span{display:block;margin-top:6px;color:rgba(255,255,255,.58);font-size:12px;font-weight:800}
-.panel{box-shadow:0 32px 90px rgba(0,0,0,.40),0 0 50px rgba(103,232,249,.08)}
-.panel:after{
-  content:"";
-  position:absolute;
-  inset:1px;
-  border-radius:33px;
-  border:1px solid rgba(255,255,255,.08);
-  pointer-events:none;
-}
-.command{box-shadow:0 28px 90px rgba(0,0,0,.28),0 0 35px rgba(103,232,249,.08)}
-.card,.city-card,.picker-box{box-shadow:0 24px 70px rgba(0,0,0,.30),inset 0 1px 0 rgba(255,255,255,.06)}
-.card:hover,.city-card:hover,.option-row label:hover{box-shadow:0 30px 90px rgba(0,0,0,.34),0 0 34px rgba(103,232,249,.10)}
-.option-row label{position:relative;overflow:hidden}
-.option-row label:after{
-  content:"";
-  position:absolute;
-  right:-40px;
-  top:-40px;
-  width:90px;
-  height:90px;
-  border-radius:999px;
-  background:rgba(255,255,255,.10);
-  pointer-events:none;
-}
-.result{box-shadow:0 24px 70px rgba(0,0,0,.25)}
-.result h3,.price{
-  background:linear-gradient(90deg,#fff,#a5f3fc,#ddd6fe);
-  -webkit-background-clip:text;
-  background-clip:text;
-  color:transparent;
-}
-.poster{box-shadow:inset 0 -50px 60px rgba(0,0,0,.18)}
-.poster:after{
-  content:"";
-  position:absolute;
-  inset:0;
-  background:radial-gradient(circle at 20% 20%,rgba(255,255,255,.22),transparent 14%),linear-gradient(to bottom,rgba(255,255,255,.05),rgba(0,0,0,.05));
-  pointer-events:none;
-}
-.tags span,.tags em{box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
-.aesthetic-showcase{
-  margin-top:26px;
-  border-radius:34px;
-  padding:24px;
-  background:
-    radial-gradient(circle at top right,rgba(250,204,21,.14),transparent 30%),
-    radial-gradient(circle at bottom left,rgba(103,232,249,.16),transparent 34%),
-    linear-gradient(145deg,rgba(255,255,255,.12),rgba(255,255,255,.045));
-  border:1px solid rgba(255,255,255,.13);
-  box-shadow:0 28px 80px rgba(0,0,0,.28);
-}
-.aesthetic-showcase-grid{
-  display:grid;
-  grid-template-columns:1.1fr .9fr;
-  gap:18px;
-  align-items:center;
-}
-.mini-map{
-  min-height:220px;
-  border-radius:28px;
-  position:relative;
-  overflow:hidden;
-  background:
-    radial-gradient(circle at 25% 35%,rgba(103,232,249,.85),transparent 10%),
-    radial-gradient(circle at 60% 25%,rgba(167,139,250,.75),transparent 12%),
-    radial-gradient(circle at 72% 70%,rgba(251,113,133,.65),transparent 11%),
-    linear-gradient(135deg,rgba(255,255,255,.12),rgba(255,255,255,.04));
-  border:1px solid rgba(255,255,255,.12);
-}
-.mini-map:before{
-  content:"";
-  position:absolute;
-  inset:24px;
-  border:1px dashed rgba(255,255,255,.25);
-  border-radius:24px;
-}
-.mini-map:after{
-  content:"Dubai  •  Goa  •  Singapore";
-  position:absolute;
-  left:18px;
-  bottom:18px;
-  right:18px;
-  padding:12px 14px;
-  border-radius:999px;
-  background:rgba(5,7,19,.55);
-  color:white;
-  font-weight:900;
-  text-align:center;
-  backdrop-filter:blur(10px);
-}
-.astro-glow{position:relative}
-.astro-glow:before{
-  content:"✦";
-  position:absolute;
-  right:22px;
-  top:22px;
-  color:#fde68a;
-  font-size:32px;
-  opacity:.8;
-}
-#astrology .picker-box{
-  background:
-    radial-gradient(circle at 12% 0%,rgba(250,204,21,.12),transparent 30%),
-    radial-gradient(circle at 100% 0%,rgba(167,139,250,.22),transparent 35%),
-    linear-gradient(145deg,rgba(255,255,255,.13),rgba(255,255,255,.05));
-}
-#income .picker-box{
-  background:
-    radial-gradient(circle at top right,rgba(103,232,249,.20),transparent 34%),
-    radial-gradient(circle at bottom left,rgba(134,239,172,.12),transparent 34%),
-    linear-gradient(145deg,rgba(255,255,255,.13),rgba(255,255,255,.05));
-}
-footer{background:linear-gradient(to top,rgba(103,232,249,.05),transparent)}
-@media(max-width:900px){
-  .aesthetic-strip,.aesthetic-showcase-grid{grid-template-columns:1fr}
-}
-
-
-/* ===== Privacy-friendly Face Scan ===== */
-.face-scan{
-  display:none;
-  margin-top:18px;
-  border-radius:28px;
-  padding:22px;
-  background:
-    radial-gradient(circle at top right,rgba(103,232,249,.18),transparent 34%),
-    radial-gradient(circle at bottom left,rgba(167,139,250,.16),transparent 34%),
-    rgba(0,0,0,.22);
-  border:1px solid rgba(255,255,255,.12);
-}
-.face-scan.show{display:block}
-.face-scan-grid{
-  display:grid;
-  grid-template-columns:320px 1fr;
-  gap:18px;
-  align-items:stretch;
-}
-.camera-box{
-  min-height:330px;
-  border-radius:26px;
-  background:
-    linear-gradient(145deg,rgba(255,255,255,.10),rgba(255,255,255,.035));
-  border:1px solid rgba(255,255,255,.12);
-  overflow:hidden;
-  position:relative;
-  display:grid;
-  place-items:center;
-}
-#cameraPreview{
-  width:100%;
-  height:100%;
-  object-fit:cover;
-  display:none;
-}
-.face-frame{
-  position:absolute;
-  width:190px;
-  height:240px;
-  border-radius:45% 45% 42% 42%;
-  border:2px solid rgba(103,232,249,.85);
-  box-shadow:0 0 30px rgba(103,232,249,.35), inset 0 0 25px rgba(103,232,249,.12);
-  pointer-events:none;
-}
-.scan-line{
-  position:absolute;
-  left:18%;
-  right:18%;
-  height:3px;
-  border-radius:999px;
-  background:linear-gradient(90deg,transparent,#67e8f9,transparent);
-  animation:scanMove 2.2s ease-in-out infinite;
-  pointer-events:none;
-}
-@keyframes scanMove{
-  0%{top:24%}
-  50%{top:72%}
-  100%{top:24%}
-}
-.camera-placeholder{
-  text-align:center;
-  padding:22px;
-}
-.camera-placeholder strong{
-  display:block;
-  font-size:22px;
-  margin-bottom:8px;
-}
-.camera-placeholder span{
-  color:rgba(255,255,255,.60);
-  font-weight:750;
-  line-height:1.5;
-}
-.scan-actions{
-  display:flex;
-  gap:10px;
-  flex-wrap:wrap;
-  margin-top:16px;
-}
-.scan-actions button{
-  border:0;
-  border-radius:999px;
-  padding:13px 16px;
-  font-weight:950;
-  cursor:pointer;
-}
-.scan-actions .primary{
-  background:linear-gradient(90deg,var(--cyan),var(--violet));
-  color:var(--ink);
-}
-.scan-actions .secondary{
-  background:rgba(255,255,255,.10);
-  border:1px solid rgba(255,255,255,.13);
-  color:white;
-}
-.scan-result{
-  margin-top:18px;
-  border-radius:22px;
-  padding:18px;
-  background:rgba(134,239,172,.12);
-  border:1px solid rgba(134,239,172,.24);
-  display:none;
-}
-.scan-result.show{display:block}
-.scan-result h3{
-  margin-bottom:8px;
-}
-.scan-pills{
-  display:flex;
-  flex-wrap:wrap;
-  gap:8px;
-  margin-top:14px;
-}
-.scan-pills span{
-  border-radius:999px;
-  padding:8px 11px;
-  background:rgba(255,255,255,.10);
-  color:white;
-  font-size:13px;
-  font-weight:900;
-}
-.privacy-note{
-  margin-top:14px;
-  border-radius:18px;
-  padding:14px;
-  background:rgba(251,191,36,.10);
-  border:1px solid rgba(251,191,36,.24);
-  color:#fde68a;
-  font-weight:800;
-  line-height:1.45;
-}
-@media(max-width:850px){
-  .face-scan-grid{grid-template-columns:1fr}
-}
-
-
-/* ===== Venn Diagram Section ===== */
-.venn-wrap{
-  border-radius:34px;
-  padding:28px;
-  background:
-    radial-gradient(circle at top right,rgba(103,232,249,.16),transparent 34%),
-    radial-gradient(circle at bottom left,rgba(167,139,250,.18),transparent 34%),
-    linear-gradient(145deg,rgba(255,255,255,.13),rgba(255,255,255,.045));
-  border:1px solid rgba(255,255,255,.13);
-  box-shadow:0 28px 85px rgba(0,0,0,.30);
-}
-.venn-stage{
-  min-height:520px;
-  position:relative;
-  display:grid;
-  place-items:center;
-  margin-top:24px;
-  border-radius:30px;
-  background:
-    radial-gradient(circle at center,rgba(255,255,255,.06),transparent 42%),
-    rgba(0,0,0,.20);
-  border:1px solid rgba(255,255,255,.10);
-  overflow:hidden;
-}
-.venn-circle{
-  position:absolute;
-  width:320px;
-  height:320px;
-  border-radius:999px;
-  display:grid;
-  place-items:center;
-  text-align:center;
-  padding:34px;
-  border:2px solid rgba(255,255,255,.28);
-  mix-blend-mode:screen;
-  box-shadow:0 0 55px rgba(255,255,255,.08);
-}
-.venn-circle b{
-  display:block;
-  font-size:21px;
-  color:white;
-  margin-bottom:8px;
-}
-.venn-circle span{
-  display:block;
-  font-size:13px;
-  line-height:1.45;
-  color:rgba(255,255,255,.78);
-  font-weight:800;
-}
-.venn-income{
-  left:calc(50% - 330px);
-  top:86px;
-  background:rgba(103,232,249,.36);
-}
-.venn-astro{
-  right:calc(50% - 330px);
-  top:86px;
-  background:rgba(167,139,250,.38);
-}
-.venn-face{
-  left:50%;
-  transform:translateX(-50%);
-  bottom:74px;
-  background:rgba(251,113,133,.34);
-}
-.venn-center{
-  position:absolute;
-  left:50%;
-  top:52%;
-  transform:translate(-50%,-50%);
-  width:250px;
-  min-height:150px;
-  border-radius:28px;
-  padding:22px;
-  display:grid;
-  place-items:center;
-  text-align:center;
-  background:rgba(5,7,19,.70);
-  border:1px solid rgba(255,255,255,.18);
-  box-shadow:0 0 45px rgba(103,232,249,.20);
-  backdrop-filter:blur(18px);
-  z-index:3;
-}
-.venn-center h3{
-  font-size:25px;
-  margin-bottom:8px;
-}
-.venn-center p{
-  font-size:13px;
-  color:rgba(255,255,255,.72);
-  line-height:1.45;
-}
-.venn-label{
-  position:absolute;
-  z-index:4;
-  border-radius:999px;
-  padding:10px 13px;
-  background:rgba(255,255,255,.10);
-  border:1px solid rgba(255,255,255,.14);
-  color:white;
-  font-size:12px;
-  font-weight:950;
-  backdrop-filter:blur(10px);
-}
-.venn-label.one{left:50%;top:122px;transform:translateX(-50%)}
-.venn-label.two{left:calc(50% - 210px);bottom:180px}
-.venn-label.three{right:calc(50% - 210px);bottom:180px}
-.venn-cards{
-  margin-top:22px;
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:14px;
-}
-.venn-cards article{
-  border-radius:24px;
-  padding:18px;
-  background:rgba(255,255,255,.075);
-  border:1px solid rgba(255,255,255,.10);
-}
-.venn-cards b{
-  display:block;
-  color:#a5f3fc;
-  margin-bottom:7px;
-}
-@media(max-width:900px){
-  .venn-stage{min-height:auto;padding:20px;display:grid;gap:14px}
-  .venn-circle,.venn-center,.venn-label{
-    position:static;
-    transform:none;
-    width:100%;
-    height:auto;
-    min-height:unset;
-    mix-blend-mode:normal;
-  }
-  .venn-cards{grid-template-columns:1fr}
-}
-
-
-/* ===== Settly Waitlist Email Build Layer ===== */
-.ultra-glow{
-  position:fixed;
-  inset:auto auto 8% 50%;
-  width:360px;
-  height:360px;
-  transform:translateX(-50%);
-  border-radius:999px;
-  background:radial-gradient(circle,rgba(103,232,249,.18),transparent 65%);
-  filter:blur(20px);
-  z-index:-1;
-  pointer-events:none;
-}
-.ultra-section{
-  border-radius:38px;
-  padding:30px;
-  background:
-    radial-gradient(circle at 8% 0%,rgba(103,232,249,.18),transparent 34%),
-    radial-gradient(circle at 98% 8%,rgba(167,139,250,.22),transparent 36%),
-    radial-gradient(circle at 50% 100%,rgba(251,113,133,.10),transparent 34%),
-    linear-gradient(145deg,rgba(255,255,255,.14),rgba(255,255,255,.045));
-  border:1px solid rgba(255,255,255,.14);
-  box-shadow:0 34px 100px rgba(0,0,0,.36),0 0 50px rgba(103,232,249,.08);
-}
-.ultra-grid{
-  display:grid;
-  grid-template-columns:1.1fr .9fr;
-  gap:22px;
-  align-items:stretch;
-}
-.ultra-result-card{
-  border-radius:32px;
-  padding:26px;
-  background:rgba(5,7,19,.48);
-  border:1px solid rgba(255,255,255,.12);
-  backdrop-filter:blur(16px);
-}
-.ultra-result-card h3{
-  font-size:44px;
-  line-height:.95;
-  margin:8px 0 14px;
-}
-.ultra-score{
-  width:118px;
-  height:118px;
-  border-radius:999px;
-  display:grid;
-  place-items:center;
-  background:conic-gradient(#67e8f9 0 94%,rgba(255,255,255,.12) 94%);
-  box-shadow:0 0 44px rgba(103,232,249,.20);
-}
-.ultra-score span{
-  width:86px;
-  height:86px;
-  border-radius:999px;
-  display:grid;
-  place-items:center;
-  background:#050713;
-  color:white;
-  font-size:28px;
-  font-weight:950;
-}
-.ultra-match-head{
-  display:flex;
-  align-items:flex-start;
-  justify-content:space-between;
-  gap:18px;
-}
-.signal-grid{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:12px;
-  margin-top:20px;
-}
-.signal-grid div{
-  border-radius:22px;
-  padding:16px;
-  background:rgba(255,255,255,.075);
-  border:1px solid rgba(255,255,255,.10);
-}
-.signal-grid b{
-  display:block;
-  color:#a5f3fc;
-  text-transform:uppercase;
-  letter-spacing:.1em;
-  font-size:12px;
-  margin-bottom:7px;
-}
-.signal-grid span{
-  color:rgba(255,255,255,.78);
-  font-weight:800;
-  line-height:1.4;
-}
-.ultra-steps{
-  display:grid;
-  gap:12px;
-}
-.ultra-step{
-  border-radius:24px;
-  padding:18px;
-  background:rgba(255,255,255,.075);
-  border:1px solid rgba(255,255,255,.10);
-}
-.ultra-step b{
-  display:block;
-  color:white;
-  font-size:18px;
-  margin-bottom:5px;
-}
-.zodiac-board{
-  margin-top:22px;
-  border-radius:30px;
-  padding:22px;
-  background:
-    radial-gradient(circle at top right,rgba(250,204,21,.14),transparent 32%),
-    rgba(0,0,0,.22);
-  border:1px solid rgba(255,255,255,.12);
-}
-.zodiac-grid{
-  display:grid;
-  grid-template-columns:repeat(4,1fr);
-  gap:12px;
-  margin-top:18px;
-}
-.zodiac-card{
-  border-radius:22px;
-  padding:16px;
-  background:rgba(255,255,255,.075);
-  border:1px solid rgba(255,255,255,.10);
-  transition:.18s;
-}
-.zodiac-card:hover{
-  transform:translateY(-3px);
-  border-color:rgba(250,204,21,.30);
-  box-shadow:0 20px 60px rgba(0,0,0,.22);
-}
-.zodiac-card strong{
-  display:block;
-  font-size:20px;
-}
-.zodiac-card span{
-  display:block;
-  margin-top:6px;
-  color:rgba(255,255,255,.58);
-  font-size:13px;
-  font-weight:800;
-}
-.ultra-cta{
-  margin-top:24px;
-  border-radius:32px;
-  padding:26px;
-  text-align:center;
-  background:
-    radial-gradient(circle at center,rgba(103,232,249,.14),transparent 45%),
-    linear-gradient(145deg,rgba(255,255,255,.12),rgba(255,255,255,.045));
-  border:1px solid rgba(255,255,255,.13);
-}
-.ultra-cta h3{
-  font-size:38px;
-}
-@media(max-width:950px){
-  .ultra-grid,.signal-grid,.zodiac-grid{grid-template-columns:1fr}
-  .ultra-match-head{flex-direction:column}
-}
-
-
-/* ===== Waitlist Email Autoresponder ===== */
-.waitlist-card{
-  position:relative;
-  overflow:hidden;
-}
-.waitlist-card:before{
-  content:"";
-  position:absolute;
-  width:240px;
-  height:240px;
-  right:-90px;
-  top:-90px;
-  border-radius:999px;
-  background:rgba(103,232,249,.18);
-  filter:blur(22px);
-  pointer-events:none;
-}
-.waitlist-card > *{
-  position:relative;
-  z-index:1;
-}
-.waitlist-form{
-  display:grid;
-  grid-template-columns:1fr 1fr auto;
-  gap:10px;
-  max-width:860px;
-  margin:26px auto 0;
-  padding:8px;
-  border-radius:999px;
-  background:rgba(255,255,255,.09);
-  border:1px solid rgba(255,255,255,.14);
-}
-.waitlist-form input{
-  width:100%;
-  border:0;
-  outline:0;
-  background:transparent;
-  color:white;
-  padding:14px 16px;
-  font-size:16px;
-  font-weight:750;
-}
-.waitlist-form input::placeholder{
-  color:rgba(255,255,255,.45);
-}
-.waitlist-form button{
-  border:0;
-  border-radius:999px;
-  padding:14px 20px;
-  cursor:pointer;
-  font-weight:950;
-  background:linear-gradient(90deg,var(--cyan,#67e8f9),var(--violet,#a78bfa));
-  color:#050713;
-}
-.waitlist-status{
-  display:none;
-  max-width:860px;
-  margin:14px auto 0;
-  border-radius:20px;
-  padding:15px 16px;
-  border:1px solid rgba(255,255,255,.13);
-  background:rgba(255,255,255,.075);
-  color:rgba(255,255,255,.82);
-  font-weight:850;
-  line-height:1.45;
-  text-align:left;
-}
-.waitlist-status.show{
-  display:block;
-}
-.waitlist-status.success{
-  border-color:rgba(134,239,172,.28);
-  background:rgba(134,239,172,.12);
-  color:#bbf7d0;
-}
-.waitlist-status.warning{
-  border-color:rgba(251,191,36,.28);
-  background:rgba(251,191,36,.10);
-  color:#fde68a;
-}
-.waitlist-benefits{
-  max-width:860px;
-  margin:18px auto 0;
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:12px;
-}
-.waitlist-benefits div{
-  border-radius:22px;
-  padding:16px;
-  background:rgba(255,255,255,.075);
-  border:1px solid rgba(255,255,255,.10);
-  text-align:left;
-}
-.waitlist-benefits b{
-  display:block;
-  color:#a5f3fc;
-  margin-bottom:6px;
-}
-.waitlist-benefits span{
-  display:block;
-  color:rgba(255,255,255,.64);
-  font-size:13px;
-  font-weight:800;
-  line-height:1.45;
-}
-.waitlist-preview{
-  max-width:860px;
-  margin:16px auto 0;
-  border-radius:24px;
-  padding:18px;
-  background:rgba(0,0,0,.22);
-  border:1px solid rgba(255,255,255,.10);
-  text-align:left;
-  display:none;
-}
-.waitlist-preview.show{
-  display:block;
-}
-.waitlist-preview h3{
-  margin-bottom:8px;
-}
-.waitlist-preview pre{
-  white-space:pre-wrap;
-  color:rgba(255,255,255,.76);
-  font-family:inherit;
-  line-height:1.55;
-}
-@media(max-width:800px){
-  .waitlist-form,
-  .waitlist-benefits{
-    grid-template-columns:1fr;
-    border-radius:26px;
-  }
-}
-
 </style>
-
-<style>
-.max-ribbon{position:fixed;left:50%;top:112px;transform:translateX(-50%);z-index:40;border-radius:999px;padding:10px 14px;background:rgba(5,7,19,.62);border:1px solid rgba(255,255,255,.14);color:rgba(255,255,255,.88);font-weight:950;font-size:13px;backdrop-filter:blur(16px);box-shadow:0 18px 50px rgba(0,0,0,.28)}
-.max-ribbon span{display:inline-block;width:8px;height:8px;border-radius:999px;background:#86efac;box-shadow:0 0 18px #86efac;margin-right:8px}
-.max-lab{margin-top:26px;border-radius:34px;padding:28px;background:radial-gradient(circle at 15% 0%,rgba(134,239,172,.15),transparent 32%),radial-gradient(circle at 100% 0%,rgba(103,232,249,.18),transparent 34%),linear-gradient(145deg,rgba(255,255,255,.12),rgba(255,255,255,.045));border:1px solid rgba(134,239,172,.22);box-shadow:0 30px 90px rgba(0,0,0,.30)}
-.max-controls{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px}
-.max-control{border-radius:24px;padding:18px;background:rgba(0,0,0,.24);border:1px solid rgba(255,255,255,.10)}
-.max-control label{display:block;color:#a5f3fc;text-transform:uppercase;letter-spacing:.1em;font-size:12px;font-weight:950;margin-bottom:10px}
-.max-control select{width:100%;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.09);color:white;outline:none;border-radius:18px;padding:13px 14px;font-weight:850}
-.max-control select option{color:#050713}
-.max-final{display:grid;grid-template-columns:.9fr 1.1fr;gap:16px;margin-top:18px}
-.max-card{border-radius:28px;padding:22px;background:rgba(255,255,255,.075);border:1px solid rgba(255,255,255,.10)}
-.max-card h3{font-size:38px}
-.max-score{width:110px;height:110px;border-radius:999px;display:grid;place-items:center;background:conic-gradient(#67e8f9 0 92%,rgba(255,255,255,.12) 92%);margin-bottom:16px;box-shadow:0 0 45px rgba(103,232,249,.18)}
-.max-score span{width:80px;height:80px;border-radius:999px;display:grid;place-items:center;background:#050713;font-size:28px;font-weight:950}
-.max-checklist{display:grid;gap:10px}
-.max-checklist div{border-radius:18px;padding:13px;background:rgba(255,255,255,.075);color:rgba(255,255,255,.78);font-weight:800}
-.max-checklist div:before{content:"✓";margin-right:8px;color:#86efac;font-weight:950}
-.max-city-row{margin-top:22px;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-.max-city{border-radius:26px;padding:18px;background:radial-gradient(circle at top right,rgba(103,232,249,.14),transparent 34%),linear-gradient(145deg,rgba(255,255,255,.11),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.12);transition:.18s}
-.max-city:hover{transform:translateY(-4px);border-color:rgba(103,232,249,.32)}
-.max-city b{display:block;font-size:21px}
-.max-city span{display:block;margin-top:6px;color:rgba(255,255,255,.60);font-size:13px;font-weight:800}
-@media(max-width:950px){.max-ribbon{display:none}.max-controls,.max-final,.max-city-row{grid-template-columns:1fr}}
-
-/* ===== Waitlist Email Autoresponder ===== */
-.waitlist-card{
-  position:relative;
-  overflow:hidden;
-}
-.waitlist-card:before{
-  content:"";
-  position:absolute;
-  width:240px;
-  height:240px;
-  right:-90px;
-  top:-90px;
-  border-radius:999px;
-  background:rgba(103,232,249,.18);
-  filter:blur(22px);
-  pointer-events:none;
-}
-.waitlist-card > *{
-  position:relative;
-  z-index:1;
-}
-.waitlist-form{
-  display:grid;
-  grid-template-columns:1fr 1fr auto;
-  gap:10px;
-  max-width:860px;
-  margin:26px auto 0;
-  padding:8px;
-  border-radius:999px;
-  background:rgba(255,255,255,.09);
-  border:1px solid rgba(255,255,255,.14);
-}
-.waitlist-form input{
-  width:100%;
-  border:0;
-  outline:0;
-  background:transparent;
-  color:white;
-  padding:14px 16px;
-  font-size:16px;
-  font-weight:750;
-}
-.waitlist-form input::placeholder{
-  color:rgba(255,255,255,.45);
-}
-.waitlist-form button{
-  border:0;
-  border-radius:999px;
-  padding:14px 20px;
-  cursor:pointer;
-  font-weight:950;
-  background:linear-gradient(90deg,var(--cyan,#67e8f9),var(--violet,#a78bfa));
-  color:#050713;
-}
-.waitlist-status{
-  display:none;
-  max-width:860px;
-  margin:14px auto 0;
-  border-radius:20px;
-  padding:15px 16px;
-  border:1px solid rgba(255,255,255,.13);
-  background:rgba(255,255,255,.075);
-  color:rgba(255,255,255,.82);
-  font-weight:850;
-  line-height:1.45;
-  text-align:left;
-}
-.waitlist-status.show{
-  display:block;
-}
-.waitlist-status.success{
-  border-color:rgba(134,239,172,.28);
-  background:rgba(134,239,172,.12);
-  color:#bbf7d0;
-}
-.waitlist-status.warning{
-  border-color:rgba(251,191,36,.28);
-  background:rgba(251,191,36,.10);
-  color:#fde68a;
-}
-.waitlist-benefits{
-  max-width:860px;
-  margin:18px auto 0;
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:12px;
-}
-.waitlist-benefits div{
-  border-radius:22px;
-  padding:16px;
-  background:rgba(255,255,255,.075);
-  border:1px solid rgba(255,255,255,.10);
-  text-align:left;
-}
-.waitlist-benefits b{
-  display:block;
-  color:#a5f3fc;
-  margin-bottom:6px;
-}
-.waitlist-benefits span{
-  display:block;
-  color:rgba(255,255,255,.64);
-  font-size:13px;
-  font-weight:800;
-  line-height:1.45;
-}
-.waitlist-preview{
-  max-width:860px;
-  margin:16px auto 0;
-  border-radius:24px;
-  padding:18px;
-  background:rgba(0,0,0,.22);
-  border:1px solid rgba(255,255,255,.10);
-  text-align:left;
-  display:none;
-}
-.waitlist-preview.show{
-  display:block;
-}
-.waitlist-preview h3{
-  margin-bottom:8px;
-}
-.waitlist-preview pre{
-  white-space:pre-wrap;
-  color:rgba(255,255,255,.76);
-  font-family:inherit;
-  line-height:1.55;
-}
-@media(max-width:800px){
-  .waitlist-form,
-  .waitlist-benefits{
-    grid-template-columns:1fr;
-    border-radius:26px;
-  }
-}
-
-</style>
-
-
-<style>
-/* ===== Settly Fast Mode ===== */
-*{scroll-behavior:smooth}
-body:after{opacity:.35}
-.aesthetic-orb,.ultra-glow{display:none!important}
-.glass,.panel,.card,.city-card,.picker-box,.max-lab{
-  backdrop-filter:none!important;
-  box-shadow:0 14px 38px rgba(0,0,0,.22)!important;
-}
-.card:hover,.city-card:hover,.option-row label:hover,.max-city:hover{
-  transform:none!important;
-  box-shadow:0 16px 42px rgba(0,0,0,.24)!important;
-}
-.poster span,.aesthetic-orb{animation:none!important;transition:none!important}
-.max-ribbon{
-  top:96px;
-  padding:8px 12px;
-  font-size:12px;
-}
-.max-ribbon:after{content:" · Fast Mode"}
-section{padding:58px 0}
-.hero{min-height:auto;padding:70px 0}
-@media(max-width:700px){
-  section{padding:42px 0}
-  .hero{padding:48px 0}
-}
-
-/* ===== Waitlist Email Autoresponder ===== */
-.waitlist-card{
-  position:relative;
-  overflow:hidden;
-}
-.waitlist-card:before{
-  content:"";
-  position:absolute;
-  width:240px;
-  height:240px;
-  right:-90px;
-  top:-90px;
-  border-radius:999px;
-  background:rgba(103,232,249,.18);
-  filter:blur(22px);
-  pointer-events:none;
-}
-.waitlist-card > *{
-  position:relative;
-  z-index:1;
-}
-.waitlist-form{
-  display:grid;
-  grid-template-columns:1fr 1fr auto;
-  gap:10px;
-  max-width:860px;
-  margin:26px auto 0;
-  padding:8px;
-  border-radius:999px;
-  background:rgba(255,255,255,.09);
-  border:1px solid rgba(255,255,255,.14);
-}
-.waitlist-form input{
-  width:100%;
-  border:0;
-  outline:0;
-  background:transparent;
-  color:white;
-  padding:14px 16px;
-  font-size:16px;
-  font-weight:750;
-}
-.waitlist-form input::placeholder{
-  color:rgba(255,255,255,.45);
-}
-.waitlist-form button{
-  border:0;
-  border-radius:999px;
-  padding:14px 20px;
-  cursor:pointer;
-  font-weight:950;
-  background:linear-gradient(90deg,var(--cyan,#67e8f9),var(--violet,#a78bfa));
-  color:#050713;
-}
-.waitlist-status{
-  display:none;
-  max-width:860px;
-  margin:14px auto 0;
-  border-radius:20px;
-  padding:15px 16px;
-  border:1px solid rgba(255,255,255,.13);
-  background:rgba(255,255,255,.075);
-  color:rgba(255,255,255,.82);
-  font-weight:850;
-  line-height:1.45;
-  text-align:left;
-}
-.waitlist-status.show{
-  display:block;
-}
-.waitlist-status.success{
-  border-color:rgba(134,239,172,.28);
-  background:rgba(134,239,172,.12);
-  color:#bbf7d0;
-}
-.waitlist-status.warning{
-  border-color:rgba(251,191,36,.28);
-  background:rgba(251,191,36,.10);
-  color:#fde68a;
-}
-.waitlist-benefits{
-  max-width:860px;
-  margin:18px auto 0;
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:12px;
-}
-.waitlist-benefits div{
-  border-radius:22px;
-  padding:16px;
-  background:rgba(255,255,255,.075);
-  border:1px solid rgba(255,255,255,.10);
-  text-align:left;
-}
-.waitlist-benefits b{
-  display:block;
-  color:#a5f3fc;
-  margin-bottom:6px;
-}
-.waitlist-benefits span{
-  display:block;
-  color:rgba(255,255,255,.64);
-  font-size:13px;
-  font-weight:800;
-  line-height:1.45;
-}
-.waitlist-preview{
-  max-width:860px;
-  margin:16px auto 0;
-  border-radius:24px;
-  padding:18px;
-  background:rgba(0,0,0,.22);
-  border:1px solid rgba(255,255,255,.10);
-  text-align:left;
-  display:none;
-}
-.waitlist-preview.show{
-  display:block;
-}
-.waitlist-preview h3{
-  margin-bottom:8px;
-}
-.waitlist-preview pre{
-  white-space:pre-wrap;
-  color:rgba(255,255,255,.76);
-  font-family:inherit;
-  line-height:1.55;
-}
-@media(max-width:800px){
-  .waitlist-form,
-  .waitlist-benefits{
-    grid-template-columns:1fr;
-    border-radius:26px;
-  }
-}
-
-</style>
-
-<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 </head>
 <body>
-<div class="max-ribbon"><span></span>Settly Fast · optimized preview</div>
-<div class="aesthetic-orb one"></div><div class="aesthetic-orb two"></div><div class="aesthetic-orb three"></div>
 <header>
   <div class="container navbar">
     <a class="logo" href="#home">
@@ -1317,702 +271,532 @@ section{padding:58px 0}
     </a>
     <nav class="navlinks">
       <a href="#home">Home</a>
-      <a href="#income">Income Match</a>
-      <a href="#astrology">Astrology</a>
-      <a href="#venn">Venn Diagram</a>
-      <a href="#best-match">Best Match</a>
-      <a href="#max-match">Max Match</a>
+      <a href="#quiz">Quiz</a>
       <a href="#cities">Cities</a>
-      <a href="#features">Features</a>
+      <a href="#compare">Compare</a>
+      <a href="#cost">Cost</a>
+      <a href="#map">Map</a>
+      <a href="#roadmap">Roadmap</a>
+      <a href="#chat">Assistant</a>
       <a href="#pricing">Pricing</a>
-      <a href="#credits">Credits</a>
-      <a href="#contact">Contact</a>
+      <a href="#contact">Waitlist</a>
     </nav>
-    <a class="start" href="#income">Start</a>
+    <div class="header-actions">
+      <button id="themeToggle" class="theme-toggle" type="button">Light</button>
+      <a class="start" href="#quiz">Start</a>
+    </div>
   </div>
 </header>
 
 <main class="container">
   <section id="home" class="hero">
     <div>
-      <div class="badge">✨ Aesthetic build · income + astrology matching</div>
-      <h2>Find your <span class="gradient">best city</span> by income and astrology.</h2>
-      <p class="copy">A more beautiful Settly experience with premium glass design, income-based destination tracking, astrology-inspired city matching, and clean city reports.</p>
-      <div class="actions"><a class="btn neon" href="#income">Pick Income</a><a class="btn ghost" href="#astrology">Try Astrology</a></div>
+      <div class="badge">✨ Settly Super · advanced relocation website</div>
+      <h2>Find your <span class="gradient">best city</span> to live next.</h2>
+      <p class="copy">Settly compares budget, income, visa difficulty, weather, safety, lifestyle, hotels, flights, neighborhoods, and personal priorities to recommend your strongest relocation match.</p>
+      <div class="actions">
+        <a class="btn neon" href="#quiz">Start Relocation Quiz</a>
+        <a class="btn ghost" href="#cities">Explore Cities</a>
+      </div>
       <div class="metrics">
-        <div class="metric"><strong>5</strong><span>income ranges</span></div>
-        <div class="metric"><strong>6</strong><span>astro types</span></div>
-        <div class="metric"><strong>50+</strong><span>places</span></div>
-        <div class="metric"><strong>No-JS</strong><span>core picker</span></div>
+        <div class="metric"><strong>20+</strong><span>advanced features</span></div>
+        <div class="metric"><strong>10</strong><span>city reports</span></div>
+        <div class="metric"><strong>100%</strong><span>static HTML</span></div>
+        <div class="metric"><strong>Fast</strong><span>GitHub ready</span></div>
       </div>
     </div>
     <aside class="panel glass">
       <div class="panel-top">
-        <div><span class="micro">Best balanced match</span><h3>Dubai Marina</h3><p>Premium lifestyle, safety, business access and global comfort.</p></div>
+        <div>
+          <span class="micro">Top demo match</span>
+          <h3>Dubai Marina</h3>
+          <p>Premium lifestyle, safety, business access, strong travel network, modern apartments, and global comfort.</p>
+        </div>
         <div class="ring"><span>96%</span></div>
       </div>
-      <div class="command-grid">
-        <div><b>$3.7k</b><span>monthly fit</span></div>
-        <div><b>82%</b><span>visa chance</span></div>
-        <div><b>95%</b><span>safety</span></div>
-        <div><b>Elite</b><span>lifestyle</span></div>
+      <div class="grid4" style="margin-top:20px">
+        <div class="mini-box"><b>Budget</b><span>$3.7k/mo</span></div>
+        <div class="mini-box"><b>Visa</b><span>82%</span></div>
+        <div class="mini-box"><b>Safety</b><span>95%</span></div>
+        <div class="mini-box"><b>Style</b><span>Luxury</span></div>
       </div>
     </aside>
   </section>
 
-  <section id="income">
+  <section id="quiz">
     <div class="head">
-      <div><span class="micro">Income Match</span><h2>Pick your monthly income.</h2></div>
-      <p>Tap the income range closest to your monthly income. This works even if the app blocks JavaScript.</p>
+      <div><span class="micro">AI-style quiz</span><h2>Get your personal match.</h2></div>
+      <p>Fill the form and Settly will generate a recommended city with score, details, challenges, and next steps.</p>
     </div>
-
-    <div class="picker-box">
-      <input class="hidden-radio" type="radio" name="income" id="income1" checked>
-      <input class="hidden-radio" type="radio" name="income" id="income2">
-      <input class="hidden-radio" type="radio" name="income" id="income3">
-      <input class="hidden-radio" type="radio" name="income" id="income4">
-      <input class="hidden-radio" type="radio" name="income" id="income5">
-
-      <span class="micro">Monthly income / budget</span>
-      <h3>Select the range that suits you</h3>
-
-      <div class="option-row">
-        <label for="income1"><b>$500–$1,200</b><span>Starter budget</span></label>
-        <label for="income2"><b>$1,200–$2,200</b><span>Smart budget</span></label>
-        <label for="income3"><b>$2,200–$4,000</b><span>Comfort budget</span></label>
-        <label for="income4"><b>$4,000–$6,500</b><span>Premium budget</span></label>
-        <label for="income5"><b>$6,500–$10,000</b><span>Elite budget</span></label>
-      </div>
-
-      <div class="manual-input">
-        <input id="exactIncome" type="number" min="500" max="10000" placeholder="Optional: type exact income, e.g. 3250">
-        <button id="exactBtn" type="button">Track</button>
-      </div>
-      <div id="customAnswer"></div>
-
-      <div id="faceScanPanel" class="face-scan">
-        <div class="face-scan-grid">
-          <div class="camera-box">
-            <video id="cameraPreview" autoplay playsinline muted></video>
-            <div class="face-frame"></div>
-            <div class="scan-line"></div>
-            <div id="cameraPlaceholder" class="camera-placeholder">
-              <strong>Face Scan Ready</strong>
-              <span>Tap Start Camera, then Run Scan. If camera access is blocked, Settly will still create a demo destination match.</span>
-            </div>
-          </div>
-
-          <div>
-            <span class="micro">Face Scan Match</span>
-            <h3>Track destination by income + face vibe</h3>
-            <p>This is a privacy-friendly demo. It does not identify who you are. It only creates a fun relocation vibe match for the website preview.</p>
-
-            <div class="scan-actions">
-              <button id="startCameraBtn" class="primary" type="button">Start Camera</button>
-              <button id="runFaceScanBtn" class="secondary" type="button">Run Face Scan</button>
-            </div>
-
-            <div id="scanResult" class="scan-result">
-              <h3 id="scanTitle">Your face-vibe match is ready</h3>
-              <p id="scanText">Settly matched your income and scan vibe to a recommended destination track.</p>
-              <div class="scan-pills">
-                <span id="scanCityOne">Dubai</span>
-                <span id="scanCityTwo">Goa</span>
-                <span id="scanCityThree">Singapore</span>
-              </div>
-            </div>
-
-            <div class="privacy-note">
-              Privacy note: this demo does not do identity recognition or save your face. Real biometric face recognition would need clear permission, security, and privacy protections.
-            </div>
-          </div>
+    <div class="glass card">
+      <form id="relocationForm">
+        <div class="form-grid">
+          <div class="field"><label>Name</label><input id="userName" required placeholder="Ayaan"></div>
+          <div class="field"><label>Email</label><input id="userEmail" type="email" required placeholder="you@email.com"></div>
+          <div class="field"><label>Monthly budget / income</label><input id="userBudget" type="number" min="500" max="10000" step="100" required placeholder="3500"></div>
+          <div class="field"><label>Current city</label><input id="currentCity" required placeholder="Mumbai, India"></div>
+          <div class="field"><label>Where do you want to live?</label><input id="desiredCity" placeholder="Dubai, Singapore, Goa..."></div>
+          <div class="field"><label>Lifestyle</label><select id="lifestyle"><option value="career">Career / business</option><option value="luxury">Luxury</option><option value="beach">Beach / relaxed</option><option value="family">Family / safety</option><option value="culture">Culture / Europe</option><option value="spiritual">Spiritual / calm</option></select></div>
+          <div class="field"><label>Weather preference</label><select id="weatherPref"><option value="any">Any weather</option><option value="hot">Hot / sunny</option><option value="mild">Mild</option><option value="cold">Cool / cold</option><option value="beach">Beach / tropical</option></select></div>
+          <div class="field"><label>Visa preference</label><select id="visaPref"><option value="any">Any difficulty</option><option value="easy">Easy / high chance</option><option value="medium">Medium is okay</option><option value="hard">Hard is okay for top cities</option></select></div>
+          <div class="field full"><label>Priorities</label><div class="checkbox-grid"><label><input name="priority" type="checkbox" value="safety" checked>Safety</label><label><input name="priority" type="checkbox" value="budget">Budget</label><label><input name="priority" type="checkbox" value="visa">Visa</label><label><input name="priority" type="checkbox" value="career">Career</label><label><input name="priority" type="checkbox" value="weather">Weather</label><label><input name="priority" type="checkbox" value="family">Family</label><label><input name="priority" type="checkbox" value="travel">Travel</label><label><input name="priority" type="checkbox" value="luxury">Luxury</label></div></div>
+          <div class="field full"><label>Other details</label><textarea id="extraDetails" placeholder="Tell Settly anything important: school, internet, business, safety, weather, visa, etc."></textarea></div>
         </div>
-      </div>
-      <div class="exact-note">If exact tracking does not update in your preview app, the tap-to-select ranges above will still work.</div>
-
-      <div class="results">
-        <div class="result income-result-1">
-          <div class="result-grid">
-            <div><span class="micro">Starter match</span><h3>Best for affordable Indian cities.</h3><p>Choose places where rent, food and transport stay low.</p><div class="tags"><span>Patna</span><span>Bhopal</span><span>Jaipur</span><span>Varanasi</span></div></div>
-            <div class="breakdown"><div><b>Rent target</b><strong>$300–$500</strong></div><div><b>Best lifestyle</b><strong>Budget living</strong></div><div><b>Advice</b><span>Start with Indian cities and avoid high-rent global hubs.</span></div></div>
-          </div>
-          <div class="result-cards"><div><b>Patna</b><span>Low cost, simple lifestyle.</span></div><div><b>Bhopal</b><span>Calm, lakes, affordable living.</span></div><div><b>Jaipur</b><span>Heritage, food and lower rent.</span></div></div>
+        <div class="actions"><button class="btn neon" type="submit">Analyze and Get Location</button><button class="btn ghost" type="reset">Clear</button></div>
+      </form>
+      <div id="progressWrap" class="progress-wrap"><div class="progress-bar"><span id="progressFill"></span></div><div id="progressText" class="progress-steps">Analyzing budget...</div></div>
+      <div id="quizResult" class="result-box">
+        <div class="grid2">
+          <div class="result-card"><div class="ring"><span id="matchScore">92%</span></div><span class="micro">Recommended location</span><h3 id="matchCity">Dubai Marina</h3><p id="matchSummary">Your result will appear here.</p><div class="tags"><span id="matchTag1">Safety</span><span id="matchTag2">Career</span><span id="matchTag3">Lifestyle</span></div></div>
+          <div class="result-card"><span class="micro">Moving challenges</span><div class="roadmap" style="margin-top:12px"><div id="visaChallenge">Visa challenge appears here.</div><div id="costChallenge">Cost challenge appears here.</div><div id="lifeChallenge">Lifestyle challenge appears here.</div></div></div>
         </div>
-
-        <div class="result income-result-2">
-          <div class="result-grid">
-            <div><span class="micro">Smart match</span><h3>Best for India + Southeast Asia.</h3><p>This range gives good comfort without overspending.</p><div class="tags"><span>Goa</span><span>Pune</span><span>Kochi</span><span>Bangkok</span><span>Bali</span></div></div>
-            <div class="breakdown"><div><b>Rent target</b><strong>$500–$900</strong></div><div><b>Best lifestyle</b><strong>Value living</strong></div><div><b>Advice</b><span>Great for remote work, beach towns and strong Indian metros.</span></div></div>
-          </div>
-          <div class="result-cards"><div><b>Goa</b><span>Beach and remote work.</span></div><div><b>Pune</b><span>Students and young professionals.</span></div><div><b>Kuala Lumpur</b><span>Good global value.</span></div></div>
+        <div class="grid4" style="margin-top:16px">
+          <div class="mini-box"><b>Visa details</b><span id="visaDetails"></span></div>
+          <div class="mini-box"><b>Weather</b><span id="weatherDetails"></span></div>
+          <div class="mini-box"><b>Best area</b><span id="areaDetails"></span></div>
+          <div class="mini-box"><b>Trip idea</b><span id="tripDetails"></span></div>
         </div>
-
-        <div class="result income-result-3">
-          <div class="result-grid">
-            <div><span class="micro">Comfort match</span><h3>Best for balanced city lifestyle.</h3><p>You can compare strong cities without going ultra-luxury.</p><div class="tags"><span>Lisbon</span><span>Barcelona</span><span>Berlin</span><span>Hyderabad</span><span>Toronto</span></div></div>
-            <div class="breakdown"><div><b>Rent target</b><strong>$900–$1,700</strong></div><div><b>Best lifestyle</b><strong>Balanced comfort</strong></div><div><b>Advice</b><span>Compare tax, visa and housing carefully before choosing.</span></div></div>
-          </div>
-          <div class="result-cards"><div><b>Lisbon</b><span>Europe, weather and lifestyle.</span></div><div><b>Barcelona</b><span>Creative city with beach access.</span></div><div><b>Hyderabad</b><span>Tech and lower costs.</span></div></div>
-        </div>
-
-        <div class="result income-result-4">
-          <div class="result-grid">
-            <div><span class="micro">Premium match</span><h3>Best for global city comfort.</h3><p>This range unlocks premium areas, better hotels and smoother travel.</p><div class="tags"><span>Dubai</span><span>Singapore</span><span>London</span><span>Sydney</span><span>Amsterdam</span></div></div>
-            <div class="breakdown"><div><b>Rent target</b><strong>$1,700–$2,900</strong></div><div><b>Best lifestyle</b><strong>Premium comfort</strong></div><div><b>Advice</b><span>Good for business hubs, safer neighborhoods and premium lifestyle.</span></div></div>
-          </div>
-          <div class="result-cards"><div><b>Dubai</b><span>Luxury and business.</span></div><div><b>Singapore</b><span>Safety and career.</span></div><div><b>Sydney</b><span>Outdoor premium life.</span></div></div>
-        </div>
-
-        <div class="result income-result-5">
-          <div class="result-grid">
-            <div><span class="micro">Elite match</span><h3>Best for top global hubs.</h3><p>You can explore expensive cities with more comfort and flexibility.</p><div class="tags"><span>New York</span><span>Zurich</span><span>San Francisco</span><span>Dubai Marina</span></div></div>
-            <div class="breakdown"><div><b>Rent target</b><strong>$2,900–$4,500</strong></div><div><b>Best lifestyle</b><strong>Elite global access</strong></div><div><b>Advice</b><span>Prioritize visa, taxes and long-term housing before moving.</span></div></div>
-          </div>
-          <div class="result-cards"><div><b>New York</b><span>Ambition and networking.</span></div><div><b>Zurich</b><span>Safety and quality.</span></div><div><b>Dubai Marina</b><span>Luxury and business.</span></div></div>
-        </div>
+        <div class="actions"><a class="btn neon" href="#roadmap">See Roadmap</a><a class="btn ghost" href="#compare">Compare Cities</a><a class="btn ghost" href="#cost">Cost Calculator</a></div>
       </div>
     </div>
   </section>
 
-  <section id="astrology" class="astro-glow">
-    <div class="head">
-      <div><span class="micro">Astrology Match</span><h2>Pick your personality type.</h2></div>
-      <p>This is for fun and inspiration. It matches your vibe with cities that may help you feel more confident, focused or peaceful.</p>
-    </div>
-
-    <div class="picker-box">
-      <input class="hidden-radio" type="radio" name="astro" id="astro1" checked>
-      <input class="hidden-radio" type="radio" name="astro" id="astro2">
-      <input class="hidden-radio" type="radio" name="astro" id="astro3">
-      <input class="hidden-radio" type="radio" name="astro" id="astro4">
-      <input class="hidden-radio" type="radio" name="astro" id="astro5">
-      <input class="hidden-radio" type="radio" name="astro" id="astro6">
-
-      <span class="micro">Choose your vibe</span>
-      <h3>What kind of energy do you want?</h3>
-
-      <div class="option-row">
-        <label for="astro1"><b>Fire</b><span>Ambition, action, leadership</span></label>
-        <label for="astro2"><b>Earth</b><span>Stability, money, comfort</span></label>
-        <label for="astro3"><b>Air</b><span>Ideas, networking, freedom</span></label>
-        <label for="astro4"><b>Water</b><span>Peace, emotion, creativity</span></label>
-        <label for="astro5"><b>Royal</b><span>Luxury, confidence, status</span></label>
-        <label for="astro6"><b>Spiritual</b><span>Healing, calm, purpose</span></label>
-      </div>
-
-      <div class="results">
-        <div class="result astro-result-1"><span class="micro">Fire match</span><h3>Best places: New York, Dubai, Austin.</h3><p>Good for ambition, business, competition and fast growth.</p><div class="result-cards"><div><b>New York</b><span>Big ambition and networking.</span></div><div><b>Dubai</b><span>Luxury and business energy.</span></div><div><b>Austin</b><span>Startups and action.</span></div></div></div>
-        <div class="result astro-result-2"><span class="micro">Earth match</span><h3>Best places: Zurich, Singapore, Toronto.</h3><p>Good for stability, safety, savings, structure and long-term comfort.</p><div class="result-cards"><div><b>Zurich</b><span>Quality and order.</span></div><div><b>Singapore</b><span>Safety and structure.</span></div><div><b>Toronto</b><span>Family and stability.</span></div></div></div>
-        <div class="result astro-result-3"><span class="micro">Air match</span><h3>Best places: London, Berlin, Amsterdam.</h3><p>Good for ideas, networking, creativity, travel and meeting people.</p><div class="result-cards"><div><b>London</b><span>Global connections.</span></div><div><b>Berlin</b><span>Creative startups.</span></div><div><b>Amsterdam</b><span>Design and freedom.</span></div></div></div>
-        <div class="result astro-result-4"><span class="micro">Water match</span><h3>Best places: Goa, Bali, Vancouver.</h3><p>Good for peace, creativity, nature, healing and relaxed living.</p><div class="result-cards"><div><b>Goa</b><span>Beach and calm.</span></div><div><b>Bali</b><span>Wellness and creativity.</span></div><div><b>Vancouver</b><span>Nature and balance.</span></div></div></div>
-        <div class="result astro-result-5"><span class="micro">Royal match</span><h3>Best places: Dubai Marina, Paris, Milan.</h3><p>Good for luxury, beauty, confidence, premium lifestyle and status.</p><div class="result-cards"><div><b>Dubai Marina</b><span>Premium lifestyle.</span></div><div><b>Paris</b><span>Style and culture.</span></div><div><b>Milan</b><span>Fashion energy.</span></div></div></div>
-        <div class="result astro-result-6"><span class="micro">Spiritual match</span><h3>Best places: Rishikesh, Varanasi, Kyoto.</h3><p>Good for purpose, calm, learning, meditation and personal growth.</p><div class="result-cards"><div><b>Rishikesh</b><span>Healing and yoga.</span></div><div><b>Varanasi</b><span>Spiritual depth.</span></div><div><b>Kyoto</b><span>Calm culture.</span></div></div></div>
-      </div>
-    </div>
-  </section>
-
-
-  <section id="venn">
-    <div class="head">
-      <div>
-        <span class="micro">Venn Diagram</span>
-        <h2>How Settly chooses your best place.</h2>
-      </div>
-      <p>This diagram shows how income, astrology vibe, and face scan vibe combine into one final destination recommendation.</p>
-    </div>
-
-    <div class="venn-wrap">
-      <span class="micro">Recommendation logic</span>
-      <h3>Three signals, one destination match</h3>
-      <p>Settly becomes more useful when it combines practical budget data with lifestyle personality and face-vibe matching.</p>
-
-      <div class="venn-stage">
-        <div class="venn-circle venn-income">
-          <div>
-            <b>Income Match</b>
-            <span>Monthly income, rent target, living cost, safety buffer.</span>
-          </div>
-        </div>
-
-        <div class="venn-circle venn-astro">
-          <div>
-            <b>Astrology Match</b>
-            <span>Fire, Earth, Air, Water, Royal, Spiritual energy.</span>
-          </div>
-        </div>
-
-        <div class="venn-circle venn-face">
-          <div>
-            <b>Face Scan Match</b>
-            <span>Fun face-vibe scan for destination style and mood.</span>
-          </div>
-        </div>
-
-        <div class="venn-label one">Budget + Personality</div>
-        <div class="venn-label two">Income + Face Vibe</div>
-        <div class="venn-label three">Astrology + Face Vibe</div>
-
-        <div class="venn-center">
-          <div>
-            <h3>Best City Match</h3>
-            <p>The overlap becomes your strongest Settly recommendation.</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="venn-cards">
-        <article>
-          <b>Practical fit</b>
-          <p>Income decides what cities are realistic for rent, food, travel and savings.</p>
-        </article>
-        <article>
-          <b>Emotional fit</b>
-          <p>Astrology gives a fun personality layer for lifestyle and energy.</p>
-        </article>
-        <article>
-          <b>Vibe fit</b>
-          <p>Face scan adds a playful visual matching feature for the preview.</p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-
-  <section id="best-match">
-    <div class="head">
-      <div>
-        <span class="micro">Final Result</span>
-        <h2>Your Best Match.</h2>
-      </div>
-      <p>This section combines the idea of income, astrology energy, and face-scan vibe into one polished destination recommendation.</p>
-    </div>
-
-    <div class="ultra-section">
-      <div class="ultra-grid">
-        <div class="ultra-result-card">
-          <div class="ultra-match-head">
-            <div>
-              <span class="micro">Settly Ultra Match</span>
-              <h3>Dubai Marina</h3>
-              <p>Best overall for a premium lifestyle, business energy, safety, travel access, modern apartments and global confidence.</p>
-            </div>
-            <div class="ultra-score"><span>94%</span></div>
-          </div>
-
-          <div class="signal-grid">
-            <div><b>Income Signal</b><span>Premium or elite monthly budget works best.</span></div>
-            <div><b>Astrology Signal</b><span>Royal, Fire, and Earth energy fit strongly.</span></div>
-            <div><b>Face Vibe</b><span>Confident, ambitious, polished city style.</span></div>
-          </div>
-
-          <div class="tags">
-            <span>Luxury</span>
-            <span>Business</span>
-            <span>Safety</span>
-            <span>Premium apartments</span>
-            <span>Global lifestyle</span>
-          </div>
-        </div>
-
-        <div class="ultra-result-card">
-          <span class="micro">Next action plan</span>
-          <div class="ultra-steps">
-            <div class="ultra-step">
-              <b>1. Test the city</b>
-              <p>Book a short review trip and stay near Dubai Marina or Downtown Dubai.</p>
-            </div>
-            <div class="ultra-step">
-              <b>2. Compare monthly cost</b>
-              <p>Check rent, food, transport, visa costs, and safety buffer before deciding.</p>
-            </div>
-            <div class="ultra-step">
-              <b>3. Decide your lifestyle</b>
-              <p>Pick luxury, family, career, beach, or spiritual lifestyle before moving.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="zodiac-board">
-        <span class="micro">Zodiac-style match board</span>
-        <h3>Pick your sign energy</h3>
-        <p>This is a fun astrology-inspired guide for matching your personality with a city vibe.</p>
-
-        <div class="zodiac-grid">
-          <div class="zodiac-card"><strong>Aries</strong><span>Dubai, New York, Austin — bold action energy.</span></div>
-          <div class="zodiac-card"><strong>Taurus</strong><span>Zurich, Singapore, Toronto — comfort and stability.</span></div>
-          <div class="zodiac-card"><strong>Gemini</strong><span>London, Berlin, Amsterdam — ideas and networking.</span></div>
-          <div class="zodiac-card"><strong>Cancer</strong><span>Vancouver, Goa, Kochi — calm, home and water.</span></div>
-          <div class="zodiac-card"><strong>Leo</strong><span>Dubai Marina, Paris, Milan — luxury and confidence.</span></div>
-          <div class="zodiac-card"><strong>Virgo</strong><span>Singapore, Tokyo, Munich — order and quality.</span></div>
-          <div class="zodiac-card"><strong>Libra</strong><span>Barcelona, Paris, Lisbon — beauty and balance.</span></div>
-          <div class="zodiac-card"><strong>Scorpio</strong><span>New York, Istanbul, Mumbai — depth and power.</span></div>
-          <div class="zodiac-card"><strong>Sagittarius</strong><span>Bali, Cape Town, Sydney — travel and freedom.</span></div>
-          <div class="zodiac-card"><strong>Capricorn</strong><span>Zurich, London, Singapore — ambition and structure.</span></div>
-          <div class="zodiac-card"><strong>Aquarius</strong><span>Berlin, Austin, Amsterdam — innovation and future.</span></div>
-          <div class="zodiac-card"><strong>Pisces</strong><span>Rishikesh, Bali, Goa — healing and creativity.</span></div>
-        </div>
-      </div>
-
-      <div class="ultra-cta">
-        <span class="micro">Settly Ultra</span>
-        <h3>Income + Astrology + Face Scan + Venn = Final City Match</h3>
-        <p>This makes Settly feel like a complete relocation experience instead of just a normal city website.</p>
-        <div class="actions" style="justify-content:center">
-          <a class="btn neon" href="#income">Try Income Match</a>
-          <a class="btn ghost" href="#astrology">Try Astrology</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-
-  <section id="max-match">
-    <div class="head">
-      <div><span class="micro">Max Match</span><h2>Build your own result.</h2></div>
-      <p>Choose income, astrology vibe and lifestyle. Settly instantly recommends your best city.</p>
-    </div>
-    <div class="max-lab">
-      <span class="micro">Live Match Lab</span>
-      <h3>Final city engine</h3>
-      <p>Fast, clear and more useful: this combines your money, personality and lifestyle.</p>
-      <div class="max-controls">
-        <div class="max-control"><label for="maxIncome">Monthly income</label><select id="maxIncome"><option value="smart">$1,200–$2,200</option><option value="comfort" selected>$2,200–$4,000</option><option value="premium">$4,000–$6,500</option><option value="elite">$6,500–$10,000</option></select></div>
-        <div class="max-control"><label for="maxVibe">Astrology vibe</label><select id="maxVibe"><option value="fire">Fire / Ambition</option><option value="earth">Earth / Stability</option><option value="air">Air / Networking</option><option value="water">Water / Peace</option><option value="royal" selected>Royal / Luxury</option><option value="spiritual">Spiritual / Purpose</option></select></div>
-        <div class="max-control"><label for="maxStyle">Lifestyle</label><select id="maxStyle"><option value="career">Career</option><option value="beach">Beach</option><option value="family">Family</option><option value="luxury" selected>Luxury</option><option value="culture">Culture</option></select></div>
-      </div>
-      <div class="max-final">
-        <div class="max-card"><div class="max-score"><span id="maxScore">94%</span></div><span class="micro">Your result</span><h3 id="maxCity">Dubai Marina</h3><p id="maxReason">Premium income, royal energy and luxury lifestyle point to Dubai Marina.</p><div class="tags"><span id="maxTagOne">Luxury</span><span id="maxTagTwo">Business</span><span id="maxTagThree">Safety</span></div></div>
-        <div class="max-card"><span class="micro">Move checklist</span><div class="max-checklist"><div id="maxStepOne">Compare visa and tax rules.</div><div id="maxStepTwo">Book a 7-day review trip.</div><div id="maxStepThree">Test hotel area, commute and lifestyle.</div><div id="maxStepFour">Shortlist apartments after the review trip.</div></div></div>
-      </div>
+  <section id="dashboard">
+    <div class="head"><div><span class="micro">Profile dashboard</span><h2>Your relocation profile.</h2></div><p>After you submit the quiz, this section updates with your latest saved profile.</p></div>
+    <div class="grid4">
+      <div class="dashboard-card"><b>Name</b><h3 id="dashName">Guest</h3><p>Your profile name.</p></div>
+      <div class="dashboard-card"><b>Budget</b><h3 id="dashBudget">$0</h3><p>Your monthly relocation budget.</p></div>
+      <div class="dashboard-card"><b>Current city</b><h3 id="dashCurrent">Not set</h3><p>Where you are moving from.</p></div>
+      <div class="dashboard-card"><b>Best match</b><h3 id="dashMatch">Not ready</h3><p>Your latest city recommendation.</p></div>
     </div>
   </section>
 
   <section id="cities">
-    <div class="head"><div><span class="micro">Cities</span><h2>Open city reports.</h2></div><p>Tap a card to see weather, tax note, visa percentage, travel spot, hotel and flight idea.</p></div>
-    
-    <div class="max-city-row">
-      <article class="max-city"><b>Dubai Marina</b><span>Premium overall match.</span></article>
-      <article class="max-city"><b>Goa</b><span>Beach + remote work match.</span></article>
-      <article class="max-city"><b>Singapore</b><span>Safety + career match.</span></article>
-      <article class="max-city"><b>Lisbon</b><span>Europe lifestyle match.</span></article>
+    <div class="head"><div><span class="micro">City explorer</span><h2>Search and save cities.</h2></div><p>Search, filter by lifestyle, open reports, and save favorites using localStorage.</p></div>
+    <div class="search-tools">
+      <input id="citySearch" placeholder="Search Dubai, Goa, visa, beach, career...">
+      <select id="cityFilter"><option value="">All lifestyles</option><option value="Luxury">Luxury</option><option value="Career">Career</option><option value="Beach">Beach</option><option value="Family">Family</option><option value="Culture">Culture</option><option value="Spiritual">Spiritual</option><option value="Value">Value</option></select>
+      <select id="cityBudgetFilter"><option value="">Any budget</option><option value="2000">Under $2,000</option><option value="4000">Under $4,000</option><option value="6000">Under $6,000</option></select>
     </div>
+    <div id="cityCount" class="small-muted" style="margin-bottom:14px">Showing all cities</div>
+    <div id="cityGrid" class="grid"></div>
+    <div id="favorites" class="glass card" style="margin-top:22px"><span class="micro">Favorites</span><h3>Saved cities</h3><p id="favoritesList">No favorites yet. Tap a heart on any city card.</p></div>
+  </section>
 
-    <div class="grid">
-      <details class="city-card glass"><summary><div class="poster"><span></span><i></i></div><div class="city-line"><small>UAE</small><b>96%</b></div><h3>Dubai Marina</h3><p>Luxury lifestyle · around $3,700/mo</p><div class="tags"><em>$3,700/mo</em><em>Luxury</em><em>82% visa</em></div><strong class="open">Open report</strong></summary><div class="city-report"><div class="report-grid"><div><b>Weather</b><span>Hot sunny desert climate; mild winters.</span></div><div><b>Taxes</b><span>Often no personal income tax for many residents; VAT and fees may apply.</span></div><div><b>Visa</b><span>82% demo relocation chance.</span></div><div><b>Best Place</b><span>Dubai Marina, Burj Khalifa, Museum of the Future.</span></div><div><b>Hotel</b><span>Marina premium apartment-hotel.</span></div><div><b>Flight</b><span>Mumbai → Dubai.</span></div></div></div></details>
-      <details class="city-card glass"><summary><div class="poster" style="background:linear-gradient(135deg,#ff9933,#ffffff,#138808)"><span></span><i></i></div><div class="city-line"><small>India</small><b>82%</b></div><h3>Goa</h3><p>Beach lifestyle · around $1,200/mo</p><div class="tags"><em>$1,200/mo</em><em>Beach</em><em>90% visa</em></div><strong class="open">Open report</strong></summary><div class="city-report"><div class="report-grid"><div><b>Weather</b><span>Tropical beach weather with monsoon season.</span></div><div><b>Taxes</b><span>Income tax depends on slab and residency.</span></div><div><b>Visa</b><span>90% demo relocation chance for domestic India moves.</span></div><div><b>Best Place</b><span>Baga Beach, Panjim.</span></div><div><b>Hotel</b><span>Beach resort.</span></div><div><b>Flight</b><span>Domestic beach flight.</span></div></div></div></details>
-      <details class="city-card glass"><summary><div class="poster" style="background:linear-gradient(135deg,#34d399,#22d3ee,#2563eb)"><span></span><i></i></div><div class="city-line"><small>Singapore</small><b>93%</b></div><h3>Singapore</h3><p>Career lifestyle · around $4,300/mo</p><div class="tags"><em>$4,300/mo</em><em>Career</em><em>78% visa</em></div><strong class="open">Open report</strong></summary><div class="city-report"><div class="report-grid"><div><b>Weather</b><span>Warm, humid and rainy tropical weather.</span></div><div><b>Taxes</b><span>Progressive income tax and GST may apply.</span></div><div><b>Visa</b><span>78% demo relocation chance.</span></div><div><b>Best Place</b><span>Marina Bay Sands, Gardens by the Bay.</span></div><div><b>Hotel</b><span>Central business hotel.</span></div><div><b>Flight</b><span>Delhi → Singapore.</span></div></div></div></details>
+  <section id="compare">
+    <div class="head"><div><span class="micro">Comparison</span><h2>Compare cities side by side.</h2></div><p>Select three cities and compare budget, safety, visa, weather, lifestyle, and challenges.</p></div>
+    <div class="glass card">
+      <div class="grid">
+        <div class="field"><label>City 1</label><select class="compareSelect" id="compare1"></select></div>
+        <div class="field"><label>City 2</label><select class="compareSelect" id="compare2"></select></div>
+        <div class="field"><label>City 3</label><select class="compareSelect" id="compare3"></select></div>
+      </div>
+      <div style="overflow:auto"><table class="compare-table" id="compareTable"></table></div>
     </div>
   </section>
 
-  <section id="features">
-    <div class="head"><div><span class="micro">Features</span><h2>Built for real choices.</h2></div><p>Income matching, astrology matching, city reports, hotels, flights and relocation planning.</p></div>
+  <section id="map">
+    <div class="head"><div><span class="micro">Interactive map</span><h2>Tap glowing pins.</h2></div><p>A light demo map with clickable destination pins.</p></div>
+    <div class="map-box" id="mapBox">
+      <button class="pin" style="left:57%;top:48%" data-city="Dubai Marina">Dubai</button>
+      <button class="pin" style="left:67%;top:55%" data-city="Singapore">Singapore</button>
+      <button class="pin" style="left:48%;top:42%" data-city="Lisbon">Lisbon</button>
+      <button class="pin" style="left:64%;top:52%" data-city="Goa">Goa</button>
+      <button class="pin" style="left:29%;top:40%" data-city="Toronto">Toronto</button>
+      <button class="pin" style="left:30%;top:46%" data-city="New York">New York</button>
+    </div>
+    <div id="mapOutput" class="map-output card glass"><span class="micro">Map result</span><h3>Tap a city pin</h3><p>City details will appear here.</p></div>
+  </section>
+
+  <section id="cost">
+    <div class="head"><div><span class="micro">Cost calculator</span><h2>Can you afford it?</h2></div><p>Enter your monthly costs. Settly calculates your total and gives affordability advice.</p></div>
+    <div class="glass card">
+      <div class="cost-grid">
+        <div class="field"><label>Income</label><input class="costInput" id="incomeCost" type="number" value="3500"></div>
+        <div class="field"><label>Rent</label><input class="costInput" id="rentCost" type="number" value="1400"></div>
+        <div class="field"><label>Food</label><input class="costInput" id="foodCost" type="number" value="500"></div>
+        <div class="field"><label>Transport</label><input class="costInput" id="transportCost" type="number" value="250"></div>
+        <div class="field"><label>School / Family</label><input class="costInput" id="schoolCost" type="number" value="0"></div>
+        <div class="field"><label>Fun / Savings</label><input class="costInput" id="funCost" type="number" value="500"></div>
+      </div>
+      <div class="grid2" style="margin-top:18px">
+        <div class="result-card"><span class="micro">Monthly total</span><div class="cost-total" id="costTotal">$2,650</div><p id="costAdvice">Looks manageable.</p></div>
+        <div class="result-card"><span class="micro">Affordability</span><h3 id="affordTitle">Comfortable</h3><p id="affordText">Your city plan leaves some room for savings.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="weather">
+    <div class="head"><div><span class="micro">Weather matcher</span><h2>Choose your climate.</h2></div><p>Pick a weather preference and get recommended cities.</p></div>
+    <div class="grid4">
+      <button class="card weatherBtn" data-weather="hot"><h3>Hot + sunny</h3><p>Dubai, Abu Dhabi, Doha</p></button>
+      <button class="card weatherBtn" data-weather="mild"><h3>Mild</h3><p>Lisbon, Barcelona, Porto</p></button>
+      <button class="card weatherBtn" data-weather="cold"><h3>Cool / cold</h3><p>Toronto, Zurich, Berlin</p></button>
+      <button class="card weatherBtn" data-weather="beach"><h3>Beach / tropical</h3><p>Goa, Bali, Singapore</p></button>
+    </div>
+    <div id="weatherOutput" class="card glass" style="margin-top:18px"><span class="micro">Weather result</span><h3>Pick a climate</h3><p>Your matches will appear here.</p></div>
+  </section>
+
+  <section id="lifestyle">
+    <div class="head"><div><span class="micro">Lifestyle cards</span><h2>Filter by vibe.</h2></div><p>Choose the lifestyle you want and Settly suggests destinations.</p></div>
+    <div class="grid4">
+      <button class="card lifeBtn" data-life="luxury"><h3>Luxury</h3><p>Dubai, Zurich, Singapore</p></button>
+      <button class="card lifeBtn" data-life="beach"><h3>Beach</h3><p>Goa, Bali, Miami</p></button>
+      <button class="card lifeBtn" data-life="family"><h3>Family</h3><p>Toronto, Abu Dhabi, Vancouver</p></button>
+      <button class="card lifeBtn" data-life="career"><h3>Career</h3><p>Singapore, New York, Bengaluru</p></button>
+      <button class="card lifeBtn" data-life="spiritual"><h3>Spiritual</h3><p>Rishikesh, Varanasi, Bali</p></button>
+      <button class="card lifeBtn" data-life="student"><h3>Student</h3><p>Pune, Berlin, Toronto</p></button>
+      <button class="card lifeBtn" data-life="business"><h3>Business</h3><p>Dubai, London, Singapore</p></button>
+      <button class="card lifeBtn" data-life="remote"><h3>Remote work</h3><p>Goa, Bali, Lisbon</p></button>
+    </div>
+    <div id="lifeOutput" class="card glass" style="margin-top:18px"><span class="micro">Lifestyle result</span><h3>Pick a vibe</h3><p>Your matches will appear here.</p></div>
+  </section>
+
+  <section id="roadmap">
+    <div class="head"><div><span class="micro">Relocation roadmap</span><h2>Your move plan.</h2></div><p>A clear checklist after choosing a city.</p></div>
+    <div class="roadmap">
+      <div><b>Research visa</b><p>Check official visa routes, documents, income proof, and processing time.</p></div>
+      <div><b>Book review trip</b><p>Stay for 7–10 days in your target neighborhood before deciding.</p></div>
+      <div><b>Compare neighborhoods</b><p>Review rent, safety, commute, schools, hospitals, and daily lifestyle.</p></div>
+      <div><b>Prepare documents</b><p>Passport, bank statements, employment letter, school records, and housing papers.</p></div>
+      <div><b>Find housing</b><p>Shortlist apartments after visiting, not before.</p></div>
+      <div><b>Move smart</b><p>Create a setup plan for bank, SIM, transport, healthcare, and emergency funds.</p></div>
+    </div>
+  </section>
+
+  <section id="hotels">
+    <div class="head"><div><span class="micro">Hotels + flights</span><h2>Review-trip preview.</h2></div><p>Plan a short test trip before you move permanently.</p></div>
     <div class="grid">
-      <article class="card glass"><div class="icon">💸</div><h3>Income Match</h3><p>Pick your monthly income range and get suitable cities.</p></article>
-      <article class="card glass"><div class="icon">✨</div><h3>Astrology Match</h3><p>Choose your energy type and get personality-based places.</p></article>
-      <article class="card glass"><div class="icon">🛂</div><h3>Visa Percentage</h3><p>Compare demo visa chance across destinations.</p></article>
-      <article class="card glass"><div class="icon">🌦️</div><h3>Weather</h3><p>Know the climate before choosing long-term.</p></article>
-      <article class="card glass"><div class="icon">🏨</div><h3>Hotels</h3><p>Plan a short review stay before moving.</p></article>
-      <article class="card glass"><div class="icon">✈️</div><h3>Flights</h3><p>Estimate travel routes before the final move.</p></article>
+      <div class="card"><div class="icon">🏨</div><h3>Premium city stay</h3><p>For Dubai, Singapore, London and New York.</p><div class="tags"><span>$180–$320/night</span><span>Central</span></div></div>
+      <div class="card"><div class="icon">🌿</div><h3>Remote work stay</h3><p>For Goa, Bali, Lisbon and relaxed lifestyle testing.</p><div class="tags"><span>$55–$140/night</span><span>Wi-Fi</span></div></div>
+      <div class="card"><div class="icon">✈️</div><h3>Flight preview</h3><p>Estimate review-trip route and difficulty.</p><div class="tags"><span>Review trip</span><span>Documents</span></div></div>
+    </div>
+  </section>
+
+  <section id="neighborhoods">
+    <div class="head"><div><span class="micro">Neighborhood guide</span><h2>Best areas.</h2></div><p>Popular areas to test before signing a lease.</p></div>
+    <div id="neighborhoodGrid" class="grid"></div>
+  </section>
+
+  <section id="chat">
+    <div class="head"><div><span class="micro">Chatbot demo</span><h2>Ask Settly.</h2></div><p>A simple pre-made relocation assistant for common questions.</p></div>
+    <div class="chat-box">
+      <div id="chatLog" class="chat-log">
+        <div class="bubble">Hi! Ask me things like “best city under 3000”, “visa for Dubai”, or “beach city”.</div>
+      </div>
+      <form id="chatForm" class="chat-form">
+        <input id="chatInput" placeholder="Ask Settly a question...">
+        <button type="submit">Ask</button>
+      </form>
+    </div>
+  </section>
+
+  <section id="testimonials">
+    <div class="head"><div><span class="micro">Testimonials</span><h2>What users say.</h2></div><p>Startup-style social proof for Settly.</p></div>
+    <div class="grid">
+      <div class="card"><h3>“Dubai vs Singapore became clear.”</h3><p>Settly helped me compare visa, cost, lifestyle and safety in minutes.</p><div class="tags"><span>Founder</span></div></div>
+      <div class="card"><h3>“The roadmap is useful.”</h3><p>I liked the step-by-step move plan and review-trip idea.</p><div class="tags"><span>Student</span></div></div>
+      <div class="card"><h3>“Feels personal.”</h3><p>Income match, astrology match and lifestyle cards made it fun.</p><div class="tags"><span>Remote worker</span></div></div>
     </div>
   </section>
 
   <section id="pricing">
-    <div class="head"><div><span class="micro">Pricing</span><h2>Simple plans.</h2></div><p>Clean pricing with cart-style actions.</p></div>
-    <div class="grid">
-      <article class="card glass"><h3>Starter</h3><p>For quick research.</p><div class="price">Free</div><div class="feature-list"><div>5 city reports</div><div>Income matching</div><div>Basic astrology match</div></div></article>
-      <article class="card glass"><h3>Navigator</h3><p>Best for serious movers.</p><div class="price">$19<small>/mo</small></div><div class="feature-list"><div>Unlimited reports</div><div>Visa and tax notes</div><div>Hotels and flights</div></div></article>
-      <article class="card glass"><h3>Concierge</h3><p>Premium planning concept.</p><div class="price">$79<small>/mo</small></div><div class="feature-list"><div>Premium reports</div><div>Family planning</div><div>Custom checklist</div></div></article>
-    </div>
-  </section>
-
-  <section id="credits">
-    <div class="head"><div><span class="micro">Credits</span><h2>The team.</h2></div><p>Founder page.</p></div>
-    <div class="grid2">
-      <article class="card glass"><div class="avatar">A</div><h3>Ayaan Shah</h3><p>Founder of Settly. Leads product vision, design direction and relocation idea.</p><span class="role">Founder</span></article>
-      <article class="card glass"><div class="avatar">S</div><h3>Sid</h3><p>Co-founder of Settly. Helps shape concept, improve product and support growth.</p><span class="role">Co-founder</span></article>
+    <div class="head"><div><span class="micro">Pricing</span><h2>Plans that feel real.</h2></div><p>Demo pricing for a future Settly product.</p></div>
+    <div class="grid4">
+      <div class="card"><h3>Starter</h3><p>Quick city research.</p><div class="price">Free</div><div class="feature-list"><div>5 city reports</div><div>Basic quiz</div><div>Favorites</div></div></div>
+      <div class="card"><h3>Navigator</h3><p>Best for serious movers.</p><div class="price">$19</div><div class="feature-list"><div>Unlimited reports</div><div>Visa + tax notes</div><div>Cost calculator</div></div></div>
+      <div class="card"><h3>Concierge</h3><p>Premium planning concept.</p><div class="price">$79</div><div class="feature-list"><div>Personal roadmap</div><div>Family planning</div><div>Review-trip plan</div></div></div>
+      <div class="card"><h3>Enterprise</h3><p>For companies relocating teams.</p><div class="price">Custom</div><div class="feature-list"><div>Team dashboard</div><div>City policy</div><div>Bulk reports</div></div></div>
     </div>
   </section>
 
   <section id="contact">
-    <div class="card glass waitlist-card" style="text-align:center;max-width:980px;margin:auto">
-      <span class="micro">Contact</span>
+    <div class="card glass" style="text-align:center;max-width:980px;margin:auto">
+      <span class="micro">Waitlist</span>
       <h2>Join the waitlist.</h2>
-      <p class="copy" style="margin-left:auto;margin-right:auto">Enter your email to receive a welcome message from Settly with benefits, features, and what to try first.</p>
-
+      <p class="copy" style="margin-left:auto;margin-right:auto">Enter your email to receive a demo welcome preview about Settly’s benefits. Real automatic sending needs EmailJS or a backend.</p>
       <form id="waitlistForm" class="waitlist-form">
-        <input id="waitlistName" type="text" placeholder="Your name, optional">
-        <input id="waitlistEmail" type="email" placeholder="Enter your email" required>
-        <button type="submit">Join Waitlist</button>
+        <input id="waitlistName" placeholder="Your name, optional">
+        <input id="waitlistEmail" type="email" required placeholder="Enter your email">
+        <button type="submit">Join</button>
       </form>
-
-      <div id="waitlistStatus" class="waitlist-status"></div>
-
-      <div class="waitlist-benefits">
-        <div><b>Smart city matching</b><span>Settly compares budget, lifestyle, visa difficulty, safety, weather, hotels, flights, and personal goals.</span></div>
-        <div><b>Personal relocation plan</b><span>Users can enter their details and get a suggested city with moving challenges and next steps.</span></div>
-        <div><b>Fun matching tools</b><span>Income match, astrology match, face-vibe demo, and Venn logic make relocation feel more personal.</span></div>
-      </div>
-
-      <div id="waitlistPreview" class="waitlist-preview">
-        <h3>Email preview</h3>
-        <pre id="waitlistEmailPreview"></pre>
-      </div>
-
-      <textarea id="waitlistDream" placeholder="Tell Settly your dream city, income, or relocation goal..."></textarea>
+      <div id="waitlistStatus" class="status"></div>
+      <div id="emailPreview" class="card hidden-box" style="text-align:left"><span class="micro">Email preview</span><pre id="emailPreviewText" style="white-space:pre-wrap;color:var(--text);font-family:inherit;line-height:1.6"></pre></div>
     </div>
   </section>
 </main>
 
-<footer>Built by Ayaan Shah · Settly © 2026 · Settly Waitlist Email Build</footer>
+<footer>Built by Ayaan Shah · Settly © 2026 · Super HTML Build</footer>
 
 <script>
-(function(){
-  var exactInput=document.getElementById("exactIncome");
-  var exactBtn=document.getElementById("exactBtn");
-  var out=document.getElementById("customAnswer");
+const cities = [
+  {name:"Dubai Marina", country:"UAE", lifestyle:"Luxury", region:"Middle East", cost:3700, score:96, visa:82, safety:95, weather:"Hot sunny desert climate; mild winters.", climate:"hot", taxes:"Often no personal income tax for many residents; VAT and fees may apply.", area:"Dubai Marina, Downtown Dubai, JBR", hotel:"Marina premium apartment-hotel", flight:"Mumbai → Dubai", challenge:"High rent, hot summers, visa pathway and deposits."},
+  {name:"Singapore", country:"Singapore", lifestyle:"Career", region:"Asia", cost:4300, score:93, visa:78, safety:96, weather:"Warm, humid and rainy tropical weather.", climate:"beach", taxes:"Progressive income tax and GST may apply.", area:"Marina Bay, Orchard, Tanjong Pagar", hotel:"Central business hotel", flight:"Delhi → Singapore", challenge:"High rent, strict rules, work pass requirements."},
+  {name:"Goa", country:"India", lifestyle:"Beach", region:"India", cost:1200, score:82, visa:90, safety:79, weather:"Tropical beach weather with monsoon season.", climate:"beach", taxes:"Income tax depends on slab and residency.", area:"Panjim, Assagao, Anjuna, South Goa", hotel:"Beach resort", flight:"Domestic beach flight", challenge:"Monsoon, transport, tourist pricing and healthcare access."},
+  {name:"Lisbon", country:"Portugal", lifestyle:"Culture", region:"Europe", cost:2800, score:89, visa:61, safety:87, weather:"Mild Mediterranean weather.", climate:"mild", taxes:"Progressive income tax and social contributions may apply.", area:"Alfama, Chiado, Baixa, Avenida", hotel:"Alfama boutique hotel", flight:"Mumbai → Lisbon", challenge:"Visa paperwork, housing demand, language and taxes."},
+  {name:"Toronto", country:"Canada", lifestyle:"Family", region:"North America", cost:3600, score:86, visa:52, safety:87, weather:"Cold winters and warm summers.", climate:"cold", taxes:"Federal and provincial taxes may apply.", area:"Downtown, North York, Mississauga", hotel:"Downtown hotel", flight:"Mumbai → Toronto", challenge:"Cold winters, high rent, immigration requirements."},
+  {name:"New York", country:"USA", lifestyle:"Career", region:"North America", cost:5200, score:90, visa:48, safety:78, weather:"Cold winters and hot humid summers.", climate:"cold", taxes:"Federal, state and city taxes may apply.", area:"Manhattan, Brooklyn, Queens", hotel:"Manhattan hotel", flight:"Mumbai → New York", challenge:"Very high costs, visa difficulty, fast pace."},
+  {name:"Bengaluru", country:"India", lifestyle:"Career", region:"India", cost:1800, score:85, visa:90, safety:82, weather:"Milder weather than many Indian metros.", climate:"mild", taxes:"Income tax depends on slab and residency.", area:"Indiranagar, Whitefield, Koramangala", hotel:"Indiranagar hotel", flight:"Domestic tech-city flight", challenge:"Traffic, rent growth, commute planning."},
+  {name:"Rishikesh", country:"India", lifestyle:"Spiritual", region:"India", cost:1100, score:79, visa:90, safety:82, weather:"Pleasant winters, warm summers and monsoon.", climate:"mild", taxes:"Income tax depends on slab and residency.", area:"Tapovan, Lakshman Jhula, Swarg Ashram", hotel:"River-view stay", flight:"Flight via Dehradun", challenge:"Limited big-city jobs, tourist crowds, monsoon."},
+  {name:"Zurich", country:"Switzerland", lifestyle:"Luxury", region:"Europe", cost:5500, score:90, visa:50, safety:95, weather:"Cold winters and warm summers.", climate:"cold", taxes:"Federal, cantonal and municipal taxes may apply.", area:"Lake Zurich, Old Town, Enge", hotel:"Luxury city hotel", flight:"Mumbai → Zurich", challenge:"Very high cost, strict visas, competitive housing."},
+  {name:"Bali", country:"Indonesia", lifestyle:"Beach", region:"Asia", cost:1800, score:83, visa:76, safety:76, weather:"Tropical wet and dry seasons.", climate:"beach", taxes:"Tax depends on residency and income source.", area:"Canggu, Ubud, Uluwatu", hotel:"Canggu villa stay", flight:"Mumbai → Bali", challenge:"Visa rules, internet variation, rainy season."}
+];
 
-  function money(n){return "$"+Number(n).toLocaleString();}
-  function answer(){
-    if(!exactInput||!out)return;
-    var n=Number(exactInput.value);
-    if(!n || n<500 || n>10000){
-      out.style.display="block";
-      out.textContent="Type a monthly income between $500 and $10,000.";
-      return;
-    }
-    var msg="";
-    if(n<1200){msg="Your exact income is "+money(n)+". Best destination track: Patna, Bhopal, Jaipur, Varanasi, Lucknow.";}
-    else if(n<2200){msg="Your exact income is "+money(n)+". Best destination track: Goa, Pune, Kochi, Bangkok, Bali, Kuala Lumpur.";}
-    else if(n<4000){msg="Your exact income is "+money(n)+". Best destination track: Lisbon, Barcelona, Berlin, Hyderabad, Toronto.";}
-    else if(n<6500){msg="Your exact income is "+money(n)+". Best destination track: Dubai, Singapore, London, Sydney, Amsterdam.";}
-    else{msg="Your exact income is "+money(n)+". Best destination track: New York, Zurich, San Francisco, Dubai Marina, Singapore.";}
-    out.style.display="block";
-    out.textContent=msg;
-    showFacePanel();
-  }
+const $ = (id) => document.getElementById(id);
+const money = (n) => "$" + Number(n || 0).toLocaleString();
 
-  var facePanel=document.getElementById("faceScanPanel");
-  var startCameraBtn=document.getElementById("startCameraBtn");
-  var runFaceScanBtn=document.getElementById("runFaceScanBtn");
-  var video=document.getElementById("cameraPreview");
-  var placeholder=document.getElementById("cameraPlaceholder");
-  var scanResult=document.getElementById("scanResult");
-  var scanTitle=document.getElementById("scanTitle");
-  var scanText=document.getElementById("scanText");
-  var scanCityOne=document.getElementById("scanCityOne");
-  var scanCityTwo=document.getElementById("scanCityTwo");
-  var scanCityThree=document.getElementById("scanCityThree");
-  var currentStream=null;
-
-  function showFacePanel(){
-    if(facePanel) facePanel.classList.add("show");
-  }
-
-  async function startCamera(){
-    showFacePanel();
-    if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
-      if(placeholder) placeholder.innerHTML="<strong>Camera not available</strong><span>Your preview app may block camera access. You can still run the demo scan.</span>";
-      return;
-    }
-    try{
-      currentStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:"user"},audio:false});
-      if(video){
-        video.srcObject=currentStream;
-        video.style.display="block";
-      }
-      if(placeholder) placeholder.style.display="none";
-    }catch(e){
-      if(placeholder){
-        placeholder.style.display="block";
-        placeholder.innerHTML="<strong>Camera blocked</strong><span>Permission was denied or the app preview blocks camera access. Run the demo scan instead.</span>";
-      }
-    }
-  }
-
-  function scanByIncome(){
-    showFacePanel();
-    var n=exactInput ? Number(exactInput.value) : 3000;
-    if(!n || n<500 || n>10000) n=3000;
-
-    var result;
-    if(n<1200){
-      result={title:"Calm Budget Face-Vibe",text:"Your income track fits affordable, grounded cities with lower pressure and easier monthly planning.",cities:["Bhopal","Jaipur","Patna"]};
-    }else if(n<2200){
-      result={title:"Creative Value Face-Vibe",text:"Your income track fits beach, remote-work and smart-value places with relaxed energy.",cities:["Goa","Pune","Kuala Lumpur"]};
-    }else if(n<4000){
-      result={title:"Balanced Explorer Face-Vibe",text:"Your income track fits balanced cities with lifestyle, culture and good comfort.",cities:["Lisbon","Barcelona","Hyderabad"]};
-    }else if(n<6500){
-      result={title:"Premium City Face-Vibe",text:"Your income track fits premium global cities with stronger comfort, safety and travel access.",cities:["Dubai","Singapore","Sydney"]};
-    }else{
-      result={title:"Elite Global Face-Vibe",text:"Your income track fits high-end world cities with premium access, networking and comfort.",cities:["New York","Zurich","Dubai Marina"]};
-    }
-
-    if(scanResult) scanResult.classList.add("show");
-    if(scanTitle) scanTitle.textContent=result.title;
-    if(scanText) scanText.textContent=result.text;
-    if(scanCityOne) scanCityOne.textContent=result.cities[0];
-    if(scanCityTwo) scanCityTwo.textContent=result.cities[1];
-    if(scanCityThree) scanCityThree.textContent=result.cities[2];
-  }
-
-  if(startCameraBtn) startCameraBtn.addEventListener("click",startCamera);
-  if(runFaceScanBtn) runFaceScanBtn.addEventListener("click",scanByIncome);
-
-  if(exactBtn) exactBtn.addEventListener("click",answer);
-  if(exactInput) exactInput.addEventListener("keydown",function(e){if(e.key==="Enter")answer();});
-})();
-</script>
-
-<script>
-(function(){
-  var i=document.getElementById("maxIncome"),v=document.getElementById("maxVibe"),s=document.getElementById("maxStyle");
-  var city=document.getElementById("maxCity"),reason=document.getElementById("maxReason"),score=document.getElementById("maxScore");
-  var t1=document.getElementById("maxTagOne"),t2=document.getElementById("maxTagTwo"),t3=document.getElementById("maxTagThree");
-  var a=document.getElementById("maxStepOne"),b=document.getElementById("maxStepTwo"),c=document.getElementById("maxStepThree"),d=document.getElementById("maxStepFour");
-  function set(C,S,R,A,B,Cc,D,E,F,G){city.textContent=C;score.textContent=S+"%";reason.textContent=R;t1.textContent=A;t2.textContent=B;t3.textContent=Cc;a.textContent=D;b.textContent=E;c.textContent=F;d.textContent=G;}
-  function update(){
-    if(!i||!v||!s)return;
-    if(s.value==="beach"||v.value==="water")set("Goa",91,"Beach lifestyle, peaceful water energy and smart budget point to Goa.","Beach","Remote work","Value","Compare North Goa and South Goa.","Visit outside heavy monsoon.","Check Wi-Fi and cafes.","Test a beach stay first.");
-    else if(s.value==="career"||v.value==="earth")set("Singapore",92,"Career focus, stability and strong safety point to Singapore.","Career","Safety","Finance","Check employment pass rules.","Compare central and outer districts.","Plan a business hotel stay.","Review taxes and GST.");
-    else if(s.value==="family")set("Toronto",89,"Family lifestyle needs safety, schools and long-term comfort, making Toronto strong.","Family","Safety","Stability","Research school areas.","Compare rent by neighborhood.","Check winter lifestyle fit.","Plan a family review stay.");
-    else if(s.value==="culture"||v.value==="air")set("Lisbon",88,"Culture, networking and balanced income point to Lisbon.","Culture","Europe","Lifestyle","Compare visa options.","Test central areas.","Check taxes carefully.","Visit before signing a lease.");
-    else if(v.value==="spiritual")set("Rishikesh",86,"Spiritual energy and purpose-focused living point to Rishikesh.","Spiritual","Calm","Healing","Visit in good weather.","Test river-side areas.","Compare internet and daily needs.","Keep budget flexible.");
-    else set("Dubai Marina",94,"Premium income, royal energy and luxury lifestyle point to Dubai Marina.","Luxury","Business","Safety","Compare visa and tax rules.","Book a 7-day review trip.","Test hotel area, commute and lifestyle.","Shortlist apartments after the review trip.");
-  }
-  [i,v,s].forEach(function(x){if(x)x.addEventListener("change",update)}); update();
-})();
-</script>
-
-
-<script>
-/* ===== Settly Waitlist Email Autoresponder =====
-   This static GitHub Pages website cannot send emails by itself.
-   To enable real automatic email sending, create a free EmailJS account,
-   make an email template, then paste your IDs below.
-
-   EmailJS template variables to add:
-   {{to_email}}
-   {{to_name}}
-   {{subject}}
-   {{message}}
-   {{dream_goal}}
-*/
-(function(){
-  const SETTLY_EMAILJS_PUBLIC_KEY = "PASTE_YOUR_EMAILJS_PUBLIC_KEY_HERE";
-  const SETTLY_EMAILJS_SERVICE_ID = "PASTE_YOUR_EMAILJS_SERVICE_ID_HERE";
-  const SETTLY_EMAILJS_TEMPLATE_ID = "PASTE_YOUR_EMAILJS_TEMPLATE_ID_HERE";
-
-  const form = document.getElementById("waitlistForm");
-  const nameInput = document.getElementById("waitlistName");
-  const emailInput = document.getElementById("waitlistEmail");
-  const dreamInput = document.getElementById("waitlistDream");
-  const statusBox = document.getElementById("waitlistStatus");
-  const previewBox = document.getElementById("waitlistPreview");
-  const previewText = document.getElementById("waitlistEmailPreview");
-
-  if(!form || !emailInput || !statusBox) return;
-
-  function isConfigured(){
-    return window.emailjs &&
-      !SETTLY_EMAILJS_PUBLIC_KEY.includes("PASTE_") &&
-      !SETTLY_EMAILJS_SERVICE_ID.includes("PASTE_") &&
-      !SETTLY_EMAILJS_TEMPLATE_ID.includes("PASTE_");
-  }
-
-  function buildEmail(name, email, dream){
-    const firstName = name || "there";
-    return {
-      subject: "Welcome to Settly — your smarter relocation journey starts here",
-      message:
-`Hi ${firstName},
-
-Welcome to Settly — your personal relocation intelligence platform.
-
-Settly is designed to help you discover the best city to live in based on your budget, lifestyle, goals, visa needs, safety preferences, weather comfort, and relocation priorities.
-
-Here is what Settly can help you do:
-
-1. Find your best-fit city
-Settly compares destinations using budget, income, lifestyle, visa difficulty, safety, weather, hotels, flights, and moving challenges.
-
-2. Make relocation less confusing
-Instead of guessing where to move, Settly gives you a clearer recommendation with location details, visa notes, expected challenges, and next steps.
-
-3. Plan before you move
-You can explore city reports, test a review trip, compare areas, and understand what might be difficult before making a big decision.
-
-4. Use fun matching tools
-Settly includes income matching, astrology-inspired city matching, face-vibe demo matching, and a Venn diagram that explains how signals combine into your final city match.
-
-5. Move smarter
-Settly is built to help you think about rent, lifestyle, documents, visa pathways, travel, safety, and long-term comfort before you relocate.
-
-${dream ? `Your relocation goal: ${dream}\n\n` : ""}Thanks for joining the waitlist. We are excited to help you find your next city.
-
-— The Settly Team`
-    };
-  }
-
-  function showStatus(type, text){
-    statusBox.className = "waitlist-status show " + type;
-    statusBox.textContent = text;
-  }
-
-  form.addEventListener("submit", async function(event){
-    event.preventDefault();
-
-    const name = (nameInput && nameInput.value.trim()) || "";
-    const email = emailInput.value.trim();
-    const dream = (dreamInput && dreamInput.value.trim()) || "";
-    const emailContent = buildEmail(name, email, dream);
-
-    if(!email){
-      showStatus("warning", "Please enter a valid email address.");
-      return;
-    }
-
-    if(previewBox && previewText){
-      previewBox.classList.add("show");
-      previewText.textContent =
-`To: ${email}
-Subject: ${emailContent.subject}
-
-${emailContent.message}`;
-    }
-
-    if(!isConfigured()){
-      showStatus(
-        "warning",
-        "Demo mode: the email preview is shown below, but real sending needs EmailJS keys. Paste your EmailJS Public Key, Service ID, and Template ID in the code to send automatically."
-      );
-      return;
-    }
-
-    try{
-      showStatus("warning", "Sending your Settly welcome email...");
-      emailjs.init({ publicKey: SETTLY_EMAILJS_PUBLIC_KEY });
-      await emailjs.send(
-        SETTLY_EMAILJS_SERVICE_ID,
-        SETTLY_EMAILJS_TEMPLATE_ID,
-        {
-          to_email: email,
-          to_name: name || "there",
-          subject: emailContent.subject,
-          message: emailContent.message,
-          dream_goal: dream || "Not provided"
-        }
-      );
-
-      showStatus("success", "Success! Settly sent the welcome email. Please check your inbox.");
-      form.reset();
-    }catch(error){
-      console.error("Settly waitlist email error:", error);
-      showStatus("warning", "The email could not be sent. Check your EmailJS keys, service, template variables, and email provider settings.");
-    }
+function pickCity({budget, desired, lifestyle, weather, visaPref, priorities, extra}) {
+  const text = `${desired} ${lifestyle} ${weather} ${priorities.join(" ")} ${extra}`.toLowerCase();
+  let scored = cities.map(c => {
+    let s = c.score;
+    if (text.includes(c.name.toLowerCase()) || text.includes(c.country.toLowerCase())) s += 18;
+    if (c.lifestyle.toLowerCase().includes(lifestyle)) s += 10;
+    if (lifestyle === "beach" && c.lifestyle === "Beach") s += 14;
+    if (lifestyle === "family" && (c.lifestyle === "Family" || c.safety > 86)) s += 12;
+    if (lifestyle === "luxury" && c.lifestyle === "Luxury") s += 14;
+    if (lifestyle === "career" && c.lifestyle === "Career") s += 13;
+    if (lifestyle === "spiritual" && c.lifestyle === "Spiritual") s += 16;
+    if (lifestyle === "culture" && (c.region === "Europe" || c.lifestyle === "Culture")) s += 12;
+    if (weather !== "any" && c.climate === weather) s += 9;
+    if (visaPref === "easy" && c.visa >= 80) s += 12;
+    if (visaPref === "hard" && c.score >= 90) s += 5;
+    if (budget >= c.cost) s += 12;
+    else s -= Math.min(20, Math.round((c.cost - budget) / 250));
+    if (priorities.includes("safety")) s += Math.round((c.safety - 75) / 4);
+    if (priorities.includes("visa")) s += Math.round((c.visa - 55) / 5);
+    if (priorities.includes("budget") && c.cost <= budget * 0.75) s += 8;
+    if (priorities.includes("career") && c.lifestyle === "Career") s += 8;
+    if (priorities.includes("luxury") && c.lifestyle === "Luxury") s += 8;
+    return {...c, finalScore: Math.max(58, Math.min(98, s))};
   });
-})();
-</script>
+  scored.sort((a,b)=>b.finalScore-a.finalScore);
+  return scored[0];
+}
 
+function animateScore(el, target) {
+  let n = 0;
+  const t = setInterval(() => {
+    n += 2;
+    if (n >= target) { n = target; clearInterval(t); }
+    el.textContent = n + "%";
+  }, 14);
+}
+
+function renderResult(match, user) {
+  $("quizResult").classList.add("show");
+  $("matchCity").textContent = match.name + ", " + match.country;
+  $("matchSummary").textContent = `${user.name}, Settly recommends ${match.name} based on your budget, lifestyle, weather preference, visa needs and priorities.`;
+  $("matchTag1").textContent = match.lifestyle;
+  $("matchTag2").textContent = match.region;
+  $("matchTag3").textContent = match.safety + "% safety";
+  $("visaChallenge").textContent = "Visa challenge: " + (match.visa < 60 ? "This destination may have stricter visa requirements. Check official government rules early." : "Visa looks more manageable, but documents and official rules still matter.");
+  $("costChallenge").textContent = "Cost challenge: " + (user.budget < match.cost ? `Your budget is below the estimated ${money(match.cost)}/mo cost. Consider cheaper areas or more savings.` : "Your budget can work, but keep a safety buffer.");
+  $("lifeChallenge").textContent = "Lifestyle challenge: " + match.challenge;
+  $("visaDetails").textContent = `Demo visa chance: ${match.visa}%. Check official immigration sources.`;
+  $("weatherDetails").textContent = match.weather;
+  $("areaDetails").textContent = match.area;
+  $("tripDetails").textContent = `${match.hotel}; suggested route: ${match.flight}.`;
+  animateScore($("matchScore"), match.finalScore);
+
+  $("dashName").textContent = user.name;
+  $("dashBudget").textContent = money(user.budget);
+  $("dashCurrent").textContent = user.current;
+  $("dashMatch").textContent = match.name;
+  localStorage.setItem("settlyProfile", JSON.stringify({user, match}));
+}
+
+$("relocationForm").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const priorities = Array.from(document.querySelectorAll('input[name="priority"]:checked')).map(x=>x.value);
+  const user = {
+    name: $("userName").value.trim() || "there",
+    email: $("userEmail").value.trim(),
+    budget: Number($("userBudget").value || 0),
+    current: $("currentCity").value.trim() || "Not set",
+    desired: $("desiredCity").value.trim(),
+    lifestyle: $("lifestyle").value,
+    weather: $("weatherPref").value,
+    visaPref: $("visaPref").value,
+    priorities,
+    extra: $("extraDetails").value.trim()
+  };
+  const wrap = $("progressWrap"), fill = $("progressFill"), text = $("progressText");
+  wrap.classList.add("show");
+  $("quizResult").classList.remove("show");
+  const steps = ["Analyzing budget...", "Checking visa difficulty...", "Comparing lifestyle...", "Reviewing weather...", "Finding best city..."];
+  let i = 0;
+  const timer = setInterval(() => {
+    fill.style.width = ((i + 1) * 20) + "%";
+    text.textContent = steps[i] || "Done";
+    i++;
+    if (i >= steps.length) {
+      clearInterval(timer);
+      setTimeout(() => {
+        wrap.classList.remove("show");
+        fill.style.width = "0%";
+        renderResult(pickCity(user), user);
+        $("quizResult").scrollIntoView({behavior:"smooth", block:"start"});
+      }, 250);
+    }
+  }, 330);
+});
+
+function renderCities() {
+  const q = $("citySearch").value.toLowerCase();
+  const lifestyle = $("cityFilter").value;
+  const maxBudget = Number($("cityBudgetFilter").value || 0);
+  const favs = JSON.parse(localStorage.getItem("settlyFavs") || "[]");
+  const filtered = cities.filter(c => {
+    const text = `${c.name} ${c.country} ${c.region} ${c.lifestyle} ${c.weather} ${c.challenge}`.toLowerCase();
+    return (!q || text.includes(q)) && (!lifestyle || c.lifestyle === lifestyle) && (!maxBudget || c.cost <= maxBudget);
+  });
+  $("cityCount").textContent = `Showing ${filtered.length} city${filtered.length === 1 ? "" : "ies"}`;
+  $("cityGrid").innerHTML = filtered.map((c, idx) => `
+    <details class="city-card glass">
+      <summary>
+        <div class="poster" style="background:${idx%3===0?"linear-gradient(135deg,#5eead4,#38bdf8,#6366f1)":idx%3===1?"linear-gradient(135deg,#fb7185,#f97316,#7c3aed)":"linear-gradient(135deg,#facc15,#22c55e,#0ea5e9)"}"></div>
+        <div class="city-line"><small>${c.country}</small><b>${c.score}%</b></div>
+        <h3>${c.name}</h3>
+        <p>${c.lifestyle} lifestyle · around ${money(c.cost)}/mo</p>
+        <div class="tags"><em>${money(c.cost)}/mo</em><em>${c.visa}% visa</em><em>${c.safety}% safety</em></div>
+        <button class="favorite-btn ${favs.includes(c.name) ? "active" : ""}" type="button" onclick="toggleFavorite('${c.name}')">${favs.includes(c.name) ? "♥ Saved" : "♡ Save"}</button>
+        <strong class="open">Open report</strong>
+      </summary>
+      <div class="city-report">
+        <div class="report-grid">
+          <div><b>Weather</b><span>${c.weather}</span></div>
+          <div><b>Taxes</b><span>${c.taxes}</span></div>
+          <div><b>Visa</b><span>${c.visa}% demo chance. Check official rules.</span></div>
+          <div><b>Challenge</b><span>${c.challenge}</span></div>
+          <div><b>Best areas</b><span>${c.area}</span></div>
+          <div><b>Hotel + flight</b><span>${c.hotel}; ${c.flight}</span></div>
+        </div>
+      </div>
+    </details>
+  `).join("");
+  renderFavorites();
+}
+
+function toggleFavorite(name) {
+  let favs = JSON.parse(localStorage.getItem("settlyFavs") || "[]");
+  favs = favs.includes(name) ? favs.filter(x=>x!==name) : [...favs, name];
+  localStorage.setItem("settlyFavs", JSON.stringify(favs));
+  renderCities();
+}
+
+function renderFavorites() {
+  const favs = JSON.parse(localStorage.getItem("settlyFavs") || "[]");
+  $("favoritesList").textContent = favs.length ? favs.join(" · ") : "No favorites yet. Tap a heart on any city card.";
+}
+
+["citySearch","cityFilter","cityBudgetFilter"].forEach(id => $(id).addEventListener("input", renderCities));
+
+function populateCompare() {
+  const selects = document.querySelectorAll(".compareSelect");
+  selects.forEach((s, idx) => {
+    s.innerHTML = cities.map((c,i)=>`<option value="${c.name}" ${i===idx?"selected":""}>${c.name}</option>`).join("");
+    s.addEventListener("change", renderCompare);
+  });
+  renderCompare();
+}
+
+function renderCompare() {
+  const selected = [$("compare1").value, $("compare2").value, $("compare3").value].map(n=>cities.find(c=>c.name===n));
+  const rows = [
+    ["Country", ...selected.map(c=>c.country)],
+    ["Lifestyle", ...selected.map(c=>c.lifestyle)],
+    ["Monthly cost", ...selected.map(c=>money(c.cost))],
+    ["Safety", ...selected.map(c=>c.safety + "%")],
+    ["Visa", ...selected.map(c=>c.visa + "%")],
+    ["Weather", ...selected.map(c=>c.weather)],
+    ["Challenge", ...selected.map(c=>c.challenge)]
+  ];
+  $("compareTable").innerHTML = `<tr><th>Category</th>${selected.map(c=>`<th>${c.name}</th>`).join("")}</tr>` + rows.map(r=>`<tr>${r.map(x=>`<td>${x}</td>`).join("")}</tr>`).join("");
+}
+
+document.querySelectorAll(".pin").forEach(pin => {
+  pin.addEventListener("click", () => {
+    const c = cities.find(x=>x.name===pin.dataset.city);
+    $("mapOutput").innerHTML = `<span class="micro">Map result</span><h3>${c.name}, ${c.country}</h3><p>${c.lifestyle} destination around ${money(c.cost)}/mo. Visa chance: ${c.visa}%. Best areas: ${c.area}.</p>`;
+  });
+});
+
+function updateCost() {
+  const income = Number($("incomeCost").value||0);
+  const total = ["rentCost","foodCost","transportCost","schoolCost","funCost"].reduce((s,id)=>s+Number($(id).value||0),0);
+  $("costTotal").textContent = money(total);
+  const left = income - total;
+  if (left >= income * 0.25) { $("affordTitle").textContent = "Comfortable"; $("costAdvice").textContent = `You have ${money(left)} left after expenses.`; $("affordText").textContent = "Your city plan leaves solid room for savings."; }
+  else if (left >= 0) { $("affordTitle").textContent = "Tight but possible"; $("costAdvice").textContent = `You have ${money(left)} left after expenses.`; $("affordText").textContent = "Reduce rent or entertainment to improve safety buffer."; }
+  else { $("affordTitle").textContent = "Too expensive"; $("costAdvice").textContent = `You are short by ${money(Math.abs(left))}.`; $("affordText").textContent = "Choose a cheaper city or increase income before moving."; }
+}
+document.querySelectorAll(".costInput").forEach(i=>i.addEventListener("input", updateCost));
+
+document.querySelectorAll(".weatherBtn").forEach(btn => btn.addEventListener("click", () => {
+  const w = btn.dataset.weather;
+  const matches = cities.filter(c=>c.climate===w).slice(0,4);
+  $("weatherOutput").innerHTML = `<span class="micro">Weather result</span><h3>${btn.querySelector("h3").textContent}</h3><p>Best matches: ${matches.map(c=>c.name).join(", ")}.</p>`;
+}));
+
+document.querySelectorAll(".lifeBtn").forEach(btn => btn.addEventListener("click", () => {
+  const life = btn.dataset.life;
+  const map = {luxury:"Dubai Marina, Zurich, Singapore", beach:"Goa, Bali, Singapore", family:"Toronto, Singapore, Dubai", career:"Singapore, New York, Bengaluru", spiritual:"Rishikesh, Bali, Goa", student:"Pune, Berlin, Toronto", business:"Dubai Marina, Singapore, New York", remote:"Goa, Bali, Lisbon"};
+  $("lifeOutput").innerHTML = `<span class="micro">Lifestyle result</span><h3>${btn.querySelector("h3").textContent}</h3><p>Best matches: ${map[life]}.</p>`;
+}));
+
+function renderNeighborhoods() {
+  $("neighborhoodGrid").innerHTML = cities.slice(0,6).map(c=>`<div class="card"><span class="micro">${c.name}</span><h3>${c.area.split(",")[0]}</h3><p>${c.area}</p><div class="tags"><span>${c.lifestyle}</span><span>${money(c.cost)}/mo</span></div></div>`).join("");
+}
+
+$("chatForm").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const q = $("chatInput").value.trim();
+  if (!q) return;
+  const log = $("chatLog");
+  log.innerHTML += `<div class="bubble user">${q}</div>`;
+  const lq = q.toLowerCase();
+  let ans = "Settly suggests starting with your budget, visa preference, lifestyle, and safety needs. Try the quiz for a stronger match.";
+  if (lq.includes("3000") || lq.includes("under")) ans = "Under $3,000, strong options include Lisbon, Goa, Bali, Bengaluru, and Kuala Lumpur depending on your lifestyle.";
+  if (lq.includes("dubai")) ans = "Dubai is great for luxury, business, safety and global access, but rent and summer heat can be challenging.";
+  if (lq.includes("visa")) ans = "Visa rules depend on nationality, job, income, sponsor and official requirements. Always check government sources before moving.";
+  if (lq.includes("beach")) ans = "For beach lifestyle, Settly recommends Goa, Bali, Miami, Valencia, or Vancouver depending on budget and visa needs.";
+  log.innerHTML += `<div class="bubble">${ans}</div>`;
+  $("chatInput").value = "";
+  log.scrollTop = log.scrollHeight;
+});
+
+$("waitlistForm").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const name = $("waitlistName").value.trim() || "there";
+  const email = $("waitlistEmail").value.trim();
+  const message = `To: ${email}\nSubject: Welcome to Settly\n\nHi ${name},\n\nWelcome to Settly — your personal relocation intelligence platform.\n\nSettly helps you compare cities by budget, lifestyle, visa difficulty, safety, weather, hotels, flights, neighborhoods and moving challenges.\n\nWith Settly, you can:\n1. Find your best-fit city.\n2. Compare locations side by side.\n3. Calculate affordability.\n4. Save favorite cities.\n5. Plan a review trip before moving.\n\nThanks for joining the waitlist!\n\n— The Settly Team`;
+  $("waitlistStatus").classList.add("show");
+  $("waitlistStatus").textContent = "Demo mode: email preview generated. For real email sending, connect EmailJS or a backend.";
+  $("emailPreview").classList.add("show");
+  $("emailPreviewText").textContent = message;
+});
+
+$("themeToggle").addEventListener("click", () => {
+  document.body.classList.toggle("light");
+  $("themeToggle").textContent = document.body.classList.contains("light") ? "Dark" : "Light";
+});
+
+window.addEventListener("load", () => {
+  renderCities();
+  populateCompare();
+  updateCost();
+  renderNeighborhoods();
+  const saved = localStorage.getItem("settlyProfile");
+  if (saved) {
+    try {
+      const {user, match} = JSON.parse(saved);
+      $("dashName").textContent = user.name;
+      $("dashBudget").textContent = money(user.budget);
+      $("dashCurrent").textContent = user.current;
+      $("dashMatch").textContent = match.name;
+    } catch(e) {}
+  }
+});
+</script>
 </body>
 </html>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Settly Super — Relocation OS</title>
+<title>Settly AI — Relocation OS</title>
 <meta name="description" content="Settly helps you find the best city to live in based on budget, lifestyle, visa, weather, safety, goals, and relocation preferences." />
 <style>
 :root{
@@ -363,6 +363,156 @@ footer{border-top:1px solid var(--line);padding:28px 0;text-align:center;color:v
   .area-grid,.climate-controls,.analysis-grid{grid-template-columns:1fr}
 }
 
+
+/* ===== Settly AI Assistant Upgrade ===== */
+.ai-chat-shell{
+  border-radius:34px;
+  padding:24px;
+  background:
+    radial-gradient(circle at top right,rgba(103,232,249,.18),transparent 34%),
+    radial-gradient(circle at bottom left,rgba(167,139,250,.16),transparent 34%),
+    linear-gradient(145deg,var(--panel2),rgba(255,255,255,.045));
+  border:1px solid var(--line);
+  box-shadow:0 26px 80px rgba(0,0,0,.28);
+}
+.ai-toolbar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-bottom:16px;
+}
+.ai-status{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  border-radius:999px;
+  padding:9px 12px;
+  background:rgba(134,239,172,.12);
+  border:1px solid rgba(134,239,172,.24);
+  color:#bbf7d0;
+  font-size:13px;
+  font-weight:950;
+}
+.ai-status span{
+  width:8px;
+  height:8px;
+  border-radius:999px;
+  background:#86efac;
+  box-shadow:0 0 14px #86efac;
+}
+.ai-mode{
+  border:1px solid var(--line);
+  background:rgba(255,255,255,.08);
+  color:inherit;
+  border-radius:999px;
+  padding:10px 13px;
+  font-weight:900;
+  outline:none;
+}
+.ai-mode option{color:#050713}
+.ai-suggestions{
+  display:flex;
+  flex-wrap:wrap;
+  gap:9px;
+  margin-bottom:14px;
+}
+.ai-suggestion{
+  border:1px solid var(--line);
+  background:rgba(255,255,255,.075);
+  color:inherit;
+  border-radius:999px;
+  padding:10px 12px;
+  font-size:13px;
+  font-weight:900;
+}
+.ai-suggestion:hover{
+  background:linear-gradient(90deg,var(--cyan),var(--violet));
+  color:#050713;
+}
+.ai-log{
+  display:grid;
+  gap:12px;
+  max-height:430px;
+  overflow:auto;
+  padding:14px;
+  border-radius:26px;
+  background:rgba(0,0,0,.18);
+  border:1px solid var(--line);
+}
+.ai-bubble{
+  border-radius:22px;
+  padding:14px 16px;
+  max-width:88%;
+  font-weight:760;
+  color:var(--text);
+  line-height:1.55;
+  background:rgba(255,255,255,.08);
+  border:1px solid var(--line);
+  white-space:pre-wrap;
+}
+.ai-bubble.user{
+  justify-self:end;
+  background:rgba(103,232,249,.16);
+  color:inherit;
+}
+.ai-bubble.bot strong{
+  color:#a5f3fc;
+}
+.ai-form{
+  display:grid;
+  grid-template-columns:1fr auto;
+  gap:10px;
+  margin-top:14px;
+}
+.ai-form textarea{
+  min-height:54px;
+  max-height:150px;
+  resize:vertical;
+  border:1px solid var(--line);
+  background:rgba(255,255,255,.08);
+  color:inherit;
+  border-radius:22px;
+  padding:14px 16px;
+  font-weight:850;
+  outline:none;
+}
+.ai-form button{
+  border:0;
+  border-radius:22px;
+  padding:13px 20px;
+  font-weight:950;
+  background:linear-gradient(90deg,var(--cyan),var(--violet));
+  color:#050713;
+}
+.ai-note{
+  margin-top:12px;
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.5;
+  font-weight:750;
+}
+.ai-config{
+  display:none;
+  margin-top:14px;
+  border-radius:22px;
+  padding:16px;
+  background:rgba(251,191,36,.10);
+  border:1px solid rgba(251,191,36,.24);
+}
+.ai-config.show{display:block}
+.ai-config code{
+  display:block;
+  white-space:pre-wrap;
+  margin-top:8px;
+  color:#fde68a;
+}
+@media(max-width:720px){
+  .ai-form{grid-template-columns:1fr}
+  .ai-bubble{max-width:100%}
+}
+
 </style>
 </head>
 <body>
@@ -583,17 +733,48 @@ footer{border-top:1px solid var(--line);padding:28px 0;text-align:center;color:v
   </section>
 
   <section id="chat">
-    <div class="head"><div><span class="micro">Chatbot demo</span><h2>Ask Settly.</h2></div><p>A simple pre-made relocation assistant for common questions.</p></div>
-    <div class="chat-box">
-      <div id="chatLog" class="chat-log">
-        <div class="bubble">Hi! Ask me things like “best city under 3000”, “visa for Dubai”, or “beach city”.</div>
+    <div class="head">
+      <div><span class="micro">Settly AI</span><h2>Ask the AI assistant.</h2></div>
+      <p>This assistant can answer relocation questions using Settly’s city data. It is also ready to connect to a real AI backend later.</p>
+    </div>
+
+    <div class="ai-chat-shell">
+      <div class="ai-toolbar">
+        <div class="ai-status"><span></span><b id="aiStatusText">Local AI mode active</b></div>
+        <select id="aiMode" class="ai-mode">
+          <option value="local">Local Settly AI</option>
+          <option value="backend">Backend AI endpoint</option>
+        </select>
       </div>
-      <form id="chatForm" class="chat-form">
-        <input id="chatInput" placeholder="Ask Settly a question...">
-        <button type="submit">Ask</button>
+
+      <div class="ai-suggestions">
+        <button class="ai-suggestion" type="button">Best city under $3000 for safety?</button>
+        <button class="ai-suggestion" type="button">Compare Dubai and Singapore</button>
+        <button class="ai-suggestion" type="button">Which Indian city is best for tech?</button>
+        <button class="ai-suggestion" type="button">Best beach city with low budget?</button>
+        <button class="ai-suggestion" type="button">What are moving challenges for Toronto?</button>
+      </div>
+
+      <div id="chatLog" class="ai-log">
+        <div class="ai-bubble bot">Hi! I’m Settly AI. Ask me about cities, budgets, visa difficulty, safety, weather, areas, schools, hospitals, and relocation challenges.</div>
+      </div>
+
+      <form id="chatForm" class="ai-form">
+        <textarea id="chatInput" placeholder="Ask Settly AI a question, e.g. Which city is best for me under $3,000?"></textarea>
+        <button type="submit">Ask AI</button>
       </form>
+
+      <div id="aiConfigBox" class="ai-config">
+        <b>Backend AI mode is ready, but you must add your own secure backend URL.</b>
+        <code>const SETTLY_AI_ENDPOINT = "https://your-backend.com/api/settly-ai";</code>
+      </div>
+
+      <p class="ai-note">
+        Note: A public GitHub Pages HTML file should not contain a private OpenAI/API key. This page works immediately with a strong local Settly AI assistant. For true AI responses, connect the site to a secure backend endpoint.
+      </p>
     </div>
   </section>
+
 
   <section id="testimonials">
     <div class="head"><div><span class="micro">Testimonials</span><h2>What users say.</h2></div><p>Startup-style social proof for Settly.</p></div>
@@ -630,7 +811,7 @@ footer{border-top:1px solid var(--line);padding:28px 0;text-align:center;color:v
   </section>
 </main>
 
-<footer>Built by Ayaan Shah · Settly © 2026 · Super HTML Build</footer>
+<footer>Built by Ayaan Shah · Settly © 2026 · AI Assistant Build</footer>
 
 
 <script>
@@ -955,23 +1136,175 @@ function renderNeighborhoods() {
   $("neighborhoodGrid").innerHTML = cities.slice(0,12).map(c=>`<div class="card"><span class="micro">${c.name}</span><h3>${c.areas[0][0]}</h3><p>${c.area}</p><div class="tags"><span>${c.lifestyle}</span><span>${money(c.cost)}/mo</span><span>${c.safety}% safety</span></div></div>`).join("");
 }
 
-$("chatForm").addEventListener("submit", (e) => {
-  e.preventDefault();
-  const q = $("chatInput").value.trim();
-  if (!q) return;
+
+const SETTLY_AI_ENDPOINT = ""; // Optional: add a secure backend endpoint here. Do NOT put private API keys in public GitHub Pages HTML.
+
+function normalizeMoneyFromQuestion(text){
+  const match = text.match(/(?:\$|usd|under|budget|income)?\s*([0-9]{3,6})/i);
+  return match ? Number(match[1]) : null;
+}
+
+function findMentionedCities(question){
+  const q = question.toLowerCase();
+  return cities.filter(c => q.includes(c.name.toLowerCase()) || q.includes(c.country.toLowerCase()));
+}
+
+function citySummary(c){
+  return `${c.name}, ${c.country}: ${c.lifestyle} lifestyle, estimated ${money(c.cost)}/mo, ${c.safety}% safety, ${c.visa}% demo visa chance. Weather: ${c.weather} Best areas: ${c.area}. Main challenge: ${c.challenge}`;
+}
+
+function compareCitiesAI(cityList){
+  if(cityList.length < 2) return "";
+  return cityList.map(c => `• ${citySummary(c)}`).join("\n\n") +
+    "\n\nBest choice depends on your priority: choose the cheaper option for budget, higher safety for family, higher visa score for easier movement, and the lifestyle that matches you most.";
+}
+
+function recommendByBudgetAI(budget, question){
+  let q = question.toLowerCase();
+  let list = cities.filter(c => c.cost <= budget);
+  if(q.includes("safety")) list.sort((a,b)=>b.safety-a.safety);
+  else if(q.includes("visa")) list.sort((a,b)=>b.visa-a.visa);
+  else if(q.includes("beach")) list = list.filter(c=>c.climate==="beach" || c.lifestyle==="Beach").sort((a,b)=>b.score-a.score);
+  else if(q.includes("tech") || q.includes("career") || q.includes("job")) list = list.filter(c=>["Career","Business"].includes(c.lifestyle)).sort((a,b)=>b.score-a.score);
+  else list.sort((a,b)=>b.score-a.score);
+
+  if(!list.length){
+    const cheapest = [...cities].sort((a,b)=>a.cost-b.cost).slice(0,3);
+    return `Your budget of ${money(budget)} is tight for many global cities. Start with lower-cost options:\n\n${cheapest.map(citySummary).join("\n\n")}`;
+  }
+
+  return `For a budget around ${money(budget)}, Settly’s strongest matches are:\n\n${list.slice(0,5).map((c,i)=>`${i+1}. ${citySummary(c)}`).join("\n\n")}\n\nTip: keep at least 20% of your income as a safety buffer for deposits, documents, transport, healthcare, and unexpected setup costs.`;
+}
+
+function answerLocalSettlyAI(question){
+  const q = question.toLowerCase();
+  const mentioned = findMentionedCities(question);
+  const budget = normalizeMoneyFromQuestion(question);
+
+  if(mentioned.length >= 2) return compareCitiesAI(mentioned);
+
+  if(mentioned.length === 1){
+    const c = mentioned[0];
+    let extra = "";
+    if(q.includes("area") || q.includes("neighborhood") || q.includes("rent")){
+      extra = "\n\nArea breakdown:\n" + c.areas.map(a => `• ${a[0]}: ${money(a[1])}–${money(a[2])}/mo. ${a[3]}. Safety: ${a[4]}.`).join("\n");
+    }
+    if(q.includes("school") || q.includes("hospital") || q.includes("amenities")){
+      extra += `\n\nLocal amenities:\n• Schools: ${c.schools}\n• Hospitals: ${c.hospitals}`;
+    }
+    if(q.includes("visa")){
+      extra += `\n\nVisa note: demo visa chance is ${c.visa}%. This is not official advice; check official immigration sources before deciding.`;
+    }
+    return citySummary(c) + extra;
+  }
+
+  if(budget) return recommendByBudgetAI(budget, question);
+
+  if(q.includes("indian") || q.includes("india")){
+    const list = cities.filter(c=>c.country==="India").sort((a,b)=>b.score-a.score);
+    return `Strong Indian city options in Settly are:\n\n${list.slice(0,8).map((c,i)=>`${i+1}. ${citySummary(c)}`).join("\n\n")}\n\nFor tech, consider Bengaluru, Hyderabad, Pune and Mumbai. For beach or calm lifestyle, consider Goa or Kochi. For family safety, consider Chandigarh.`;
+  }
+
+  if(q.includes("tech") || q.includes("career") || q.includes("job")){
+    const list = cities.filter(c=>["Career","Business"].includes(c.lifestyle)).sort((a,b)=>b.score-a.score);
+    return `For career or tech, Settly recommends:\n\n${list.slice(0,6).map((c,i)=>`${i+1}. ${citySummary(c)}`).join("\n\n")}`;
+  }
+
+  if(q.includes("beach")){
+    const list = cities.filter(c=>c.climate==="beach" || c.lifestyle==="Beach").sort((a,b)=>a.cost-b.cost);
+    return `For beach lifestyle, Settly recommends:\n\n${list.slice(0,6).map((c,i)=>`${i+1}. ${citySummary(c)}`).join("\n\n")}`;
+  }
+
+  if(q.includes("safe") || q.includes("safety") || q.includes("family")){
+    const list = [...cities].sort((a,b)=>b.safety-a.safety);
+    return `For safety and family comfort, Settly recommends:\n\n${list.slice(0,6).map((c,i)=>`${i+1}. ${citySummary(c)}`).join("\n\n")}`;
+  }
+
+  if(q.includes("visa")){
+    const list = [...cities].sort((a,b)=>b.visa-a.visa);
+    return `For easier visa or movement fit, Settly recommends checking these first:\n\n${list.slice(0,6).map((c,i)=>`${i+1}. ${citySummary(c)}`).join("\n\n")}\n\nImportant: visa information here is demo guidance only. Always check official immigration sources.`;
+  }
+
+  if(q.includes("weather") || q.includes("climate")){
+    return `Settly climate guide:\n\n• Hot/sunny: Dubai Marina, Abu Dhabi, Delhi, Hyderabad, Ahmedabad, Jaipur\n• Mild: Bengaluru, Pune, Chandigarh, Lisbon, Rishikesh\n• Beach/tropical: Goa, Bali, Kochi, Singapore, Mumbai\n• Cold/four seasons: Toronto, New York, Zurich\n\nUse the "Choose your climate" section for exact weather dropdowns.`;
+  }
+
+  return `Settly AI can help with city choice, budget, visa, weather, safety, neighborhoods, schools, hospitals and moving challenges.
+
+Try asking:
+• Which city is best under $3000?
+• Compare Dubai and Singapore.
+• Best Indian city for tech?
+• Best beach city with low budget?
+• What are the visa challenges for Toronto?`;
+}
+
+async function answerBackendAI(question){
+  if(!SETTLY_AI_ENDPOINT){
+    throw new Error("No backend endpoint configured.");
+  }
+  const response = await fetch(SETTLY_AI_ENDPOINT, {
+    method:"POST",
+    headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({
+      question,
+      currency:currentCurrency,
+      cities:cities.map(c=>({
+        name:c.name,country:c.country,lifestyle:c.lifestyle,cost:c.cost,visa:c.visa,safety:c.safety,
+        weather:c.weather,areas:c.areas,schools:c.schools,hospitals:c.hospitals,challenge:c.challenge
+      }))
+    })
+  });
+  if(!response.ok) throw new Error("Backend AI request failed.");
+  const data = await response.json();
+  return data.answer || "The AI backend responded, but no answer was returned.";
+}
+
+function addAIBubble(text, type="bot"){
   const log = $("chatLog");
-  log.innerHTML += `<div class="bubble user">${q}</div>`;
-  const lq = q.toLowerCase();
-  let ans = "Settly suggests starting with your budget, visa preference, lifestyle, and safety needs. Try the quiz for a stronger match.";
-  if (lq.includes("3000") || lq.includes("under")) ans = "Under " + money(3000) + ", strong options include Lisbon, Goa, Bali, Bengaluru, Hyderabad, Pune and Kochi depending on lifestyle.";
-  if (lq.includes("dubai")) ans = "Dubai is great for luxury, business, safety and global access, but rent and summer heat can be challenging.";
-  if (lq.includes("india") || lq.includes("indian")) ans = "Strong Indian options include Bengaluru, Hyderabad, Pune, Mumbai, Goa, Kochi, Chandigarh, Jaipur, Ahmedabad, Delhi and Chennai.";
-  if (lq.includes("visa")) ans = "Visa rules depend on nationality, job, income, sponsor and official requirements. Always check government sources before moving.";
-  if (lq.includes("beach")) ans = "For beach lifestyle, Settly recommends Goa, Bali, Kochi, Singapore or Dubai Marina depending on budget and visa needs.";
-  log.innerHTML += `<div class="bubble">${ans}</div>`;
-  $("chatInput").value = "";
+  const div = document.createElement("div");
+  div.className = "ai-bubble " + (type === "user" ? "user" : "bot");
+  div.textContent = text;
+  log.appendChild(div);
   log.scrollTop = log.scrollHeight;
+  return div;
+}
+
+document.querySelectorAll(".ai-suggestion").forEach(btn=>{
+  btn.addEventListener("click", ()=>{
+    $("chatInput").value = btn.textContent.trim();
+    $("chatForm").dispatchEvent(new Event("submit", {cancelable:true}));
+  });
 });
+
+$("aiMode").addEventListener("change", ()=>{
+  const backendMode = $("aiMode").value === "backend";
+  $("aiConfigBox").classList.toggle("show", backendMode && !SETTLY_AI_ENDPOINT);
+  $("aiStatusText").textContent = backendMode ? "Backend AI mode selected" : "Local AI mode active";
+});
+
+$("chatForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const question = $("chatInput").value.trim();
+  if(!question) return;
+
+  addAIBubble(question, "user");
+  $("chatInput").value = "";
+  const thinking = addAIBubble("Thinking through Settly city data...", "bot");
+
+  try{
+    let answer;
+    if($("aiMode").value === "backend"){
+      answer = await answerBackendAI(question);
+    }else{
+      answer = answerLocalSettlyAI(question);
+    }
+    thinking.textContent = answer;
+  }catch(error){
+    thinking.textContent = answerLocalSettlyAI(question) + "\n\nNote: Backend AI is not connected yet, so I answered using Settly’s local city data.";
+  }
+});
+
 
 $("waitlistForm").addEventListener("submit", (e) => {
   e.preventDefault();

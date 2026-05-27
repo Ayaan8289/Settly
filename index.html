@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Settly Fast — Relocation OS</title>
+<title>Settly — Waitlist Email Enabled</title>
 <style>
 :root{
   --bg:#050713;
@@ -672,7 +672,7 @@ footer{background:linear-gradient(to top,rgba(103,232,249,.05),transparent)}
 }
 
 
-/* ===== Settly Fast Build Layer ===== */
+/* ===== Settly Waitlist Email Build Layer ===== */
 .ultra-glow{
   position:fixed;
   inset:auto auto 8% 50%;
@@ -837,6 +837,143 @@ footer{background:linear-gradient(to top,rgba(103,232,249,.05),transparent)}
   .ultra-match-head{flex-direction:column}
 }
 
+
+/* ===== Waitlist Email Autoresponder ===== */
+.waitlist-card{
+  position:relative;
+  overflow:hidden;
+}
+.waitlist-card:before{
+  content:"";
+  position:absolute;
+  width:240px;
+  height:240px;
+  right:-90px;
+  top:-90px;
+  border-radius:999px;
+  background:rgba(103,232,249,.18);
+  filter:blur(22px);
+  pointer-events:none;
+}
+.waitlist-card > *{
+  position:relative;
+  z-index:1;
+}
+.waitlist-form{
+  display:grid;
+  grid-template-columns:1fr 1fr auto;
+  gap:10px;
+  max-width:860px;
+  margin:26px auto 0;
+  padding:8px;
+  border-radius:999px;
+  background:rgba(255,255,255,.09);
+  border:1px solid rgba(255,255,255,.14);
+}
+.waitlist-form input{
+  width:100%;
+  border:0;
+  outline:0;
+  background:transparent;
+  color:white;
+  padding:14px 16px;
+  font-size:16px;
+  font-weight:750;
+}
+.waitlist-form input::placeholder{
+  color:rgba(255,255,255,.45);
+}
+.waitlist-form button{
+  border:0;
+  border-radius:999px;
+  padding:14px 20px;
+  cursor:pointer;
+  font-weight:950;
+  background:linear-gradient(90deg,var(--cyan,#67e8f9),var(--violet,#a78bfa));
+  color:#050713;
+}
+.waitlist-status{
+  display:none;
+  max-width:860px;
+  margin:14px auto 0;
+  border-radius:20px;
+  padding:15px 16px;
+  border:1px solid rgba(255,255,255,.13);
+  background:rgba(255,255,255,.075);
+  color:rgba(255,255,255,.82);
+  font-weight:850;
+  line-height:1.45;
+  text-align:left;
+}
+.waitlist-status.show{
+  display:block;
+}
+.waitlist-status.success{
+  border-color:rgba(134,239,172,.28);
+  background:rgba(134,239,172,.12);
+  color:#bbf7d0;
+}
+.waitlist-status.warning{
+  border-color:rgba(251,191,36,.28);
+  background:rgba(251,191,36,.10);
+  color:#fde68a;
+}
+.waitlist-benefits{
+  max-width:860px;
+  margin:18px auto 0;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:12px;
+}
+.waitlist-benefits div{
+  border-radius:22px;
+  padding:16px;
+  background:rgba(255,255,255,.075);
+  border:1px solid rgba(255,255,255,.10);
+  text-align:left;
+}
+.waitlist-benefits b{
+  display:block;
+  color:#a5f3fc;
+  margin-bottom:6px;
+}
+.waitlist-benefits span{
+  display:block;
+  color:rgba(255,255,255,.64);
+  font-size:13px;
+  font-weight:800;
+  line-height:1.45;
+}
+.waitlist-preview{
+  max-width:860px;
+  margin:16px auto 0;
+  border-radius:24px;
+  padding:18px;
+  background:rgba(0,0,0,.22);
+  border:1px solid rgba(255,255,255,.10);
+  text-align:left;
+  display:none;
+}
+.waitlist-preview.show{
+  display:block;
+}
+.waitlist-preview h3{
+  margin-bottom:8px;
+}
+.waitlist-preview pre{
+  white-space:pre-wrap;
+  color:rgba(255,255,255,.76);
+  font-family:inherit;
+  line-height:1.55;
+}
+@media(max-width:800px){
+  .waitlist-form,
+  .waitlist-benefits{
+    grid-template-columns:1fr;
+    border-radius:26px;
+  }
+}
+
 </style>
 
 <style>
@@ -862,6 +999,143 @@ footer{background:linear-gradient(to top,rgba(103,232,249,.05),transparent)}
 .max-city b{display:block;font-size:21px}
 .max-city span{display:block;margin-top:6px;color:rgba(255,255,255,.60);font-size:13px;font-weight:800}
 @media(max-width:950px){.max-ribbon{display:none}.max-controls,.max-final,.max-city-row{grid-template-columns:1fr}}
+
+/* ===== Waitlist Email Autoresponder ===== */
+.waitlist-card{
+  position:relative;
+  overflow:hidden;
+}
+.waitlist-card:before{
+  content:"";
+  position:absolute;
+  width:240px;
+  height:240px;
+  right:-90px;
+  top:-90px;
+  border-radius:999px;
+  background:rgba(103,232,249,.18);
+  filter:blur(22px);
+  pointer-events:none;
+}
+.waitlist-card > *{
+  position:relative;
+  z-index:1;
+}
+.waitlist-form{
+  display:grid;
+  grid-template-columns:1fr 1fr auto;
+  gap:10px;
+  max-width:860px;
+  margin:26px auto 0;
+  padding:8px;
+  border-radius:999px;
+  background:rgba(255,255,255,.09);
+  border:1px solid rgba(255,255,255,.14);
+}
+.waitlist-form input{
+  width:100%;
+  border:0;
+  outline:0;
+  background:transparent;
+  color:white;
+  padding:14px 16px;
+  font-size:16px;
+  font-weight:750;
+}
+.waitlist-form input::placeholder{
+  color:rgba(255,255,255,.45);
+}
+.waitlist-form button{
+  border:0;
+  border-radius:999px;
+  padding:14px 20px;
+  cursor:pointer;
+  font-weight:950;
+  background:linear-gradient(90deg,var(--cyan,#67e8f9),var(--violet,#a78bfa));
+  color:#050713;
+}
+.waitlist-status{
+  display:none;
+  max-width:860px;
+  margin:14px auto 0;
+  border-radius:20px;
+  padding:15px 16px;
+  border:1px solid rgba(255,255,255,.13);
+  background:rgba(255,255,255,.075);
+  color:rgba(255,255,255,.82);
+  font-weight:850;
+  line-height:1.45;
+  text-align:left;
+}
+.waitlist-status.show{
+  display:block;
+}
+.waitlist-status.success{
+  border-color:rgba(134,239,172,.28);
+  background:rgba(134,239,172,.12);
+  color:#bbf7d0;
+}
+.waitlist-status.warning{
+  border-color:rgba(251,191,36,.28);
+  background:rgba(251,191,36,.10);
+  color:#fde68a;
+}
+.waitlist-benefits{
+  max-width:860px;
+  margin:18px auto 0;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:12px;
+}
+.waitlist-benefits div{
+  border-radius:22px;
+  padding:16px;
+  background:rgba(255,255,255,.075);
+  border:1px solid rgba(255,255,255,.10);
+  text-align:left;
+}
+.waitlist-benefits b{
+  display:block;
+  color:#a5f3fc;
+  margin-bottom:6px;
+}
+.waitlist-benefits span{
+  display:block;
+  color:rgba(255,255,255,.64);
+  font-size:13px;
+  font-weight:800;
+  line-height:1.45;
+}
+.waitlist-preview{
+  max-width:860px;
+  margin:16px auto 0;
+  border-radius:24px;
+  padding:18px;
+  background:rgba(0,0,0,.22);
+  border:1px solid rgba(255,255,255,.10);
+  text-align:left;
+  display:none;
+}
+.waitlist-preview.show{
+  display:block;
+}
+.waitlist-preview h3{
+  margin-bottom:8px;
+}
+.waitlist-preview pre{
+  white-space:pre-wrap;
+  color:rgba(255,255,255,.76);
+  font-family:inherit;
+  line-height:1.55;
+}
+@media(max-width:800px){
+  .waitlist-form,
+  .waitlist-benefits{
+    grid-template-columns:1fr;
+    border-radius:26px;
+  }
+}
+
 </style>
 
 
@@ -891,8 +1165,146 @@ section{padding:58px 0}
   section{padding:42px 0}
   .hero{padding:48px 0}
 }
+
+/* ===== Waitlist Email Autoresponder ===== */
+.waitlist-card{
+  position:relative;
+  overflow:hidden;
+}
+.waitlist-card:before{
+  content:"";
+  position:absolute;
+  width:240px;
+  height:240px;
+  right:-90px;
+  top:-90px;
+  border-radius:999px;
+  background:rgba(103,232,249,.18);
+  filter:blur(22px);
+  pointer-events:none;
+}
+.waitlist-card > *{
+  position:relative;
+  z-index:1;
+}
+.waitlist-form{
+  display:grid;
+  grid-template-columns:1fr 1fr auto;
+  gap:10px;
+  max-width:860px;
+  margin:26px auto 0;
+  padding:8px;
+  border-radius:999px;
+  background:rgba(255,255,255,.09);
+  border:1px solid rgba(255,255,255,.14);
+}
+.waitlist-form input{
+  width:100%;
+  border:0;
+  outline:0;
+  background:transparent;
+  color:white;
+  padding:14px 16px;
+  font-size:16px;
+  font-weight:750;
+}
+.waitlist-form input::placeholder{
+  color:rgba(255,255,255,.45);
+}
+.waitlist-form button{
+  border:0;
+  border-radius:999px;
+  padding:14px 20px;
+  cursor:pointer;
+  font-weight:950;
+  background:linear-gradient(90deg,var(--cyan,#67e8f9),var(--violet,#a78bfa));
+  color:#050713;
+}
+.waitlist-status{
+  display:none;
+  max-width:860px;
+  margin:14px auto 0;
+  border-radius:20px;
+  padding:15px 16px;
+  border:1px solid rgba(255,255,255,.13);
+  background:rgba(255,255,255,.075);
+  color:rgba(255,255,255,.82);
+  font-weight:850;
+  line-height:1.45;
+  text-align:left;
+}
+.waitlist-status.show{
+  display:block;
+}
+.waitlist-status.success{
+  border-color:rgba(134,239,172,.28);
+  background:rgba(134,239,172,.12);
+  color:#bbf7d0;
+}
+.waitlist-status.warning{
+  border-color:rgba(251,191,36,.28);
+  background:rgba(251,191,36,.10);
+  color:#fde68a;
+}
+.waitlist-benefits{
+  max-width:860px;
+  margin:18px auto 0;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:12px;
+}
+.waitlist-benefits div{
+  border-radius:22px;
+  padding:16px;
+  background:rgba(255,255,255,.075);
+  border:1px solid rgba(255,255,255,.10);
+  text-align:left;
+}
+.waitlist-benefits b{
+  display:block;
+  color:#a5f3fc;
+  margin-bottom:6px;
+}
+.waitlist-benefits span{
+  display:block;
+  color:rgba(255,255,255,.64);
+  font-size:13px;
+  font-weight:800;
+  line-height:1.45;
+}
+.waitlist-preview{
+  max-width:860px;
+  margin:16px auto 0;
+  border-radius:24px;
+  padding:18px;
+  background:rgba(0,0,0,.22);
+  border:1px solid rgba(255,255,255,.10);
+  text-align:left;
+  display:none;
+}
+.waitlist-preview.show{
+  display:block;
+}
+.waitlist-preview h3{
+  margin-bottom:8px;
+}
+.waitlist-preview pre{
+  white-space:pre-wrap;
+  color:rgba(255,255,255,.76);
+  font-family:inherit;
+  line-height:1.55;
+}
+@media(max-width:800px){
+  .waitlist-form,
+  .waitlist-benefits{
+    grid-template-columns:1fr;
+    border-radius:26px;
+  }
+}
+
 </style>
 
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 </head>
 <body>
 <div class="max-ribbon"><span></span>Settly Fast · optimized preview</div>
@@ -1323,17 +1735,36 @@ section{padding:58px 0}
   </section>
 
   <section id="contact">
-    <div class="card glass" style="text-align:center;max-width:920px;margin:auto">
+    <div class="card glass waitlist-card" style="text-align:center;max-width:980px;margin:auto">
       <span class="micro">Contact</span>
       <h2>Join the waitlist.</h2>
-      <p class="copy" style="margin-left:auto;margin-right:auto">Preview form only — it does not send real messages.</p>
-      <div class="form"><input type="email" placeholder="Enter your email"><a class="btn neon" href="#home">Join Now</a></div>
-      <textarea placeholder="Tell Settly your dream city, income, or astrology vibe..."></textarea>
+      <p class="copy" style="margin-left:auto;margin-right:auto">Enter your email to receive a welcome message from Settly with benefits, features, and what to try first.</p>
+
+      <form id="waitlistForm" class="waitlist-form">
+        <input id="waitlistName" type="text" placeholder="Your name, optional">
+        <input id="waitlistEmail" type="email" placeholder="Enter your email" required>
+        <button type="submit">Join Waitlist</button>
+      </form>
+
+      <div id="waitlistStatus" class="waitlist-status"></div>
+
+      <div class="waitlist-benefits">
+        <div><b>Smart city matching</b><span>Settly compares budget, lifestyle, visa difficulty, safety, weather, hotels, flights, and personal goals.</span></div>
+        <div><b>Personal relocation plan</b><span>Users can enter their details and get a suggested city with moving challenges and next steps.</span></div>
+        <div><b>Fun matching tools</b><span>Income match, astrology match, face-vibe demo, and Venn logic make relocation feel more personal.</span></div>
+      </div>
+
+      <div id="waitlistPreview" class="waitlist-preview">
+        <h3>Email preview</h3>
+        <pre id="waitlistEmailPreview"></pre>
+      </div>
+
+      <textarea id="waitlistDream" placeholder="Tell Settly your dream city, income, or relocation goal..."></textarea>
     </div>
   </section>
 </main>
 
-<footer>Built by Ayaan Shah · Settly © 2026 · Settly Fast Build</footer>
+<footer>Built by Ayaan Shah · Settly © 2026 · Settly Waitlist Email Build</footer>
 
 <script>
 (function(){
@@ -1450,6 +1881,136 @@ section{padding:58px 0}
     else set("Dubai Marina",94,"Premium income, royal energy and luxury lifestyle point to Dubai Marina.","Luxury","Business","Safety","Compare visa and tax rules.","Book a 7-day review trip.","Test hotel area, commute and lifestyle.","Shortlist apartments after the review trip.");
   }
   [i,v,s].forEach(function(x){if(x)x.addEventListener("change",update)}); update();
+})();
+</script>
+
+
+<script>
+/* ===== Settly Waitlist Email Autoresponder =====
+   This static GitHub Pages website cannot send emails by itself.
+   To enable real automatic email sending, create a free EmailJS account,
+   make an email template, then paste your IDs below.
+
+   EmailJS template variables to add:
+   {{to_email}}
+   {{to_name}}
+   {{subject}}
+   {{message}}
+   {{dream_goal}}
+*/
+(function(){
+  const SETTLY_EMAILJS_PUBLIC_KEY = "PASTE_YOUR_EMAILJS_PUBLIC_KEY_HERE";
+  const SETTLY_EMAILJS_SERVICE_ID = "PASTE_YOUR_EMAILJS_SERVICE_ID_HERE";
+  const SETTLY_EMAILJS_TEMPLATE_ID = "PASTE_YOUR_EMAILJS_TEMPLATE_ID_HERE";
+
+  const form = document.getElementById("waitlistForm");
+  const nameInput = document.getElementById("waitlistName");
+  const emailInput = document.getElementById("waitlistEmail");
+  const dreamInput = document.getElementById("waitlistDream");
+  const statusBox = document.getElementById("waitlistStatus");
+  const previewBox = document.getElementById("waitlistPreview");
+  const previewText = document.getElementById("waitlistEmailPreview");
+
+  if(!form || !emailInput || !statusBox) return;
+
+  function isConfigured(){
+    return window.emailjs &&
+      !SETTLY_EMAILJS_PUBLIC_KEY.includes("PASTE_") &&
+      !SETTLY_EMAILJS_SERVICE_ID.includes("PASTE_") &&
+      !SETTLY_EMAILJS_TEMPLATE_ID.includes("PASTE_");
+  }
+
+  function buildEmail(name, email, dream){
+    const firstName = name || "there";
+    return {
+      subject: "Welcome to Settly — your smarter relocation journey starts here",
+      message:
+`Hi ${firstName},
+
+Welcome to Settly — your personal relocation intelligence platform.
+
+Settly is designed to help you discover the best city to live in based on your budget, lifestyle, goals, visa needs, safety preferences, weather comfort, and relocation priorities.
+
+Here is what Settly can help you do:
+
+1. Find your best-fit city
+Settly compares destinations using budget, income, lifestyle, visa difficulty, safety, weather, hotels, flights, and moving challenges.
+
+2. Make relocation less confusing
+Instead of guessing where to move, Settly gives you a clearer recommendation with location details, visa notes, expected challenges, and next steps.
+
+3. Plan before you move
+You can explore city reports, test a review trip, compare areas, and understand what might be difficult before making a big decision.
+
+4. Use fun matching tools
+Settly includes income matching, astrology-inspired city matching, face-vibe demo matching, and a Venn diagram that explains how signals combine into your final city match.
+
+5. Move smarter
+Settly is built to help you think about rent, lifestyle, documents, visa pathways, travel, safety, and long-term comfort before you relocate.
+
+${dream ? `Your relocation goal: ${dream}\n\n` : ""}Thanks for joining the waitlist. We are excited to help you find your next city.
+
+— The Settly Team`
+    };
+  }
+
+  function showStatus(type, text){
+    statusBox.className = "waitlist-status show " + type;
+    statusBox.textContent = text;
+  }
+
+  form.addEventListener("submit", async function(event){
+    event.preventDefault();
+
+    const name = (nameInput && nameInput.value.trim()) || "";
+    const email = emailInput.value.trim();
+    const dream = (dreamInput && dreamInput.value.trim()) || "";
+    const emailContent = buildEmail(name, email, dream);
+
+    if(!email){
+      showStatus("warning", "Please enter a valid email address.");
+      return;
+    }
+
+    if(previewBox && previewText){
+      previewBox.classList.add("show");
+      previewText.textContent =
+`To: ${email}
+Subject: ${emailContent.subject}
+
+${emailContent.message}`;
+    }
+
+    if(!isConfigured()){
+      showStatus(
+        "warning",
+        "Demo mode: the email preview is shown below, but real sending needs EmailJS keys. Paste your EmailJS Public Key, Service ID, and Template ID in the code to send automatically."
+      );
+      return;
+    }
+
+    try{
+      showStatus("warning", "Sending your Settly welcome email...");
+      emailjs.init({ publicKey: SETTLY_EMAILJS_PUBLIC_KEY });
+      await emailjs.send(
+        SETTLY_EMAILJS_SERVICE_ID,
+        SETTLY_EMAILJS_TEMPLATE_ID,
+        {
+          to_email: email,
+          to_name: name || "there",
+          subject: emailContent.subject,
+          message: emailContent.message,
+          dream_goal: dream || "Not provided"
+        }
+      );
+
+      showStatus("success", "Success! Settly sent the welcome email. Please check your inbox.");
+      form.reset();
+    }catch(error){
+      console.error("Settly waitlist email error:", error);
+      showStatus("warning", "The email could not be sent. Check your EmailJS keys, service, template variables, and email provider settings.");
+    }
+  });
 })();
 </script>
 
